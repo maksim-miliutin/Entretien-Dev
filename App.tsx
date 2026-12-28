@@ -1,3 +1,6 @@
+import { useFonts } from 'expo-font';
+import { AtkinsonHyperlegibleNext_400Regular } from '@expo-google-fonts/atkinson-hyperlegible-next/400Regular';
+import { AtkinsonHyperlegibleNext_700Bold } from '@expo-google-fonts/atkinson-hyperlegible-next/700Bold';
 import { Interview } from './src/Interview';
 import { useState } from 'react';
 import { ScrollView, StatusBar, Text, View } from 'react-native';
@@ -12,6 +15,15 @@ export default function App()
 	const [language, setLanguage] = useState(0);
 	const [job, setJob] = useState(0);
 	const [active, setActive] = useState(false);
+	const [ready, error] = useFonts(
+	{
+		Atkinson: AtkinsonHyperlegibleNext_400Regular,
+		AtkinsonBold: AtkinsonHyperlegibleNext_700Bold
+	});
+	if (!ready && !error)
+	{
+		return null;
+	}
 	const role = roles[job];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
