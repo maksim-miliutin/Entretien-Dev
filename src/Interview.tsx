@@ -1,3 +1,4 @@
+import { Timer } from './Timer';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import type { Role } from './catalog';
@@ -47,6 +48,7 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 			<View style={s.card}>
 				<Text style={s.brand}>{position + 1} / {role.questions.length} · {question.topic[ui]}</Text>
 				<Text style={[s.title, { textAlign: language === 3 ? 'right' : 'left' }]}>{question.prompt[language]}</Text>
+				<Timer key={question.id} ui={ui} />
 				<View style={s.row}>
 					{ui !== language && <Button label={t('translation')} selected={translation} action={() => setTranslation(!translation)} />}
 					<Button label={t('hint')} selected={hint} action={() => setHint(!hint)} />
