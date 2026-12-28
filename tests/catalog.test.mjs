@@ -15,3 +15,14 @@ test('Each question has a stable unique id and four translations', () =>
 		assert.ok(values.every(value => value.trim()));
 	}
 });
+
+import { labels, languages } from '../src/labels.ts';
+
+test('All interface actions are translated', () =>
+{
+	for (const values of Object.values(labels))
+	{
+		assert.equal(values.length, languages.length);
+		assert.ok(values.every(value => value.trim()));
+	}
+});
