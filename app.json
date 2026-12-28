@@ -1,0 +1,9 @@
+{
+	"expo": {
+		"name": "Entretien Dev",
+		"slug": "entretien-dev",
+		"version": "0.1.0",
+		"userInterfaceStyle": "light",
+		"web": { "bundler": "metro" }
+	}
+}
