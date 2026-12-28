@@ -1,6 +1,11 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	intro: ['À votre rythme, à voix haute.', 'At your own pace, out loud.', 'Отвечайте вслух в своём темпе.', 'تدرّب بصوت عالٍ على مهل.'],
+	languages: ['Langues', 'Languages', 'Языки', 'اللغات'],
+	track: ['Parcours', 'Practice track', 'Направление', 'المسار'],
+	total: ['Questions', 'Questions', 'Вопросов', 'عدد الأسئلة'],
+	duration: ['2 minutes par réponse, chrono facultatif.', '2 minutes per answer, timer optional.', '2 минуты на ответ. Таймер по желанию.', 'دقيقتان لكل إجابة. المؤقت اختياري.'],
 	title: ['Préparez votre entretien', 'Prepare for your interview', 'Подготовка к собеседованию', 'استعد لمقابلتك'],
 	ui: ['Interface', 'Interface', 'Интерфейс', 'الواجهة'],
 	language: ['Langue de l’entretien', 'Interview language', 'Язык собеседования', 'لغة المقابلة'],

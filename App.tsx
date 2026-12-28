@@ -8,7 +8,7 @@ import { ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { roles } from './src/catalog';
 import { labels, languages } from './src/labels';
-import { Button, s } from './src/ui';
+import { Button, color, s } from './src/ui';
 
 export default function App()
 {
@@ -41,16 +41,33 @@ export default function App()
 
 	const setup = (
 		<>
-			<Text style={s.title}>{t('title')}</Text>
+			<View style={s.line}>
+				<View style={{ flex: 1, gap: 8 }}>
+					<Text style={s.title}>{t('title')}</Text>
+					<Text style={s.body}>{t('intro')}</Text>
+				</View>
+				<Icon name="mic" size={104} />
+			</View>
+			<Text style={s.accent}>{t('languages')}</Text>
 			<View style={s.card}>
 				<Text style={s.label}>{t('ui')}</Text>
 				{choices(languages, ui, setUi)}
 				<Text style={s.label}>{t('language')}</Text>
 				{choices(languages, language, setLanguage)}
 			</View>
+			<Text style={s.accent}>{t('track')}</Text>
 			<View style={s.card}>
 				<Text style={s.label}>{t('job')}</Text>
 				{choices(roles.map(item => item.name[ui]), job, setJob)}
+			</View>
+			<View style={[s.line, { backgroundColor: color.sky, padding: 16, borderRadius: 14 }]}>
+				<Icon name="time" size={32} />
+				<View style={{ flex: 1 }}>
+					<Text style={s.accent}>{t('total')} · {role.questions.length}</Text>
+					<Text style={s.body}>{t('duration')}</Text>
+				</View>
+			</View>
+			<View style={{ marginTop: 'auto' }}>
 				<Button primary label={t('start')} action={() => setActive(true)} />
 			</View>
 		</>
