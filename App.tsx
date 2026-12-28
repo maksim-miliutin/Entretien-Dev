@@ -1,3 +1,4 @@
+import { Icon } from './src/Icon';
 import { useFonts } from 'expo-font';
 import { AtkinsonHyperlegibleNext_400Regular } from '@expo-google-fonts/atkinson-hyperlegible-next/400Regular';
 import { AtkinsonHyperlegibleNext_700Bold } from '@expo-google-fonts/atkinson-hyperlegible-next/700Bold';
@@ -59,8 +60,14 @@ export default function App()
 		<SafeAreaProvider>
 			<SafeAreaView style={s.page}>
 				<StatusBar barStyle="dark-content" />
+				<View style={{ backgroundColor: 'white', borderBottomWidth: 1, borderColor: '#d3dfea' }}>
+					<View style={[s.line, { width: '100%', maxWidth: 620, alignSelf: 'center', padding: 16, direction: ui === 3 ? 'rtl' : 'ltr' }]}>
+						<Icon name="logo" size={36} />
+						<Text style={[s.brand, { flex: 1 }]}>Entretien Dev</Text>
+						<Text style={s.small}>{languages[ui]}</Text>
+					</View>
+				</View>
 				<ScrollView key={String(active)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
-					<Text style={s.brand}>Entretien Dev</Text>
 					{active ? <Interview role={role} ui={ui} language={language} exit={() => setActive(false)} /> : setup}
 				</ScrollView>
 			</SafeAreaView>
