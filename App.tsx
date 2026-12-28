@@ -1,3 +1,4 @@
+import { Interview } from './src/Interview';
 import { useState } from 'react';
 import { ScrollView, StatusBar, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -10,6 +11,7 @@ export default function App()
 	const [ui, setUi] = useState(0);
 	const [language, setLanguage] = useState(0);
 	const [job, setJob] = useState(0);
+	const [active, setActive] = useState(false);
 	const role = roles[job];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
@@ -36,7 +38,7 @@ export default function App()
 			<View style={s.card}>
 				<Text style={s.label}>{t('job')}</Text>
 				{choices(roles.map(item => item.name[ui]), job, setJob)}
-				<Text style={s.body}>{role.questions[0].prompt[language]}</Text>
+				<Button primary label={t('start')} action={() => setActive(true)} />
 			</View>
 		</>
 	);
@@ -45,9 +47,9 @@ export default function App()
 		<SafeAreaProvider>
 			<SafeAreaView style={s.page}>
 				<StatusBar barStyle="dark-content" />
-				<ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
+				<ScrollView key={String(active)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
 					<Text style={s.brand}>Entretien Dev</Text>
-					{setup}
+					{active ? <Interview role={role} ui={ui} language={language} exit={() => setActive(false)} /> : setup}
 				</ScrollView>
 			</SafeAreaView>
 		</SafeAreaProvider>
