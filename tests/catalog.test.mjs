@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { roles } from '../src/catalog.ts';
+
+test('Each question has a stable unique id and four translations', () =>
+{
+	const questions = roles.flatMap(role => role.questions);
+	assert.equal(roles.length, 5);
+	assert.equal(questions.length, 18);
+	assert.equal(new Set(questions.map(item => item.id)).size, questions.length);
+	const fields = questions.flatMap(item => [item.topic, item.prompt, item.hint]);
+	for (const values of [...roles.map(role => role.name), ...fields])
+	{
+		assert.equal(values.length, 4);
+		assert.ok(values.every(value => value.trim()));
+	}
+});
