@@ -22,3 +22,13 @@ For native development run npm start with a compatible Expo SDK 55 client or dev
 Run npx expo export --platform all to bundle JavaScript for Android, iOS and web. This does not produce installable native binaries.
 
 Select Russian for the interface and French for the interview. Open a role, reveal a translation, start and pause the timer. Write a note and mark a question. Reopen the session and verify persistence. Switch interview language and verify that the new session is independent.
+
+## Browser test
+
+After npm ci, run these commands from the repository root.
+
+    npx expo export --platform web
+    npx playwright install chromium
+    npm run test:web
+
+The test serves the exported files inside Playwright. Set CHROME_PATH to use an existing Chromium executable. The flow covers language and role selection, hints, timer controls, notes, review and a narrow Arabic layout. Native screen readers and keyboards still require device testing.
