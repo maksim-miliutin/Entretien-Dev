@@ -1,3 +1,4 @@
+import { review } from './review';
 import { Icon } from './Icon';
 import { Pressable } from 'react-native';
 import { Timer } from './Timer';
@@ -37,17 +38,46 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 		return <Text style={s.body}>{t('loading')}</Text>;
 	}
 
-	const count = role.questions.filter(item => progress[item.id]?.done).length;
+	const { completed, first } = review(role, progress);
 	const warning = status === 'error' && <Text accessibilityRole="alert">{t('error')}</Text>;
 	if (!question)
 	{
 		return (
-			<View style={s.card}>
-				<Text style={s.title}>{t('summary')} · {count} / {role.questions.length}</Text>
+			<>
+				<View style={s.line}>
+					<View style={{ flex: 1, gap: 6 }}>
+						<Text style={s.title}>{t('summary')}</Text>
+						<Text style={s.body}>{role.name[ui]}</Text>
+						<Text style={s.accent}>{completed} / {role.questions.length} · {t('done')}</Text>
+					</View>
+					<Icon name="result" size={100} />
+				</View>
 				{warning}
-				{role.questions.map(item => <Text key={item.id} style={s.body}>{progress[item.id]?.done ? '✓ ' : ''}{item.prompt[language]}</Text>)}
-				<Button primary label={t('back')} action={exit} />
-			</View>
+				<Text style={s.label}>{t('review')}</Text>
+				<View style={s.panel}>
+					{role.questions.map((item, index) =>
+					{
+						const done = progress[item.id]?.done;
+						return (
+							<Pressable
+								key={item.id}
+								accessibilityRole="button"
+								style={[s.line, index > 0 && s.rule, { padding: 13 }]}
+								onPress={() => move(index - position)}
+							>
+								<Icon name={done ? 'yes' : 'no'} />
+								<View style={{ flex: 1 }}>
+									<Text style={s.label}>{item.topic[ui]}</Text>
+									<Text style={s.small}>{done ? t('done') : t('pending')}</Text>
+								</View>
+								<Icon name="right" mirror={ui === 3} />
+							</Pressable>
+						);
+					})}
+				</View>
+				<Button label={t('back')} action={exit} />
+				<Button primary label={first < 0 ? t('start') : t('resume')} action={() => move(Math.max(0, first) - position)} />
+			</>
 		);
 	}
 
@@ -92,24 +122,38 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 					{hint && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.hint[ui]}</Text>}
 				</Pressable>
 			</View>
-			<View style={s.card}>
-				<Text style={s.label}>{t('notes')}</Text>
+			<View style={{ gap: 8 }}>
+				<Text style={s.accent}>{t('notes')}</Text>
 				<TextInput
 					multiline
+					placeholder={t('placeholder')}
+					placeholderTextColor={color.muted}
 					accessibilityLabel={t('notes')}
 					style={s.input}
 					value={answer.notes}
 					onChangeText={notes => update(question.id, { ...answer, notes })}
 				/>
 				{warning}
-				<Button
-					label={(answer.done ? '✓ ' : '') + t('done')}
-					selected={answer.done}
-					action={() => update(question.id, { ...answer, done: !answer.done })}
-				/>
+				<Pressable
+					accessibilityRole="checkbox"
+					accessibilityState={{ checked: answer.done }}
+					style={s.line}
+					onPress={() => update(question.id, { ...answer, done: !answer.done })}
+				>
+					<Icon name={answer.done ? 'yes' : 'no'} />
+					<Text style={[s.accent, { flex: 1 }]}>{t('done')}</Text>
+				</Pressable>
 			</View>
-			<Button primary label={last ? t('finish') : t('next')} action={() => move(1)} />
-			{position > 0 && <Button label={t('previous')} action={() => move(-1)} />}
+			<View style={[s.line, { marginTop: 'auto' }]}>
+				{position > 0 && (
+					<Pressable accessibilityRole="button" accessibilityLabel={t('previous')} onPress={() => move(-1)} style={[s.panel, { padding: 14 }]}>
+						<Icon name="left" mirror={ui === 3} />
+					</Pressable>
+				)}
+				<View style={{ flex: 1 }}>
+					<Button primary label={last ? t('finish') : t('next')} action={() => move(1)} />
+				</View>
+			</View>
 		</>
 	);
 }

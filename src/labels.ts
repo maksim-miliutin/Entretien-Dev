@@ -21,7 +21,11 @@ export const labels = {
 	pause: ['Pause', 'Pause', 'Пауза', 'إيقاف مؤقت'],
 	reset: ['Réinitialiser', 'Reset', 'Сбросить', 'إعادة الضبط'],
 	done: ['Réponse travaillée', 'Practised', 'Ответ отработан', 'تم التدريب'],
+	placeholder: ['Situation, action, résultat…', 'Situation, action, result…', 'Ситуация, действие, результат…', 'الموقف والإجراء والنتيجة…'],
 	notes: ['Mes notes', 'My notes', 'Мои заметки', 'ملاحظاتي'],
+	review: ['Revoir mes réponses', 'Review answers', 'Повторить ответы', 'مراجعة الإجابات'],
+	pending: ['À revoir', 'To review', 'Повторить', 'للمراجعة'],
+	resume: ['Reprendre les questions à revoir', 'Resume unfinished practice', 'К первому пропущенному', 'متابعة التدريب'],
 	summary: ['Bilan', 'Summary', 'Итоги', 'النتيجة'],
 	error: ['Sauvegarde indisponible', 'Storage unavailable', 'Сохранение недоступно', 'الحفظ غير متاح'],
 	loading: ['Chargement…', 'Loading…', 'Загрузка…', 'جار التحميل…']
