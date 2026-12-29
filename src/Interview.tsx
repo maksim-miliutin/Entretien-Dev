@@ -1,10 +1,9 @@
 import { review } from './review';
 import { Icon } from './Icon';
-import { Pressable } from 'react-native';
 import { Timer } from './Timer';
 import { useState } from 'react';
 import { useProgress } from './useProgress';
-import { Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 import type { Role } from './catalog';
 import { labels } from './labels';
 import { Button, color, s } from './ui';
@@ -15,9 +14,10 @@ interface InterviewProps
 	ui: number;
 	language: number;
 	exit: () => void;
+	onMove: () => void;
 }
 
-export function Interview({ role, ui, language, exit }: InterviewProps)
+export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 {
 	const [position, setPosition] = useState(0);
 	const [hint, setHint] = useState(false);
@@ -26,11 +26,12 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 	const question = role.questions[position];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
-	function move(offset: number)
+	function move(target: number)
 	{
 		setHint(false);
 		setTranslation(false);
-		setPosition(position + offset);
+		setPosition(target);
+		onMove();
 	}
 
 	if (status === 'loading')
@@ -63,7 +64,7 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 								key={item.id}
 								accessibilityRole="button"
 								style={[s.line, index > 0 && s.rule, { padding: 13 }]}
-								onPress={() => move(index - position)}
+								onPress={() => move(index)}
 							>
 								<Icon name={done ? 'yes' : 'no'} />
 								<View style={{ flex: 1 }}>
@@ -76,7 +77,7 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 					})}
 				</View>
 				<Button label={t('back')} action={exit} />
-				<Button primary label={first < 0 ? t('start') : t('resume')} action={() => move(Math.max(0, first) - position)} />
+				<Button primary label={first < 0 ? t('start') : t('resume')} action={() => move(Math.max(0, first))} />
 			</>
 		);
 	}
@@ -146,12 +147,12 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 			</View>
 			<View style={[s.line, { marginTop: 'auto' }]}>
 				{position > 0 && (
-					<Pressable accessibilityRole="button" accessibilityLabel={t('previous')} onPress={() => move(-1)} style={[s.panel, { padding: 14 }]}>
+					<Pressable accessibilityRole="button" accessibilityLabel={t('previous')} onPress={() => move(position - 1)} style={[s.panel, { padding: 14 }]}>
 						<Icon name="left" mirror={ui === 3} />
 					</Pressable>
 				)}
 				<View style={{ flex: 1 }}>
-					<Button primary label={last ? t('finish') : t('next')} action={() => move(1)} />
+					<Button primary label={last ? t('finish') : t('next')} action={() => move(position + 1)} />
 				</View>
 			</View>
 		</>

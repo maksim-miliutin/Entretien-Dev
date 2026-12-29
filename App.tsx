@@ -4,8 +4,8 @@ import { useFonts } from 'expo-font';
 import { AtkinsonHyperlegibleNext_400Regular } from '@expo-google-fonts/atkinson-hyperlegible-next/400Regular';
 import { AtkinsonHyperlegibleNext_700Bold } from '@expo-google-fonts/atkinson-hyperlegible-next/700Bold';
 import { Interview } from './src/Interview';
-import { useState } from 'react';
-import { ScrollView, StatusBar, Text, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Keyboard, ScrollView, StatusBar, useWindowDimensions, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { roles } from './src/catalog';
 import { labels, languages } from './src/labels';
@@ -13,6 +13,9 @@ import { Button, color, s } from './src/ui';
 
 export default function App()
 {
+	const scroll = useRef<ScrollView>(null);
+	const { width, fontScale } = useWindowDimensions();
+	const compact = width < 360 || fontScale > 1.25;
 	const [ui, setUi] = useState(0);
 	const [language, setLanguage] = useState(0);
 	const [job, setJob] = useState(0);
@@ -29,6 +32,12 @@ export default function App()
 	const role = roles[job];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
+	function scrollToQuestion()
+	{
+		Keyboard.dismiss();
+		scroll.current?.scrollTo({ y: 0, animated: false });
+	}
+
 	const setup = (
 		<>
 			<View style={s.line}>
@@ -36,7 +45,7 @@ export default function App()
 					<Text style={s.title}>{t('title')}</Text>
 					<Text style={s.body}>{t('intro')}</Text>
 				</View>
-				<Icon name="mic" size={104} />
+				<Icon name="mic" size={compact ? 68 : 104} />
 			</View>
 			<Text style={s.accent}>{t('languages')}</Text>
 			<View style={s.panel}>
@@ -73,8 +82,8 @@ export default function App()
 						<Text style={s.small}>{languages[ui]}</Text>
 					</View>
 				</View>
-				<ScrollView key={String(active)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
-					{active ? <Interview role={role} ui={ui} language={language} exit={() => setActive(false)} /> : setup}
+				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(active)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
+					{active ? <Interview onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => setActive(false)} /> : setup}
 				</ScrollView>
 			</SafeAreaView>
 		</SafeAreaProvider>
