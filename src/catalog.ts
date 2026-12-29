@@ -248,4 +248,74 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "case-sales",
+		name: ["Decathlon · Vente", "Decathlon · Sales", "Decathlon · Продажи", "Decathlon · المبيعات"],
+		source: "https://recrutement.decathlon.fr/metier/magasin/conseiller-ere-vente-omnicanal/",
+		questions: [
+			{
+				id: "case-sales-running",
+				topic: ["Découverte", "Discovery", "Выяснение запроса", "فهم الطلب"],
+				prompt: ["Une personne débute la course avec 60 €. Quelles questions posez-vous ?", "A beginner runner has €60. What do you ask?", "У начинающего бегуна бюджет 60 €. Что спросите?", "لدى عدّاء مبتدئ 60 يورو. ماذا تسأله؟"],
+				hint: ["Demandez la fréquence, le terrain et les préférences.", "Ask about frequency, terrain and preferences.", "Уточните частоту, покрытие и предпочтения.", "اسأل عن التكرار والأرضية والتفضيلات."],
+				example: "Vous comptez courir combien de fois par semaine ? Plutôt sur route ou sur des chemins ? Je vous propose d’essayer deux modèles dans votre budget et de comparer le confort."
+			},
+			{
+				id: "case-sales-channel",
+				topic: ["Commande en ligne", "Online order", "Онлайн-заказ", "طلب إلكتروني"],
+				prompt: ["Le site annonce une paire disponible mais le rayon est vide. Que dites-vous ?", "A pair appears online but the shelf is empty. What do you say?", "На сайте пара есть, а на полке нет. Что скажете?", "الحذاء متاح على الموقع لكن الرف فارغ. ماذا تقول؟"],
+				hint: ["Distinguez le stock affiché de la disponibilité confirmée.", "Distinguish listed stock from confirmed availability.", "Разделите данные сайта и проверенное наличие.", "ميّز بين المخزون المعروض والتوفر المؤكد."],
+				example: "Je vérifie la pointure et la référence en réserve. Si je ne trouve pas la paire, je consulte les autres points de retrait avec vous avant de vous proposer un déplacement."
+			},
+			{
+				id: "case-sales-tradeoff",
+				topic: ["Comparaison", "Comparison", "Сравнение", "المقارنة"],
+				prompt: ["Un client hésite entre un sac léger et un sac plus grand pour une journée. Comment le conseillez-vous ?", "A customer needs a day pack. How do you compare a light one and a larger one?", "Как помочь выбрать лёгкий или вместительный рюкзак для однодневной прогулки?", "كيف تساعد عميلاً في الاختيار بين حقيبة خفيفة وأخرى أكبر لرحلة يوم واحد؟"],
+				hint: ["Faites préciser le contenu puis proposez un essai.", "Ask what they carry and suggest a trial.", "Спросите, что нужно взять, и предложите примерку.", "اسأل عن المحتويات واقترح التجربة."],
+				example: "Que transportez-vous habituellement ? Si vous avez une veste et un repas, vérifions ensemble le volume utile. Essayez ensuite les deux sacs chargés pour comparer le confort."
+			},
+			{
+				id: "case-sales-queue",
+				topic: ["Affluence", "Busy period", "Наплыв клиентов", "الازدحام"],
+				prompt: ["Trois clients attendent pendant votre mise en rayon. Comment vous organisez-vous ?", "Three customers are waiting while you restock. What do you do?", "Трое покупателей ждут, пока вы выкладываете товар. Как поступите?", "ينتظر ثلاثة زبائن أثناء ترتيب الرفوف. كيف تتصرف؟"],
+				hint: ["Accueillez chacun et précisez qui prend le relais.", "Acknowledge everyone and arrange support.", "Поприветствуйте каждого и распределите помощь.", "رحّب بالجميع واطلب المساعدة."],
+				example: "Je libère le passage et je salue les clients. Je demande à un collègue de prendre le deuxième conseil pendant que j’accompagne la première personne. Je reprends ensuite la mise en rayon."
+			},
+		]
+	},
+	{
+		id: "case-logistics",
+		name: ["Carrefour · Entrepôt", "Carrefour · Warehouse", "Carrefour · Склад", "Carrefour · المستودع"],
+		source: "https://recrute.carrefour.fr/domaines/supply-chain/",
+		questions: [
+			{
+				id: "case-logistics-units",
+				topic: ["Unités", "Units", "Единицы", "الوحدات"],
+				prompt: ["Le bon demande 24 unités et chaque carton en contient six. Que préparez-vous ?", "The order requests 24 items in packs of six. What do you pick?", "Нужно 24 единицы, в коробке шесть. Сколько соберёте?", "الطلب 24 قطعة وكل صندوق يحوي ستاً. كم تجهّز؟"],
+				hint: ["Expliquez le calcul et le contrôle de référence.", "Explain the calculation and item check.", "Объясните расчёт и сверку артикула.", "اشرح الحساب والتحقق من الرمز."],
+				example: "Je vérifie que la commande indique des pièces et non des cartons. Je prépare quatre cartons de six, puis je contrôle la référence et les 24 unités avant validation."
+			},
+			{
+				id: "case-logistics-slot",
+				topic: ["Emplacement", "Location", "Ячейка", "الموقع"],
+				prompt: ["La bonne référence se trouve dans une autre allée que prévu. Que faites-vous ?", "You find the right item in a different aisle. What do you do?", "Нужный товар оказался в другом проходе. Что сделаете?", "وجدت المنتج في ممر آخر. ماذا تفعل؟"],
+				hint: ["Précisez comment garder une trace de l’écart.", "Explain how you record the discrepancy.", "Объясните, как зафиксируете расхождение.", "اشرح كيف تسجل الفرق."],
+				example: "Je compare le code de l’article et l’emplacement indiqué par le terminal. Je signale l’écart au responsable et je fais confirmer le prélèvement pour éviter une erreur de stock."
+			},
+			{
+				id: "case-logistics-damage",
+				topic: ["Colis abîmé", "Damaged parcel", "Повреждение", "طرد تالف"],
+				prompt: ["Un carton est écrasé avant le départ. Comment gérez-vous la commande ?", "A box is crushed before dispatch. How do you handle the order?", "Перед отправкой обнаружена смятая коробка. Как поступите?", "لاحظت صندوقاً مهشماً قبل الشحن. كيف تتصرف؟"],
+				hint: ["Décrivez le signalement et la vérification finale.", "Explain reporting and the final check.", "Расскажите о сообщении и финальной проверке.", "وضّح الإبلاغ والتحقق النهائي."],
+				example: "Je mets le carton de côté selon la procédure du site et je signale la référence. Après validation du remplacement, je recompte les colis et je corrige le suivi de la commande."
+			},
+			{
+				id: "case-logistics-rush",
+				topic: ["Départ urgent", "Urgent dispatch", "Срочная отправка", "شحنة عاجلة"],
+				prompt: ["Le camion part dans dix minutes et deux lignes manquent. Que communiquez-vous ?", "The truck leaves in ten minutes with two order lines missing. What do you report?", "Машина уезжает через десять минут. Не хватает двух позиций. Что сообщите?", "ستغادر الشاحنة خلال عشر دقائق وينقص الطلب صنفان. ماذا تبلغ؟"],
+				hint: ["Donnez les références manquantes et une estimation réaliste.", "Name missing items and give a realistic estimate.", "Назовите недостающие позиции и реальный срок.", "حدّد الأصناف الناقصة والوقت المتوقع."],
+				example: "Je transmets au quai les deux références et le délai estimé de préparation. Je demande au responsable de confirmer la décision de départ et je laisse les lignes manquantes ouvertes."
+			},
+		]
+	},
 ];
