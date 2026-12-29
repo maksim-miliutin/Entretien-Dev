@@ -164,4 +164,52 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "hr",
+		name: ["RH · Tous métiers", "HR · All roles", "HR · Все профессии", "الموارد البشرية · جميع المهن"],
+		questions: [
+			{
+				id: "hr-pitch",
+				topic: ["Présentation", "Introduction", "Знакомство", "التعريف"],
+				prompt: ["Présentez-vous en une minute. Que pouvez-vous apporter à notre équipe ?", "Introduce yourself in one minute. What can you bring to our team?", "Расскажите о себе за минуту. Чем вы будете полезны команде?", "عرّف بنفسك في دقيقة. ماذا ستضيف إلى فريقنا؟"],
+				hint: ["Reliez une expérience à une mission du poste.", "Connect an experience to a job duty.", "Свяжите свой опыт с одной задачей вакансии.", "اربط تجربة سابقة بإحدى مهام الوظيفة."],
+				example: "Je viens du service client. Dans mon dernier poste, je traitais les demandes en français et en anglais. Je peux aider votre équipe à assurer le suivi des dossiers internationaux."
+			},
+			{
+				id: "hr-why",
+				topic: ["Motivation", "Motivation", "Мотивация", "الدافع"],
+				prompt: ["Qu’est-ce qui vous a donné envie de postuler chez nous ?", "What made you apply here?", "Почему вы откликнулись именно к нам?", "ما الذي دفعك للتقدم إلينا؟"],
+				hint: ["Citez un détail vérifié de l’offre puis une expérience pertinente.", "Mention a verified detail from the ad and a relevant experience.", "Назовите конкретную задачу из вакансии и похожий опыт.", "اذكر تفصيلاً من الإعلان وخبرة ذات صلة."],
+				example: "Votre annonce parle de former les nouveaux collègues. Dans mon équipe, j’ai créé un guide de prise de poste. Je voudrais poursuivre ce travail tout en restant au contact des clients."
+			},
+			{
+				id: "hr-mistake",
+				topic: ["Erreur", "Mistake", "Ошибка", "خطأ"],
+				prompt: ["Parlez-moi d’une erreur et de ce que vous avez changé ensuite.", "Tell me about a mistake and what you changed afterwards.", "Расскажите об ошибке и о том, что изменили после неё.", "اذكر خطأ ارتكبته وما الذي غيّرته بعده."],
+				hint: ["Distinguez la correction immédiate de la prévention.", "Separate the immediate fix from prevention.", "Разделите исправление и профилактику.", "ميّز بين تصحيح الخطأ ومنع تكراره."],
+				example: "J’ai envoyé un ancien planning. J’ai prévenu les collègues concernés et partagé la bonne version. Depuis, je transmets un lien vers un document unique."
+			},
+			{
+				id: "hr-language",
+				topic: ["Français au travail", "Working in French", "Французский на работе", "العمل بالفرنسية"],
+				prompt: ["Vous ne comprenez pas une consigne en français. Que dites-vous ?", "You do not understand an instruction in French. What do you say?", "Вы не поняли указание на французском. Как переспросите?", "لم تفهم تعليمات بالفرنسية. كيف تطلب توضيحاً؟"],
+				hint: ["Reformulez la partie comprise, puis demandez une précision.", "Restate what you understood and ask one precise question.", "Повторите понятную часть и уточните один момент.", "أعد صياغة ما فهمته واطلب توضيح نقطة واحدة."],
+				example: "Si j’ai bien compris, je dois envoyer le compte rendu avant midi. Pourriez-vous préciser si je dois aussi joindre le tableau des commandes ?"
+			},
+			{
+				id: "hr-arrival",
+				topic: ["Disponibilité", "Availability", "Выход на работу", "التوفر"],
+				prompt: ["Quand pourriez-vous commencer et comment préparez-vous votre arrivée en France ?", "When could you start and how are you preparing for your move to France?", "Когда сможете начать работу и как готовитесь к переезду во Францию?", "متى يمكنك البدء وكيف تستعد للانتقال إلى فرنسا؟"],
+				hint: ["Séparez dates confirmées et démarches en cours.", "Distinguish confirmed dates from pending arrangements.", "Разделите подтверждённые даты и то, что ещё решается.", "ميّز بين المواعيد المؤكدة والإجراءات الجارية."],
+				example: "Je vise un début en septembre. Mon logement reste à confirmer et je préfère vous donner une date ferme après vérification des démarches. Je peux vous faire un point vendredi."
+			},
+			{
+				id: "hr-closing",
+				topic: ["Fin d’entretien", "Closing", "Вопросы работодателю", "ختام المقابلة"],
+				prompt: ["Qu’aimeriez-vous savoir avant de rejoindre l’équipe ?", "What would you like to know before joining the team?", "Что вы хотите узнать перед выходом в команду?", "ماذا تود أن تعرف قبل الانضمام للفريق؟"],
+				hint: ["Posez une question sur les objectifs et une sur l’accompagnement.", "Ask about goals and support.", "Спросите о первых задачах и поддержке.", "اسأل عن الأهداف والدعم."],
+				example: "Quel résultat attendez-vous de la personne recrutée au bout de trois mois ? Et avec qui travaillerai-je pour prendre en main les outils de l’équipe ?"
+			},
+		]
+	},
 ];
