@@ -1,6 +1,11 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	mode: ['Type de séance', 'Practice mode', 'Тип тренировки', 'نوع التدريب'],
+	professions: ['Par métier', 'By role', 'По профессии', 'حسب المهنة'],
+	hr: ['Entretien RH', 'HR interview', 'Собеседование с HR', 'مقابلة الموارد البشرية'],
+	companies: ['Cas en entreprise', 'Company cases', 'Кейсы компаний', 'حالات من الشركات'],
+	company: ['Entreprise et métier', 'Company and role', 'Компания и профессия', 'الشركة والمهنة'],
 	caseNote: ['Exercices fictifs inspirés du métier. Les questions ne viennent pas de l’employeur.', 'Original practice scenarios based on the role. These are not employer questions.', 'Учебные ситуации по описанию работы. Вопросы составлены для тренировки и не получены от работодателя.', 'تمارين مستوحاة من وصف الوظيفة وليست أسئلة من صاحب العمل.'],
 	source: ['Voir la fiche métier', 'Open job description', 'Описание работы на сайте компании', 'عرض وصف الوظيفة'],
 	unavailable: ['Lien indisponible', 'Link unavailable', 'Ссылка недоступна', 'الرابط غير متاح'],

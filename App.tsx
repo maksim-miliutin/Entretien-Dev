@@ -18,6 +18,7 @@ export default function App()
 	const compact = width < 360 || fontScale > 1.25;
 	const [ui, setUi] = useState(0);
 	const [language, setLanguage] = useState(0);
+	const [mode, setMode] = useState(0);
 	const [job, setJob] = useState(0);
 	const [brokenLink, setBrokenLink] = useState(false);
 	const [active, setActive] = useState(false);
@@ -30,13 +31,25 @@ export default function App()
 	{
 		return null;
 	}
-	const role = roles[job];
+	const groups = [
+		roles.filter(item => !item.source && item.id !== 'hr'),
+		roles.filter(item => item.id === 'hr'),
+		roles.filter(item => item.source)
+	];
+	const options = groups[mode];
+	const role = options[job];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
 	function selectRole(index: number)
 	{
 		setBrokenLink(false);
 		setJob(index);
+	}
+
+	function selectMode(index: number)
+	{
+		setMode(index);
+		selectRole(0);
 	}
 
 	function openSource()
@@ -71,7 +84,19 @@ export default function App()
 			</View>
 			<Text style={s.accent}>{t('track')}</Text>
 			<View style={s.panel}>
-				<Choice icon="job" label={t('job')} options={roles.map(item => item.name[ui])} value={job} onSelect={selectRole} />
+				<Choice icon="speech" label={t('mode')} options={[t('professions'), t('hr'), t('companies')]} value={mode} onSelect={selectMode} />
+				{options.length > 1 && (
+					<View style={s.rule}>
+						<Choice
+							key={mode}
+							icon="job"
+							label={mode === 2 ? t('company') : t('job')}
+							options={options.map(item => item.name[ui])}
+							value={job}
+							onSelect={selectRole}
+						/>
+					</View>
+				)}
 			</View>
 			{role.source && (
 				<View style={s.card}>

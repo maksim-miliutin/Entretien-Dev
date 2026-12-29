@@ -1,6 +1,10 @@
 # Entretien Dev
 
-Préparez un entretien dans une autre langue. Choisissez la langue des conseils et celle des questions séparément. Les 18 questions couvrent le développement, la vente, la réception hôtelière, la logistique et le service en salle.
+Préparez un entretien dans une autre langue. Choisissez la langue des conseils et celle des questions séparément. Le catalogue contient 44 questions. Commencez par un métier (18 questions réparties entre cinq parcours), préparez un entretien RH (6 questions) ou choisissez une mise en situation (5 séries de 4 questions).
+
+Répondez une première fois sans aide. Ouvrez ensuite le conseil, puis l’exemple en français. Remplacez les détails fictifs par votre expérience réelle et refaites une tentative. Les questions et conseils existent en quatre langues. Les exemples restent en français pour travailler la formulation.
+
+Les scénarios sont des exercices originaux, sans affiliation avec les employeurs. Les fiches de poste servent de contexte professionnel. Aucune question réelle de recrutement n’est revendiquée. Les annonces peuvent expirer sans affecter la pratique hors ligne.
 
 Répondez à voix haute, consultez la traduction si nécessaire et cochez les réponses travaillées. Le chrono facultatif repart à deux minutes à chaque changement de question. La synthèse compte les réponses cochées. Aucun enregistrement audio ni évaluation automatique.
 
