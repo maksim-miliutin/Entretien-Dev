@@ -5,7 +5,7 @@ export interface Role
 	id: string;
 	name: Translation;
 	source?: string;
-	questions: { id: string; topic: Translation; prompt: Translation; hint: Translation; example: string }[];
+	questions: { id: string; lesson?: Translation; topic: Translation; prompt: Translation; hint: Translation; example: string }[];
 }
 
 export const roles: Role[] = [
@@ -389,3 +389,16 @@ export const roles: Role[] = [
 		]
 	},
 ];
+
+export function lessonsFor(role: Role)
+{
+	const groups = new Map<string, Role['questions']>();
+	for (const item of role.questions)
+	{
+		const key = item.lesson?.[0] ?? '';
+		const group = groups.get(key) ?? [];
+		group.push(item);
+		groups.set(key, group);
+	}
+	return Array.from(groups.values(), questions => ({ ...role, questions }));
+}

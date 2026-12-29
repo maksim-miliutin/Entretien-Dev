@@ -7,7 +7,7 @@ import { Interview } from './src/Interview';
 import { useRef, useState } from 'react';
 import { Linking, Pressable, Keyboard, ScrollView, StatusBar, useWindowDimensions, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { roles } from './src/catalog';
+import { lessonsFor, roles } from './src/catalog';
 import { labels, languages } from './src/labels';
 import { Button, color, s } from './src/ui';
 
@@ -19,6 +19,7 @@ export default function App()
 	const [ui, setUi] = useState(0);
 	const [language, setLanguage] = useState(0);
 	const [mode, setMode] = useState(0);
+	const [lesson, setLesson] = useState(0);
 	const [job, setJob] = useState(0);
 	const [brokenLink, setBrokenLink] = useState(false);
 	const [active, setActive] = useState(false);
@@ -37,12 +38,15 @@ export default function App()
 		roles.filter(item => item.source)
 	];
 	const options = groups[mode];
-	const role = options[job];
+	const lessons = lessonsFor(options[job]);
+	const role = lessons[lesson];
+
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
 	function selectRole(index: number)
 	{
 		setBrokenLink(false);
+		setLesson(0);
 		setJob(index);
 	}
 
@@ -98,6 +102,18 @@ export default function App()
 					</View>
 				)}
 			</View>
+			{lessons.length > 1 && (
+				<View style={s.panel}>
+					<Choice
+						key={role.id}
+						icon="bulb"
+						label={t('lesson')}
+						options={lessons.map(item => item.questions[0].lesson?.[ui] ?? t('basics'))}
+						value={lesson}
+						onSelect={setLesson}
+					/>
+				</View>
+			)}
 			{role.source && (
 				<View style={s.card}>
 					<Text style={s.body}>{t('caseNote')}</Text>
