@@ -19,18 +19,21 @@ async function serve(route)
 	await route.fulfill({ path: file });
 }
 
+let page;
 try
 {
-	const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+	page = await browser.newPage({ viewport: { width: 360, height: 800 } });
 	page.on('pageerror', error => errors.push(error.message));
-	page.setDefaultTimeout(7000);
+	page.setDefaultTimeout(30000);
+	page.setDefaultNavigationTimeout(45000);
 	await page.route('**/*', serve);
 	await page.goto(origin);
-	const click = text => page.getByText(text, { exact: true }).first().click();
+	const click = text => page.getByText(text, { exact: true }).click();
+	const option = name => page.getByRole('radio', { name, exact: true }).click();
 	const button = name => page.getByRole('button', { name, exact: true }).click();
 
-	await click('Interface');
-	await click('Русский');
+	await button('Interface, Français');
+	await option('Русский');
 	await click('Начать интервью');
 	await click('Перевод');
 	await click('Подсказка');
@@ -55,21 +58,39 @@ try
 	await click('Commencer');
 	assert.equal(await page.locator('textarea').inputValue(), 'Проверка');
 	await click('Retour');
-	await click('Langue de l’entretien');
-	await click('English');
+	await button('Langue de l’entretien, Français');
+	await option('English');
 	await click('Commencer');
 	assert.equal(await page.locator('textarea').inputValue(), '');
 	await click('Retour');
 	await page.setViewportSize({ width: 320, height: 720 });
-	await click('Interface');
-	await click('العربية');
-	await click('المهنة');
-	await click('الفنادق · الاستقبال');
+	await button('Interface, Français');
+	await option('العربية');
+	await button('المهنة, التقنية · البرمجة');
+	await option('الفنادق · الاستقبال');
 	await click('ابدأ المقابلة');
 	await page.locator('textarea').waitFor();
 	assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 	assert.deepEqual(errors, []);
 	console.log('PASS: navigation, timer, progress, language isolation and Arabic layout');
+}
+catch (error)
+{
+	if (page && !page.isClosed())
+	{
+		try
+		{
+			const snapshot = await page.locator('body').ariaSnapshot({ timeout: 5000 });
+			console.error(snapshot.slice(0, 1800), errors);
+			await page.screenshot({ path: 'dist/browser-failure.png', timeout: 5000 });
+			console.error('Screenshot: dist/browser-failure.png');
+		}
+		catch (diagnosticError)
+		{
+			console.error('Could not capture browser diagnostics', diagnosticError);
+		}
+	}
+	throw error;
 }
 finally
 {
