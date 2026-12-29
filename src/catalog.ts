@@ -55,6 +55,214 @@ export const roles: Role[] = [
 				hint: ["Donnez un exemple de compromis et son résultat.","Give an example of a compromise and its outcome.","Приведите пример компромисса и его результата.","اذكر مثالاً لحل وسط ونتيجته."],
 				example: "Nous hésitions entre livrer immédiatement et ajouter un test. J’ai reproduit le cas en réunion. Nous avons ajouté le test ciblé et livré le reste comme prévu."
 			},
+			{
+				id: "dev-list",
+				lesson: ["React Native", "React Native", "React Native", "React Native"],
+				topic: ["React Native · 1", "React Native · 1", "React Native · 1", "React Native · 1"],
+				prompt: ["Pourquoi une liste de mille lignes saccade-t-elle ?", "Why does a thousand-row list stutter?", "Почему тормозит список из тысячи строк?", "لماذا تتقطع حركة قائمة بألف صف؟"],
+				hint: ["Reproduisez le symptôme puis vérifiez sur un appareil.", "Reproduce, then check on a device.", "Воспроизведите проблему и проверьте на устройстве.", "أعد إنتاج المشكلة واختبر على جهاز."],
+				example: "Je mesure les rendus en mode production. Je virtualise la liste avec FlatList et je compare la fluidité sur le même téléphone."
+			},
+			{
+				id: "dev-keys",
+				lesson: ["React Native", "React Native", "React Native", "React Native"],
+				topic: ["React Native · 2", "React Native · 2", "React Native · 2", "React Native · 2"],
+				prompt: ["Après un tri, une case cochée change de ligne. Pourquoi ?", "After sorting, a checkmark moves. Why?", "Почему после сортировки отметка переезжает?", "لماذا تنتقل علامة الاختيار بعد الفرز؟"],
+				hint: ["Reproduisez le symptôme puis vérifiez sur un appareil.", "Reproduce, then check on a device.", "Воспроизведите проблему и проверьте на устройстве.", "أعد إنتاج المشكلة واختبر على جهاز."],
+				example: "Je vérifie si la clé est l’index. Je lie la clé et la sélection à l’identifiant métier puis je répète le tri."
+			},
+			{
+				id: "dev-keyboard",
+				lesson: ["React Native", "React Native", "React Native", "React Native"],
+				topic: ["React Native · 3", "React Native · 3", "React Native · 3", "React Native · 3"],
+				prompt: ["Le clavier masque le bouton sur iOS. Votre approche ?", "The keyboard hides the iOS button. What now?", "Клавиатура скрыла кнопку на iOS. Что делать?", "لوحة المفاتيح تخفي الزر على iOS. ما الحل؟"],
+				hint: ["Reproduisez le symptôme puis vérifiez sur un appareil.", "Reproduce, then check on a device.", "Воспроизведите проблему и проверьте на устройстве.", "أعد إنتاج المشكلة واختبر على جهاز."],
+				example: "Je teste le dernier champ avec une grande police. J’ajuste les marges du défilement au clavier et je vérifie leur retrait à la fermeture."
+			},
+			{
+				id: "dev-offline",
+				lesson: ["React Native", "React Native", "React Native", "React Native"],
+				topic: ["React Native · 4", "React Native · 4", "React Native · 4", "React Native · 4"],
+				prompt: ["Comment conserver un brouillon hors ligne ?", "How would you keep a draft offline?", "Как сохранить черновик без сети?", "كيف تحفظ مسودة دون اتصال؟"],
+				hint: ["Reproduisez le symptôme puis vérifiez sur un appareil.", "Reproduce, then check on a device.", "Воспроизведите проблему и проверьте на устройстве.", "أعد إنتاج المشكلة واختبر على جهاز."],
+				example: "Je garde une copie locale versionnée et un indicateur de synchronisation. Au retour du réseau, je vérifie les conflits avant de remplacer la version distante."
+			},
+			{
+				id: "dev-background",
+				lesson: ["React Native", "React Native", "React Native", "React Native"],
+				topic: ["React Native · 5", "React Native · 5", "React Native · 5", "React Native · 5"],
+				prompt: ["Un compte à rebours se fige en arrière-plan. Comment le corriger ?", "A countdown freezes in the background. How do you fix it?", "Таймер замирает в фоне. Как исправите?", "يتوقف المؤقت في الخلفية. كيف تصلحه؟"],
+				hint: ["Reproduisez le symptôme puis vérifiez sur un appareil.", "Reproduce, then check on a device.", "Воспроизведите проблему и проверьте на устройстве.", "أعد إنتاج المشكلة واختبر على جهاز."],
+				example: "Je conserve l’heure de fin plutôt que le nombre de cycles. Au réveil, je recalcule le temps restant sans descendre sous zéro."
+			},
+			{
+				id: "dev-access",
+				lesson: ["React Native", "React Native", "React Native", "React Native"],
+				topic: ["React Native · 6", "React Native · 6", "React Native · 6", "React Native · 6"],
+				prompt: ["Comment testeriez-vous un formulaire sans le regarder ?", "How would you test a form without looking?", "Как проверить форму без зрительного контроля?", "كيف تختبر نموذجاً دون النظر إليه؟"],
+				hint: ["Reproduisez le symptôme puis vérifiez sur un appareil.", "Reproduce, then check on a device.", "Воспроизведите проблему и проверьте на устройстве.", "أعد إنتاج المشكلة واختبر على جهاز."],
+				example: "J’active un lecteur d’écran et je remplis la fiche. Je contrôle l’ordre de lecture, les libellés, puis l’annonce de chaque erreur."
+			},
+			{
+				id: "dev-retry",
+				lesson: ["API et HTTP", "HTTP APIs", "API и HTTP", "واجهات HTTP"],
+				topic: ["API et HTTP · 1", "HTTP APIs · 1", "API и HTTP · 1", "واجهات HTTP · 1"],
+				prompt: ["Une commande est envoyée deux fois. Comment éviter le doublon ?", "An order is submitted twice. How do you prevent duplicates?", "Как избежать дубля при повторе заказа?", "كيف تمنع تكرار طلب أرسل مرتين؟"],
+				hint: ["Précisez le contrat attendu et un cas limite.", "Give the contract and an edge case.", "Опишите контракт и граничный случай.", "حدّد السلوك المتوقع وحالة حدية."],
+				example: "Je donne une clé à la tentative logique et j’impose son unicité côté serveur. Un nouvel envoi identique retrouve la même commande."
+			},
+			{
+				id: "dev-pages",
+				lesson: ["API et HTTP", "HTTP APIs", "API и HTTP", "واجهات HTTP"],
+				topic: ["API et HTTP · 2", "HTTP APIs · 2", "API и HTTP · 2", "واجهات HTTP · 2"],
+				prompt: ["Comment paginer un flux qui reçoit de nouveaux articles ?", "How do you paginate a live feed?", "Как разбить на страницы постоянно растущую ленту?", "كيف تقسّم موجزاً يتجدد باستمرار؟"],
+				hint: ["Précisez le contrat attendu et un cas limite.", "Give the contract and an edge case.", "Опишите контракт и граничный случай.", "حدّد السلوك المتوقع وحالة حدية."],
+				example: "Je trie par date et identifiant puis je reprends après ce couple. Je teste deux articles de même date et une insertion en tête."
+			},
+			{
+				id: "dev-cache",
+				lesson: ["API et HTTP", "HTTP APIs", "API и HTTP", "واجهات HTTP"],
+				topic: ["API et HTTP · 3", "HTTP APIs · 3", "API и HTTP · 3", "واجهات HTTP · 3"],
+				prompt: ["Un profil reste périmé après édition. Où cherchez-vous ?", "A profile stays stale after editing. Where do you look?", "Почему профиль не обновился после правки?", "لماذا تبقى بيانات الملف قديمة بعد التعديل؟"],
+				hint: ["Précisez le contrat attendu et un cas limite.", "Give the contract and an edge case.", "Опишите контракт и граничный случай.", "حدّد السلوك المتوقع وحالة حدية."],
+				example: "Je compare la réponse du serveur avec les données affichées. Si le serveur est à jour, j’invalide la clé du profil et les vues qui le résument."
+			},
+			{
+				id: "dev-evolution",
+				lesson: ["API et HTTP", "HTTP APIs", "API и HTTP", "واجهات HTTP"],
+				topic: ["API et HTTP · 4", "HTTP APIs · 4", "API и HTTP · 4", "واجهات HTTP · 4"],
+				prompt: ["Comment renommer un champ sans casser les anciennes applications ?", "How do you rename a field without breaking older apps?", "Как переименовать поле, сохранив старые клиенты?", "كيف تغيّر اسم حقل مع دعم الإصدارات القديمة؟"],
+				hint: ["Précisez le contrat attendu et un cas limite.", "Give the contract and an edge case.", "Опишите контракт и граничный случай.", "حدّد السلوك المتوقع وحالة حدية."],
+				example: "Je publie le nouveau champ à côté de l’ancien. Je mesure l’utilisation de l’ancienne version avant de fixer une date de retrait."
+			},
+			{
+				id: "dev-query",
+				lesson: ["PostgreSQL", "PostgreSQL", "PostgreSQL", "PostgreSQL"],
+				topic: ["PostgreSQL · 1", "PostgreSQL · 1", "PostgreSQL · 1", "PostgreSQL · 1"],
+				prompt: ["Une recherche par ville prend trois secondes. Par où commencer ?", "A city search takes three seconds. Where do you start?", "Поиск по городу занимает три секунды. С чего начнёте?", "البحث بالمدينة يستغرق ثلاث ثوان. من أين تبدأ؟"],
+				hint: ["Décrivez les données et le contrôle après modification.", "Describe the data and how you verify the change.", "Опишите данные и проверку результата.", "صف البيانات وكيف تتحقق من النتيجة."],
+				example: "Je consulte le plan sur des données représentatives. Je compare les lignes lues et renvoyées avant de tester un index adapté au filtre."
+			},
+			{
+				id: "dev-race",
+				lesson: ["PostgreSQL", "PostgreSQL", "PostgreSQL", "PostgreSQL"],
+				topic: ["PostgreSQL · 2", "PostgreSQL · 2", "PostgreSQL · 2", "PostgreSQL · 2"],
+				prompt: ["Deux clients réservent la dernière place. Que garantit la base ?", "Two people book the last seat. What should the database guarantee?", "Двое бронируют последнее место. Как защититься от двойной брони?", "شخصان يحجزان آخر مقعد. كيف تمنع الازدواج؟"],
+				hint: ["Décrivez les données et le contrôle après modification.", "Describe the data and how you verify the change.", "Опишите данные и проверку результата.", "صف البيانات وكيف تتحقق من النتيجة."],
+				example: "Je rends unique le couple séance et siège pour les réservations actives. Je simule deux écritures concurrentes et je vérifie qu’une seule aboutit."
+			},
+			{
+				id: "dev-join",
+				lesson: ["PostgreSQL", "PostgreSQL", "PostgreSQL", "PostgreSQL"],
+				topic: ["PostgreSQL · 3", "PostgreSQL · 3", "PostgreSQL · 3", "PostgreSQL · 3"],
+				prompt: ["Pourquoi un total double après une jointure ?", "Why does a total double after a join?", "Почему сумма удвоилась после JOIN?", "لماذا تضاعف المجموع بعد الربط؟"],
+				hint: ["Décrivez les données et le contrôle après modification.", "Describe the data and how you verify the change.", "Опишите данные и проверку результата.", "صف البيانات وكيف تتحقق من النتيجة."],
+				example: "Je contrôle la cardinalité. Si une facture rejoint deux paiements, je regroupe les paiements par facture avant de calculer le total."
+			},
+			{
+				id: "dev-null",
+				lesson: ["PostgreSQL", "PostgreSQL", "PostgreSQL", "PostgreSQL"],
+				topic: ["PostgreSQL · 4", "PostgreSQL · 4", "PostgreSQL · 4", "PostgreSQL · 4"],
+				prompt: ["Comment distinguer un montant inconnu d’un montant nul ?", "How do you distinguish an unknown amount from zero?", "Как отличить неизвестную сумму от нулевой?", "كيف تميّز مبلغاً مجهولاً عن الصفر؟"],
+				hint: ["Décrivez les données et le contrôle après modification.", "Describe the data and how you verify the change.", "Опишите данные и проверку результата.", "صف البيانات وكيف تتحقق من النتيجة."],
+				example: "Je réserve NULL aux montants inconnus. Le rapport affiche séparément le total connu et le nombre de valeurs absentes."
+			},
+			{
+				id: "dev-schema",
+				lesson: ["PostgreSQL", "PostgreSQL", "PostgreSQL", "PostgreSQL"],
+				topic: ["PostgreSQL · 5", "PostgreSQL · 5", "PostgreSQL · 5", "PostgreSQL · 5"],
+				prompt: ["Comment ajouter une colonne obligatoire à une grande table ?", "How do you add a required column to a large table?", "Как добавить обязательную колонку в большую таблицу?", "كيف تضيف عموداً إلزامياً إلى جدول كبير؟"],
+				hint: ["Décrivez les données et le contrôle après modification.", "Describe the data and how you verify the change.", "Опишите данные и проверку результата.", "صف البيانات وكيف تتحقق من النتيجة."],
+				example: "Je crée une colonne facultative et j’adapte les écritures. Je complète les anciennes lignes par lots, contrôle les valeurs manquantes puis active la contrainte."
+			},
+			{
+				id: "dev-time",
+				lesson: ["PostgreSQL", "PostgreSQL", "PostgreSQL", "PostgreSQL"],
+				topic: ["PostgreSQL · 6", "PostgreSQL · 6", "PostgreSQL · 6", "PostgreSQL · 6"],
+				prompt: ["Un rendez-vous change d’heure selon le téléphone. Que vérifiez-vous ?", "An appointment shifts across phones. What do you check?", "Время встречи отличается на телефонах. Что проверите?", "يختلف وقت الموعد بين هاتفين. ماذا تفحص؟"],
+				hint: ["Décrivez les données et le contrôle après modification.", "Describe the data and how you verify the change.", "Опишите данные и проверку результата.", "صف البيانات وكيف تتحقق من النتيجة."],
+				example: "Je compare l’instant stocké, le fuseau du lieu et celui utilisé pour l’affichage. Je teste aussi une date proche du changement d’heure."
+			},
+			{
+				id: "dev-cancel",
+				lesson: ["Go et concurrence", "Go concurrency", "Конкурентность в Go", "التزامن في Go"],
+				topic: ["Go et concurrence · 1", "Go concurrency · 1", "Конкурентность в Go · 1", "التزامن في Go · 1"],
+				prompt: ["Comment arrêter une requête Go devenue inutile ?", "How do you stop an obsolete Go request?", "Как отменить ненужный запрос в Go?", "كيف تلغي طلباً غير ضروري في Go؟"],
+				hint: ["Nommez la ressource et sa condition de libération.", "Name the resource and its release condition.", "Назовите ресурс и условие освобождения.", "اذكر المورد ومتى يتم تحريره."],
+				example: "Je propage le contexte jusqu’au client HTTP et à la base. Je vérifie que l’annulation du parent interrompt aussi les opérations en attente."
+			},
+			{
+				id: "dev-pool",
+				lesson: ["Go et concurrence", "Go concurrency", "Конкурентность в Go", "التزامن في Go"],
+				topic: ["Go et concurrence · 2", "Go concurrency · 2", "Конкурентность в Go · 2", "التزامن في Go · 2"],
+				prompt: ["Dix mille tâches arrivent ensemble. Comment limiter la charge ?", "Ten thousand jobs arrive at once. How do you limit load?", "Как ограничить нагрузку от 10 тысяч задач?", "كيف تحدّ من حمل عشرة آلاف مهمة؟"],
+				hint: ["Nommez la ressource et sa condition de libération.", "Name the resource and its release condition.", "Назовите ресурс и условие освобождения.", "اذكر المورد ومتى يتم تحريره."],
+				example: "Je borne le nombre de travailleurs et la file. Je mesure le temps d’attente et je définis le comportement quand la file est pleine."
+			},
+			{
+				id: "dev-channel",
+				lesson: ["Go et concurrence", "Go concurrency", "Конкурентность в Go", "التزامن في Go"],
+				topic: ["Go et concurrence · 3", "Go concurrency · 3", "Конкурентность в Go · 3", "التزامن في Go · 3"],
+				prompt: ["Qui ferme un canal alimenté par plusieurs producteurs ?", "Who closes a channel with multiple producers?", "Кто закрывает канал с несколькими отправителями?", "من يغلق قناة يكتب فيها عدة منتجين؟"],
+				hint: ["Nommez la ressource et sa condition de libération.", "Name the resource and its release condition.", "Назовите ресурс и условие освобождения.", "اذكر المورد ومتى يتم تحريره."],
+				example: "Un coordinateur attend la fin de tous les producteurs avant de fermer le canal. Aucun producteur ne ferme seul le canal partagé."
+			},
+			{
+				id: "dev-shared",
+				lesson: ["Go et concurrence", "Go concurrency", "Конкурентность в Go", "التزامن في Go"],
+				topic: ["Go et concurrence · 4", "Go concurrency · 4", "Конкурентность в Go · 4", "التزامن في Go · 4"],
+				prompt: ["Deux goroutines modifient une même map. Que proposez-vous ?", "Two goroutines update one map. What do you suggest?", "Две горутины меняют общую map. Ваш подход?", "تعدّل مهمتان خريطة مشتركة في Go. ماذا تقترح؟"],
+				hint: ["Nommez la ressource et sa condition de libération.", "Name the resource and its release condition.", "Назовите ресурс и условие освобождения.", "اذكر المورد ومتى يتم تحريره."],
+				example: "Je protège les lectures et écritures avec le même verrou. Je lance ensuite les tests concurrents avec le détecteur de courses de Go."
+			},
+			{
+				id: "dev-flaky",
+				lesson: ["Tests et livraison", "Testing and delivery", "Тесты и выпуск", "الاختبارات والإصدار"],
+				topic: ["Tests et livraison · 1", "Testing and delivery · 1", "Тесты и выпуск · 1", "الاختبارات والإصدار · 1"],
+				prompt: ["Un test échoue une fois sur vingt. Que faites-vous ?", "A test fails once in twenty runs. What do you do?", "Тест падает раз в 20 запусков. Что делать?", "يفشل اختبار مرة كل عشرين محاولة. ماذا تفعل؟"],
+				hint: ["Donnez une preuve reproductible et un critère de réussite.", "Give reproducible evidence and a success criterion.", "Укажите способ воспроизведения и критерий успеха.", "اذكر طريقة التكرار ومعيار النجاح."],
+				example: "Je conserve la graine et l’ordre des tests. J’isole les dépendances à l’horloge et aux données partagées avant de répéter le scénario."
+			},
+			{
+				id: "dev-boundary",
+				lesson: ["Tests et livraison", "Testing and delivery", "Тесты и выпуск", "الاختبارات والإصدار"],
+				topic: ["Tests et livraison · 2", "Testing and delivery · 2", "Тесты и выпуск · 2", "الاختبارات والإصدار · 2"],
+				prompt: ["Comment tester une remise à partir de 50 € ?", "How would you test a discount starting at €50?", "Как проверить скидку от 50 €?", "كيف تختبر خصماً يبدأ من 50 يورو؟"],
+				hint: ["Donnez une preuve reproductible et un critère de réussite.", "Give reproducible evidence and a success criterion.", "Укажите способ воспроизведения и критерий успеха.", "اذكر طريقة التكرار ومعيار النجاح."],
+				example: "Je vérifie 49,99 €, 50 € et 50,01 €. Je précise si les frais de livraison entrent dans le seuil et je calcule en centimes."
+			},
+			{
+				id: "dev-rollback",
+				lesson: ["Tests et livraison", "Testing and delivery", "Тесты и выпуск", "الاختبارات والإصدار"],
+				topic: ["Tests et livraison · 3", "Testing and delivery · 3", "Тесты и выпуск · 3", "الاختبارات والإصدار · 3"],
+				prompt: ["Quand interrompre un déploiement progressif ?", "When would you stop a staged rollout?", "Когда остановить поэтапный релиз?", "متى توقف إصداراً تدريجياً؟"],
+				hint: ["Donnez une preuve reproductible et un critère de réussite.", "Give reproducible evidence and a success criterion.", "Укажите способ воспроизведения и критерий успеха.", "اذكر طريقة التكرار ومعيار النجاح."],
+				example: "Je compare les erreurs du nouveau groupe au groupe témoin. Si le seuil convenu est dépassé, je suspends la diffusion et je contrôle le retour à la normale."
+			},
+			{
+				id: "dev-mock",
+				lesson: ["Tests et livraison", "Testing and delivery", "Тесты и выпуск", "الاختبارات والإصدار"],
+				topic: ["Tests et livraison · 4", "Testing and delivery · 4", "Тесты и выпуск · 4", "الاختبارات والإصدار · 4"],
+				prompt: ["Quand remplacer un service externe par un faux ?", "When would you fake an external service?", "Когда использовать имитацию внешнего сервиса?", "متى تستبدل خدمة خارجية بمحاكاة؟"],
+				hint: ["Donnez une preuve reproductible et un critère de réussite.", "Give reproducible evidence and a success criterion.", "Укажите способ воспроизведения и критерий успеха.", "اذكر طريقة التكرار ومعيار النجاح."],
+				example: "Je simule les délais et les erreurs rares en tests locaux. Un test de contrat séparé vérifie que le format simulé correspond encore au service."
+			},
+			{
+				id: "dev-review",
+				lesson: ["Tests et livraison", "Testing and delivery", "Тесты и выпуск", "الاختبارات والإصدار"],
+				topic: ["Tests et livraison · 5", "Testing and delivery · 5", "Тесты и выпуск · 5", "الاختبارات والإصدار · 5"],
+				prompt: ["Une revue bloque votre livraison. Comment avancez-vous ?", "A review blocks release. How do you proceed?", "Ревью блокирует выпуск. Как поступите?", "تؤخر المراجعة الإصدار. كيف تتقدم؟"],
+				hint: ["Donnez une preuve reproductible et un critère de réussite.", "Give reproducible evidence and a success criterion.", "Укажите способ воспроизведения и критерий успеха.", "اذكر طريقة التكرار ومعيار النجاح."],
+				example: "Je distingue les problèmes de comportement des préférences de style. Je propose un test pour trancher le premier point et une règle de formatage pour le second."
+			},
+			{
+				id: "dev-metric",
+				lesson: ["Tests et livraison", "Testing and delivery", "Тесты и выпуск", "الاختبارات والإصدار"],
+				topic: ["Tests et livraison · 6", "Testing and delivery · 6", "Тесты и выпуск · 6", "الاختبارات والإصدار · 6"],
+				prompt: ["Comment prouver qu’un écran est plus rapide ?", "How do you prove a screen is faster?", "Как доказать, что экран ускорился?", "كيف تثبت أن الشاشة أصبحت أسرع؟"],
+				hint: ["Donnez une preuve reproductible et un critère de réussite.", "Give reproducible evidence and a success criterion.", "Укажите способ воспроизведения и критерий успеха.", "اذكر طريقة التكرار ومعيار النجاح."],
+				example: "Je mesure le délai jusqu’à la première interaction possible. Je compare les mêmes appareils et réseaux en séparant les démarrages à froid des suivants."
+			},
 		]
 	},
 	{
