@@ -5,7 +5,7 @@ import { AtkinsonHyperlegibleNext_400Regular } from '@expo-google-fonts/atkinson
 import { AtkinsonHyperlegibleNext_700Bold } from '@expo-google-fonts/atkinson-hyperlegible-next/700Bold';
 import { Interview } from './src/Interview';
 import { useRef, useState } from 'react';
-import { Keyboard, ScrollView, StatusBar, useWindowDimensions, Text, View } from 'react-native';
+import { Linking, Pressable, Keyboard, ScrollView, StatusBar, useWindowDimensions, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { roles } from './src/catalog';
 import { labels, languages } from './src/labels';
@@ -19,6 +19,7 @@ export default function App()
 	const [ui, setUi] = useState(0);
 	const [language, setLanguage] = useState(0);
 	const [job, setJob] = useState(0);
+	const [brokenLink, setBrokenLink] = useState(false);
 	const [active, setActive] = useState(false);
 	const [ready, error] = useFonts(
 	{
@@ -31,6 +32,20 @@ export default function App()
 	}
 	const role = roles[job];
 	const t = (key: keyof typeof labels) => labels[key][ui];
+
+	function selectRole(index: number)
+	{
+		setBrokenLink(false);
+		setJob(index);
+	}
+
+	function openSource()
+	{
+		if (role.source)
+		{
+			Linking.openURL(role.source).catch(() => setBrokenLink(true));
+		}
+	}
 
 	function scrollToQuestion()
 	{
@@ -56,8 +71,17 @@ export default function App()
 			</View>
 			<Text style={s.accent}>{t('track')}</Text>
 			<View style={s.panel}>
-				<Choice icon="job" label={t('job')} options={roles.map(item => item.name[ui])} value={job} onSelect={setJob} />
+				<Choice icon="job" label={t('job')} options={roles.map(item => item.name[ui])} value={job} onSelect={selectRole} />
 			</View>
+			{role.source && (
+				<View style={s.card}>
+					<Text style={s.body}>{t('caseNote')}</Text>
+					<Pressable accessibilityRole="link" onPress={openSource} style={s.line}>
+						<Text style={[s.accent, { flex: 1, textDecorationLine: 'underline' }]}>{t('source')}</Text>
+					</Pressable>
+					{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
+				</View>
+			)}
 			<View style={[s.line, { backgroundColor: color.sky, padding: 16, borderRadius: 14 }]}>
 				<Icon name="time" size={32} />
 				<View style={{ flex: 1 }}>

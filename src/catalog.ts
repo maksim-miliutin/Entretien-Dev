@@ -4,6 +4,7 @@ export interface Role
 {
 	id: string;
 	name: Translation;
+	source?: string;
 	questions: { id: string; topic: Translation; prompt: Translation; hint: Translation; example: string }[];
 }
 
@@ -209,6 +210,41 @@ export const roles: Role[] = [
 				prompt: ["Qu’aimeriez-vous savoir avant de rejoindre l’équipe ?", "What would you like to know before joining the team?", "Что вы хотите узнать перед выходом в команду?", "ماذا تود أن تعرف قبل الانضمام للفريق؟"],
 				hint: ["Posez une question sur les objectifs et une sur l’accompagnement.", "Ask about goals and support.", "Спросите о первых задачах и поддержке.", "اسأل عن الأهداف والدعم."],
 				example: "Quel résultat attendez-vous de la personne recrutée au bout de trois mois ? Et avec qui travaillerai-je pour prendre en main les outils de l’équipe ?"
+			},
+		]
+	},
+	{
+		id: "case-ops",
+		name: ["Doctolib · Fiabilité", "Doctolib · Reliability", "Doctolib · Надёжность", "Doctolib · الموثوقية"],
+		source: "https://careers.doctolib.fr/jobs/senior-site-reliability-engineer-observability-x-f-m-8c71a613-aff3-485c-9cdd-bee89ed8f396/",
+		questions: [
+			{
+				id: "case-ops-latency",
+				topic: ["Latence", "Latency", "Задержка", "زمن الاستجابة"],
+				prompt: ["La recherche de créneaux ralentit après une mise en ligne. Que mesurez-vous ?", "Slot search slows after a release. What do you measure?", "После релиза поиск свободного времени замедлился. Что измерите?", "أصبح البحث عن المواعيد بطيئاً بعد التحديث. ماذا تقيس؟"],
+				hint: ["Comparez le 95e percentile et les erreurs avant et après.", "Compare p95 and errors before and after.", "Сравните 95-й процентиль и ошибки до и после.", "قارن المئين 95 والأخطاء قبل التحديث وبعده."],
+				example: "Je compare le temps de réponse au 95e percentile à volume comparable. Je sépare les recherches réussies des erreurs, puis je consulte une trace lente pour isoler l’étape qui a changé."
+			},
+			{
+				id: "case-ops-alerts",
+				topic: ["Alertes", "Alerts", "Оповещения", "التنبيهات"],
+				prompt: ["Votre équipe reçoit 80 alertes pour une seule panne. Que changez-vous ?", "One incident generates 80 alerts. What do you change?", "Один сбой вызывает 80 оповещений. Что измените?", "تلقّى الفريق 80 تنبيهاً لعطل واحد. ماذا تغيّر؟"],
+				hint: ["Distinguez le symptôme utilisateur des signaux de diagnostic.", "Separate user impact from diagnostic signals.", "Разделите влияние на пользователя и диагностику.", "افصل أثر العطل على المستخدم عن مؤشرات التشخيص."],
+				example: "Je regroupe les alertes par incident et je garde une notification urgente pour l’impact utilisateur. Avant de modifier les seuils, je rejoue la chronologie de la panne pour vérifier que le premier signal reste visible."
+			},
+			{
+				id: "case-ops-dark",
+				topic: ["Données absentes", "Missing data", "Пропуск данных", "بيانات مفقودة"],
+				prompt: ["Le tableau indique zéro erreur mais les réservations chutent. Quelle est votre première hypothèse ?", "The dashboard shows zero errors but bookings drop. What do you check first?", "На графике нет ошибок, но записей стало меньше. Что проверите первым?", "لا تظهر أخطاء لكن الحجوزات تتراجع. ماذا تتحقق منه أولاً؟"],
+				hint: ["Vérifiez la fraîcheur des données et une seconde source.", "Check freshness and a second source.", "Проверьте свежесть метрик и второй источник.", "تحقق من حداثة البيانات ومصدر آخر."],
+				example: "Je vérifie la date du dernier événement et le nombre total de requêtes. Je compare ensuite le compteur de réservations à un signal indépendant. Zéro erreur sans trafic ne prouve rien."
+			},
+			{
+				id: "case-ops-handoff",
+				topic: ["Communication", "Communication", "Коммуникация", "التواصل"],
+				prompt: ["Comment expliquez-vous une panne en cours à une équipe non technique ?", "How do you explain an ongoing outage to nontechnical colleagues?", "Как объяснить текущий сбой коллегам без технического опыта?", "كيف تشرح عطلاً مستمراً لزملاء غير تقنيين؟"],
+				hint: ["Indiquez le périmètre, les inconnues et le prochain point.", "Give the scope, unknowns and next update.", "Укажите масштаб, неизвестные и время следующего сообщения.", "حدّد النطاق وما لا تعرفه وموعد التحديث."],
+				example: "Depuis dix minutes, certains utilisateurs ne voient plus les créneaux disponibles. Nous vérifions si la confirmation des rendez-vous est aussi touchée. Je vous donne des nouvelles dans quinze minutes, même si la cause reste inconnue."
 			},
 		]
 	},
