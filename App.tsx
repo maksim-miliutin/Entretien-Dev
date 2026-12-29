@@ -1,3 +1,4 @@
+import { Choice } from './src/Choice';
 import { Icon } from './src/Icon';
 import { useFonts } from 'expo-font';
 import { AtkinsonHyperlegibleNext_400Regular } from '@expo-google-fonts/atkinson-hyperlegible-next/400Regular';
@@ -28,17 +29,6 @@ export default function App()
 	const role = roles[job];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
-	function choices(items: string[], current: number, choose: (value: number) => void)
-	{
-		return (
-			<View style={s.row}>
-				{items.map((label, index) => (
-					<Button key={label} label={label} selected={current === index} action={() => choose(index)} />
-				))}
-			</View>
-		);
-	}
-
 	const setup = (
 		<>
 			<View style={s.line}>
@@ -49,16 +39,15 @@ export default function App()
 				<Icon name="mic" size={104} />
 			</View>
 			<Text style={s.accent}>{t('languages')}</Text>
-			<View style={s.card}>
-				<Text style={s.label}>{t('ui')}</Text>
-				{choices(languages, ui, setUi)}
-				<Text style={s.label}>{t('language')}</Text>
-				{choices(languages, language, setLanguage)}
+			<View style={s.panel}>
+				<Choice icon="world" label={t('ui')} options={languages} value={ui} onSelect={setUi} />
+				<View style={s.rule}>
+					<Choice icon="speech" label={t('language')} options={languages} value={language} onSelect={setLanguage} />
+				</View>
 			</View>
 			<Text style={s.accent}>{t('track')}</Text>
-			<View style={s.card}>
-				<Text style={s.label}>{t('job')}</Text>
-				{choices(roles.map(item => item.name[ui]), job, setJob)}
+			<View style={s.panel}>
+				<Choice icon="job" label={t('job')} options={roles.map(item => item.name[ui])} value={job} onSelect={setJob} />
 			</View>
 			<View style={[s.line, { backgroundColor: color.sky, padding: 16, borderRadius: 14 }]}>
 				<Icon name="time" size={32} />
