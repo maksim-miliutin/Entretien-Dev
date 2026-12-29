@@ -1,10 +1,12 @@
+import { Icon } from './Icon';
+import { Pressable } from 'react-native';
 import { Timer } from './Timer';
 import { useState } from 'react';
 import { useProgress } from './useProgress';
 import { Text, TextInput, View } from 'react-native';
 import type { Role } from './catalog';
 import { labels } from './labels';
-import { Button, s } from './ui';
+import { Button, color, s } from './ui';
 
 interface InterviewProps
 {
@@ -53,19 +55,42 @@ export function Interview({ role, ui, language, exit }: InterviewProps)
 	const last = position === role.questions.length - 1;
 	return (
 		<>
-			<View style={s.row}>
-				<Button label={t('back')} action={exit} />
+			<View style={s.line}>
+				<Pressable accessibilityRole="button" onPress={exit} style={s.line}>
+					<Icon name="left" mirror={ui === 3} />
+					<Text style={s.accent}>{t('back')}</Text>
+				</Pressable>
+				<Text style={[s.small, { flex: 1, textAlign: 'right' }]}>{role.name[ui]}</Text>
+			</View>
+			<View style={s.row} accessibilityLabel={String(position + 1) + ' / ' + role.questions.length}>
+				{role.questions.map((item, index) => (
+					<View key={item.id} style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: index <= position ? color.navy : color.line }} />
+				))}
 			</View>
 			<View style={s.card}>
-				<Text style={s.brand}>{position + 1} / {role.questions.length} · {question.topic[ui]}</Text>
+				<Text style={s.accent}>{position + 1} / {role.questions.length} · {question.topic[ui]}</Text>
 				<Text style={[s.title, { textAlign: language === 3 ? 'right' : 'left' }]}>{question.prompt[language]}</Text>
 				<Timer key={question.id} ui={ui} />
-				<View style={s.row}>
-					{ui !== language && <Button label={t('translation')} selected={translation} action={() => setTranslation(!translation)} />}
-					<Button label={t('hint')} selected={hint} action={() => setHint(!hint)} />
-				</View>
-				{translation && <Text style={s.body}>{question.prompt[ui]}</Text>}
-				{hint && <Text style={s.body}>{question.hint[ui]}</Text>}
+			</View>
+			<View style={s.panel}>
+				{ui !== language && (
+					<Pressable accessibilityRole="button" accessibilityState={{ expanded: translation }} onPress={() => setTranslation(!translation)}>
+						<View style={[s.line, { padding: 14 }]}>
+							<Icon name="speech" />
+							<Text style={[s.accent, { flex: 1 }]}>{t('translation')}</Text>
+							<Icon name="down" />
+						</View>
+						{translation && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.prompt[ui]}</Text>}
+					</Pressable>
+				)}
+				<Pressable accessibilityRole="button" accessibilityState={{ expanded: hint }} onPress={() => setHint(!hint)} style={ui !== language && s.rule}>
+					<View style={[s.line, { padding: 14 }]}>
+						<Icon name="bulb" />
+						<Text style={[s.accent, { flex: 1 }]}>{t('hint')}</Text>
+						<Icon name="down" />
+					</View>
+					{hint && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.hint[ui]}</Text>}
+				</Pressable>
 			</View>
 			<View style={s.card}>
 				<Text style={s.label}>{t('notes')}</Text>
