@@ -1,7 +1,8 @@
+import { Icon } from './Icon';
 import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { labels } from './labels';
-import { Button, s } from './ui';
+import { color, s } from './ui';
 import { clock, duration } from './time';
 
 export function Timer({ ui }: { ui: number })
@@ -46,10 +47,19 @@ export function Timer({ ui }: { ui: number })
 	}
 
 	return (
-		<View style={[s.row, { alignItems: 'center' }]}>
-			<Text style={s.brand}>{clock(remaining)}</Text>
-			<Button label={deadline ? labels.pause[ui] : labels.timer[ui]} action={toggle} />
-			<Button label={labels.reset[ui]} action={reset} />
+		<View style={[s.line, { backgroundColor: color.sky, borderRadius: 12, padding: 8 }]}>
+			<Pressable
+				accessibilityRole="button"
+				accessibilityLabel={deadline ? labels.pause[ui] : labels.timer[ui]}
+				onPress={toggle}
+				style={{ backgroundColor: color.navy, padding: 11, borderRadius: 24 }}
+			>
+				<Icon name={deadline ? 'pause' : 'play'} />
+			</Pressable>
+			<Text style={[s.brand, { flex: 1, fontVariant: ['tabular-nums'], fontSize: 24 }]}>{clock(remaining)}</Text>
+			<Pressable accessibilityRole="button" accessibilityLabel={labels.reset[ui]} onPress={reset} style={{ padding: 10 }}>
+				<Icon name="reset" />
+			</Pressable>
 		</View>
 	);
 }
