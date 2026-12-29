@@ -1,6 +1,8 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	lesson: ['Séance', 'Lesson', 'Занятие', 'الدرس'],
+	basics: ['Les bases', 'Essentials', 'Основы', 'الأساسيات'],
 	mode: ['Type de séance', 'Practice mode', 'Тип тренировки', 'نوع التدريب'],
 	professions: ['Par métier', 'By role', 'По профессии', 'حسب المهنة'],
 	hr: ['Entretien RH', 'HR interview', 'Собеседование с HR', 'مقابلة الموارد البشرية'],

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { roles } from '../src/catalog.ts';
+import { lessonsFor, roles } from '../src/catalog.ts';
 
 test('Each question has a stable unique id and four translations', () =>
 {
@@ -44,6 +44,21 @@ test('Practice cases link to role descriptions on employer domains', () =>
 		const url = new URL(role.source);
 		assert.equal(url.protocol, 'https:');
 		assert.ok(hosts.includes(url.hostname));
-		assert.equal(role.questions.length, 4);
+		assert.equal(lessonsFor(role)[0].questions.length, 4);
+	}
+});
+
+test('Lessons preserve progress keys, question order and company links', () =>
+{
+	for (const role of roles)
+	{
+		const lessons = lessonsFor(role);
+		assert.deepEqual(lessons.flatMap(item => item.questions), role.questions);
+		for (const lesson of lessons)
+		{
+			assert.equal(lesson.id, role.id);
+			assert.equal(lesson.source, role.source);
+			assert.ok(lesson.questions.length >= 3 && lesson.questions.length <= 6);
+		}
 	}
 });
