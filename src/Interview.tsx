@@ -20,6 +20,7 @@ interface InterviewProps
 export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 {
 	const [position, setPosition] = useState(0);
+	const [example, setExample] = useState(false);
 	const [hint, setHint] = useState(false);
 	const [translation, setTranslation] = useState(false);
 	const { progress, status, update } = useProgress(role.id, language);
@@ -28,6 +29,7 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 
 	function move(target: number)
 	{
+		setExample(false);
 		setHint(false);
 		setTranslation(false);
 		setPosition(target);
@@ -122,6 +124,22 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 					</View>
 					{hint && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.hint[ui]}</Text>}
 				</Pressable>
+				<Pressable
+					accessibilityRole="button"
+					accessibilityState={{ expanded: example }}
+					onPress={() => setExample(!example)}
+					style={[s.rule, s.line, { padding: 14 }]}
+				>
+					<Icon name="job" />
+					<Text style={[s.accent, { flex: 1 }]}>{t('example')}</Text>
+					<Icon name="down" />
+				</Pressable>
+				{example && (
+					<View style={{ padding: 14, paddingTop: 0, gap: 8 }}>
+						<Text selectable style={[s.body, { textAlign: 'left', writingDirection: 'ltr' }]}>{question.example}</Text>
+						<Text style={s.small}>{t('adapt')}</Text>
+					</View>
+				)}
 			</View>
 			<View style={{ gap: 8 }}>
 				<Text style={s.accent}>{t('notes')}</Text>

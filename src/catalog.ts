@@ -4,7 +4,7 @@ export interface Role
 {
 	id: string;
 	name: Translation;
-	questions: { id: string; topic: Translation; prompt: Translation; hint: Translation }[];
+	questions: { id: string; topic: Translation; prompt: Translation; hint: Translation; example: string }[];
 }
 
 export const roles: Role[] = [
@@ -16,37 +16,43 @@ export const roles: Role[] = [
 				id: "dev-introduction",
 				topic: ["Présentation","Introduction","Презентация","التعريف"],
 				prompt: ["Parlez-moi d’un projet dont vous êtes fier.","Tell me about a project you are proud of.","Расскажите о проекте, которым гордитесь.","حدّثني عن مشروع تفتخر به."],
-				hint: ["Précisez votre contribution et un résultat vérifiable.","Describe your contribution and a measurable outcome.","Объясните свой вклад и приведите проверяемый результат.","وضّح مساهمتك ونتيجة يمكن التحقق منها."]
+				hint: ["Précisez votre contribution et un résultat vérifiable.","Describe your contribution and a measurable outcome.","Объясните свой вклад и приведите проверяемый результат.","وضّح مساهمتك ونتيجة يمكن التحقق منها."],
+				example: "J’ai créé un tableau de suivi des bus. J’ai séparé les passages observés des horaires prévus pour que les voyageurs voient quand les données manquent."
 			},
 			{
 				id: "dev-data",
 				topic: ["Données","Data","Данные","البيانات"],
 				prompt: ["Comment distinguer un bus en retard d’une donnée manquante ?","How do you distinguish a late bus from missing data?","Как отличить опоздание автобуса от пропуска данных?","كيف تميّز بين تأخر الحافلة وغياب البيانات؟"],
-				hint: ["Expliquez comment traiter une coupure de vingt minutes.","Explain how a twenty-minute outage affects your statistics.","Поясните, как двадцать минут без данных повлияют на статистику.","اشرح أثر انقطاع البيانات لعشرين دقيقة على الإحصاءات."]
+				hint: ["Expliquez comment traiter une coupure de vingt minutes.","Explain how a twenty-minute outage affects your statistics.","Поясните, как двадцать минут без данных повлияют на статистику.","اشرح أثر انقطاع البيانات لعشرين دقيقة على الإحصاءات."],
+				example: "Je vérifie d’abord si les autres véhicules transmettent encore leur position. Sans observation fiable, je classe le passage comme inconnu et je publie le taux de couverture."
 			},
 			{
 				id: "dev-reliability",
 				topic: ["Fiabilité","Reliability","Надёжность","الموثوقية"],
 				prompt: ["Que faites-vous si la lecture d’une facture est ambiguë ?","What if a scan gives two possible invoice totals?","Что делать, если при сканировании счёта распознаны две разные суммы?","ماذا تفعل إذا أعطى مسح الفاتورة مبلغين محتملين؟"],
-				hint: ["Décrivez la vérification manuelle et les tests.","Explain manual verification and regression tests.","Опишите ручную проверку и тест на повторение ошибки.","اشرح المراجعة اليدوية واختبار عدم تكرار الخطأ."]
+				hint: ["Décrivez la vérification manuelle et les tests.","Explain manual verification and regression tests.","Опишите ручную проверку и тест на повторение ошибки.","اشرح المراجعة اليدوية واختبار عدم تكرار الخطأ."],
+				example: "J’affiche la zone du document avec les deux montants possibles. La personne confirme le bon chiffre avant l’enregistrement. Je garde un cas de test anonymisé."
 			},
 			{
 				id: "dev-network",
 				topic: ["Réseau","Network","Сеть","الشبكة"],
 				prompt: ["Un site ne répond plus. Par où commencez-vous ?","A website stops responding. Where do you start?","Сайт перестал отвечать. С чего начнёте?","توقف موقع عن الاستجابة. من أين تبدأ؟"],
-				hint: ["Comparez deux appareils et deux réseaux.","Compare two devices and two networks.","Сравните работу на двух устройствах и в двух сетях.","قارن بين جهازين وشبكتين."]
+				hint: ["Comparez deux appareils et deux réseaux.","Compare two devices and two networks.","Сравните работу на двух устройствах и в двух сетях.","قارن بين جهازين وشبكتين."],
+				example: "Je compare le même site sur deux appareils, puis sur deux réseaux. Si seul un navigateur échoue, je vérifie ses paramètres avant de changer la configuration du réseau."
 			},
 			{
 				id: "dev-design",
 				topic: ["Conception","Design","Проектирование","التصميم"],
 				prompt: ["Comment éviter de supprimer le mauvais fichier ?","How do you avoid deleting the wrong file?","Как избежать удаления нужного файла?","كيف تتجنب حذف الملف الخطأ؟"],
-				hint: ["Comparez les contenus avant de demander confirmation.","Discuss content comparison and confirmation.","Расскажите о сравнении содержимого и подтверждении удаления.","اشرح مقارنة المحتوى وطلب التأكيد قبل الحذف."]
+				hint: ["Comparez les contenus avant de demander confirmation.","Discuss content comparison and confirmation.","Расскажите о сравнении содержимого и подтверждении удаления.","اشرح مقارنة المحتوى وطلب التأكيد قبل الحذف."],
+				example: "Je compare le contenu des fichiers puis je propose une mise à la corbeille. Si un fichier a changé depuis la comparaison, j’annule l’opération et je relance la vérification."
 			},
 			{
 				id: "dev-teamwork",
 				topic: ["Collaboration","Teamwork","Команда","التعاون"],
 				prompt: ["Comment expliquez-vous un désaccord technique ?","How did you handle a technical disagreement?","Как вы разрешили техническое разногласие?","كيف تعاملت مع خلاف تقني؟"],
-				hint: ["Donnez un exemple de compromis et son résultat.","Give an example of a compromise and its outcome.","Приведите пример компромисса и его результата.","اذكر مثالاً لحل وسط ونتيجته."]
+				hint: ["Donnez un exemple de compromis et son résultat.","Give an example of a compromise and its outcome.","Приведите пример компромисса и его результата.","اذكر مثالاً لحل وسط ونتيجته."],
+				example: "Nous hésitions entre livrer immédiatement et ajouter un test. J’ai reproduit le cas en réunion. Nous avons ajouté le test ciblé et livré le reste comme prévu."
 			},
 		]
 	},
@@ -58,19 +64,22 @@ export const roles: Role[] = [
 				id: "sales-needs",
 				topic: ["Besoins","Needs","Потребности","الاحتياجات"],
 				prompt: ["Comment conseillez-vous un client qui hésite entre deux modèles ?","How would you help a customer choose between two models?","Как поможете покупателю выбрать одну из двух моделей?","كيف تساعد عميلاً متردداً بين طرازين؟"],
-				hint: ["Demandez l’usage prévu et le budget, puis comparez un critère clé.","Ask about use and budget, then compare one key feature.","Уточните цель и бюджет, сравните важную для клиента характеристику.","اسأل عن الاستخدام والميزانية ثم قارن ميزة أساسية."]
+				hint: ["Demandez l’usage prévu et le budget, puis comparez un critère clé.","Ask about use and budget, then compare one key feature.","Уточните цель и бюджет, сравните важную для клиента характеристику.","اسأل عن الاستخدام والميزانية ثم قارن ميزة أساسية."],
+				example: "Je demande à quelle fréquence le client utilisera le produit et sur quel terrain. Ensuite, je compare les deux modèles sur le critère qui compte pour lui."
 			},
 			{
 				id: "sales-price",
 				topic: ["Prix","Price","Цена","السعر"],
 				prompt: ["Le client trouve le produit trop cher. Que dites-vous ?","A customer says it costs too much. What do you say?","Клиент говорит, что товар слишком дорогой. Что ответите?","يرى العميل أن السعر مرتفع. ماذا تقول؟"],
-				hint: ["Reconnaissez la contrainte et proposez une alternative précise.","Acknowledge the budget and offer a specific alternative.","Учтите бюджет и предложите конкретную замену.","راعِ ميزانية العميل واقترح بديلاً محدداً."]
+				hint: ["Reconnaissez la contrainte et proposez une alternative précise.","Acknowledge the budget and offer a specific alternative.","Учтите бюджет и предложите конкретную замену.","راعِ ميزانية العميل واقترح بديلاً محدداً."],
+				example: "Je comprends votre limite. Ce modèle coûte moins cher et convient au même usage occasionnel. Voulez-vous comparer le poids et le confort avant de décider ?"
 			},
 			{
 				id: "sales-stock",
 				topic: ["Stock","Stock","Наличие","المخزون"],
 				prompt: ["Comment gérez-vous une rupture de stock ?","What would you do if an item sold out?","Что предложите, если товара нет в наличии?","ماذا تقترح إذا نفد المنتج؟"],
-				hint: ["Vérifiez les autres magasins avant de promettre une date.","Check nearby stores before promising a date.","Проверьте соседние магазины, прежде чем обещать срок.","تحقق من الفروع القريبة قبل أن تعد بموعد."]
+				hint: ["Vérifiez les autres magasins avant de promettre une date.","Check nearby stores before promising a date.","Проверьте соседние магазины, прежде чем обещать срок.","تحقق من الفروع القريبة قبل أن تعد بموعد."],
+				example: "Je vérifie la référence dans les magasins voisins. Si je ne peux pas confirmer une date, je propose une alternative disponible et je précise la différence."
 			},
 		]
 	},
@@ -82,19 +91,22 @@ export const roles: Role[] = [
 				id: "hotel-booking",
 				topic: ["Réservation","Booking","Бронь","الحجز"],
 				prompt: ["Une réservation est introuvable. Que faites-vous ?","A booking is missing. What do you do?","Бронь не находится в системе. Как поступите?","لا يظهر الحجز في النظام. ماذا تفعل؟"],
-				hint: ["Vérifiez la référence et les dates, puis proposez une solution.","Check the booking reference and dates, then suggest an option.","Сверьте номер брони и даты, предложите решение.","راجع رقم الحجز والتواريخ ثم اقترح حلاً."]
+				hint: ["Vérifiez la référence et les dates, puis proposez une solution.","Check the booking reference and dates, then suggest an option.","Сверьте номер брони и даты, предложите решение.","راجع رقم الحجز والتواريخ ثم اقترح حلاً."],
+				example: "Je vérifie votre confirmation, les dates et le nom de réservation. Je consulte ensuite les autres canaux de réservation avant de vous proposer une solution."
 			},
 			{
 				id: "hotel-noise",
 				topic: ["Bruit","Noise","Шум","الضوضاء"],
 				prompt: ["Un client se plaint du bruit à minuit. Comment réagissez-vous ?","A guest reports noise at midnight. How do you respond?","В полночь гость жалуется на шум. Что сделаете?","يشكو نزيل من الضوضاء منتصف الليل. كيف تتصرف؟"],
-				hint: ["Écoutez, proposez une action et indiquez quand vous rappellerez.","Listen, offer an action and agree on a follow-up time.","Выслушайте, предложите действие и договоритесь о времени звонка.","استمع واقترح إجراءً وحدد موعداً للمتابعة."]
+				hint: ["Écoutez, proposez une action et indiquez quand vous rappellerez.","Listen, offer an action and agree on a follow-up time.","Выслушайте, предложите действие и договоритесь о времени звонка.","استمع واقترح إجراءً وحدد موعداً للمتابعة."],
+				example: "Je suis désolé pour le bruit. Je contacte tout de suite l’équipe de nuit et je vous rappelle dans dix minutes pour vérifier si la situation s’est améliorée."
 			},
 			{
 				id: "hotel-handover",
 				topic: ["Relève","Handover","Смена","تسليم الوردية"],
 				prompt: ["Comment transmettez-vous une demande en attente ?","How do you hand over an open guest request?","Как передадите просьбу гостя следующей смене?","كيف تنقل طلباً معلقاً إلى الوردية التالية؟"],
-				hint: ["Indiquez le responsable, le délai et les actions déjà prises.","Name the owner, deadline and steps already taken.","Укажите ответственного, срок и уже выполненные действия.","حدّد المسؤول والمهلة وما أُنجز."]
+				hint: ["Indiquez le responsable, le délai et les actions déjà prises.","Name the owner, deadline and steps already taken.","Укажите ответственного, срок и уже выполненные действия.","حدّد المسؤول والمهلة وما أُنجز."],
+				example: "Je note la demande dans le journal de relève avec les démarches déjà faites. Je confirme avec ma collègue qui rappellera le client et à quelle heure."
 			},
 		]
 	},
@@ -106,19 +118,22 @@ export const roles: Role[] = [
 				id: "warehouse-receiving",
 				topic: ["Réception","Receiving","Приёмка","الاستلام"],
 				prompt: ["Vous recevez 18 colis au lieu de 20. Que faites-vous ?","You receive 18 parcels instead of 20. What do you do?","Пришло 18 коробок вместо 20. Что будете делать?","وصلك 18 طرداً بدلاً من 20. ماذا تفعل؟"],
-				hint: ["Recomptez, comparez au bon et signalez l’écart.","Recount, check the delivery note and report the discrepancy.","Пересчитайте, сверьтесь с накладной и сообщите о расхождении.","أعد العد وراجع مستند التسليم وأبلغ عن الفرق."]
+				hint: ["Recomptez, comparez au bon et signalez l’écart.","Recount, check the delivery note and report the discrepancy.","Пересчитайте, сверьтесь с накладной и сообщите о расхождении.","أعد العد وراجع مستند التسليم وأبلغ عن الفرق."],
+				example: "Je recompte les colis avec le livreur et je compare les références au bon. Je signale les deux colis manquants et j’enregistre la quantité réellement reçue."
 			},
 			{
 				id: "warehouse-picking",
 				topic: ["Préparation","Picking","Сборка","التجهيز"],
 				prompt: ["Comment évitez-vous de confondre deux articles similaires ?","How do you avoid mixing up similar items?","Как не перепутать два похожих товара?","كيف تتجنب الخلط بين منتجين متشابهين؟"],
-				hint: ["Expliquez le contrôle de la référence et de la quantité.","Describe how you verify the item code and quantity.","Опишите проверку артикула и количества.","اشرح كيف تتحقق من رمز المنتج والكمية."]
+				hint: ["Expliquez le contrôle de la référence et de la quantité.","Describe how you verify the item code and quantity.","Опишите проверку артикула и количества.","اشرح كيف تتحقق من رمز المنتج والكمية."],
+				example: "Je lis les derniers chiffres de la référence et je contrôle le conditionnement. Si le code scanné ne correspond pas à la commande, je mets la ligne en attente."
 			},
 			{
 				id: "warehouse-priorities",
 				topic: ["Priorités","Priorities","Приоритеты","الأولويات"],
 				prompt: ["Deux camions attendent. Quelle commande préparez-vous en premier ?","Two trucks are waiting. Which order do you pick first?","Ждут два грузовика. Какой заказ соберёте первым?","تنتظر شاحنتان. أي طلب تجهز أولاً؟"],
-				hint: ["Comparez les heures de départ et confirmez avec le responsable.","Compare departure times and confirm with the supervisor.","Сравните время отправки и согласуйте порядок с руководителем.","قارن أوقات المغادرة وأكّد الترتيب مع المشرف."]
+				hint: ["Comparez les heures de départ et confirmez avec le responsable.","Compare departure times and confirm with the supervisor.","Сравните время отправки и согласуйте порядок с руководителем.","قارن أوقات المغادرة وأكّد الترتيب مع المشرف."],
+				example: "Je vérifie les créneaux de départ et les commandes déjà prêtes. Je fais confirmer la priorité par le responsable et j’informe les deux chauffeurs."
 			},
 		]
 	},
@@ -130,19 +145,22 @@ export const roles: Role[] = [
 				id: "restaurant-welcome",
 				topic: ["Accueil","Welcome","Встреча","الاستقبال"],
 				prompt: ["Comment accueillez-vous un groupe sans réservation en plein service ?","How do you welcome a walk-in group during a rush?","Как встретите компанию без брони в час пик?","كيف تستقبل مجموعة بلا حجز وقت الذروة؟"],
-				hint: ["Vérifiez les places et annoncez une attente réaliste.","Check seats and give a realistic wait time.","Проверьте места и назовите реальное время ожидания.","تحقق من المقاعد وقدّم تقديراً واقعياً للانتظار."]
+				hint: ["Vérifiez les places et annoncez une attente réaliste.","Check seats and give a realistic wait time.","Проверьте места и назовите реальное время ожидания.","تحقق من المقاعد وقدّم تقديراً واقعياً للانتظار."],
+				example: "Je vérifie les tables qui se libèrent et le nombre de personnes. Je donne une estimation réaliste et je propose de prévenir le groupe dès qu’une table est prête."
 			},
 			{
 				id: "restaurant-order",
 				topic: ["Commande","Order","Заказ","الطلب"],
 				prompt: ["Vous avez servi le mauvais plat. Que dites-vous au client ?","You served the wrong dish. What do you tell the guest?","Вы принесли другое блюдо. Что скажете гостю?","قدّمت طبقاً خاطئاً. ماذا تقول للضيف؟"],
-				hint: ["Excusez-vous, confirmez la commande et prévenez la cuisine.","Apologize, confirm the order and tell the kitchen.","Извинитесь, уточните заказ и предупредите кухню.","اعتذر وأكّد الطلب وأبلغ المطبخ."]
+				hint: ["Excusez-vous, confirmez la commande et prévenez la cuisine.","Apologize, confirm the order and tell the kitchen.","Извинитесь, уточните заказ и предупредите кухню.","اعتذر وأكّد الطلب وأبلغ المطبخ."],
+				example: "Je vous prie de m’excuser. Vous aviez commandé le plat du jour, c’est bien cela ? Je préviens la cuisine et je reviens vous indiquer le délai."
 			},
 			{
 				id: "restaurant-bill",
 				topic: ["Addition","Bill","Счёт","الحساب"],
 				prompt: ["Quatre personnes veulent payer séparément. Comment procédez-vous ?","Four guests want separate bills. How do you handle it?","Четыре гостя хотят заплатить отдельно. Как поступите?","يريد أربعة ضيوف الدفع بشكل منفصل. كيف تتصرف؟"],
-				hint: ["Clarifiez le partage des plats communs et vérifiez le total.","Clarify how to split shared dishes and verify the total.","Уточните разделение общих блюд и сверьте итог.","وضّح تقسيم الأطباق المشتركة وتحقق من المجموع."]
+				hint: ["Clarifiez le partage des plats communs et vérifiez le total.","Clarify how to split shared dishes and verify the total.","Уточните разделение общих блюд и сверьте итог.","وضّح تقسيم الأطباق المشتركة وتحقق من المجموع."],
+				example: "Je demande comment répartir les plats partagés. Avant les paiements, je vérifie que les quatre sous-totaux correspondent à la note initiale."
 			},
 		]
 	},
