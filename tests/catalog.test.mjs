@@ -26,3 +26,10 @@ test('All interface actions are translated', () =>
 		assert.ok(values.every(value => value.trim()));
 	}
 });
+
+test('Each question has a distinct French sample answer', () =>
+{
+	const examples = roles.flatMap(role => role.questions.map(item => item.example.trim()));
+	assert.ok(examples.every(Boolean));
+	assert.equal(new Set(examples).size, examples.length);
+});

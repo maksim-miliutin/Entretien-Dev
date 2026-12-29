@@ -37,6 +37,8 @@ try
 	await click('Начать интервью');
 	await click('Перевод');
 	await click('Подсказка');
+	await click('Пример на французском');
+	await page.getByText('Используйте факты из своего опыта.').waitFor();
 	await button('Таймер');
 	await page.getByText(/^01:5/).first().waitFor();
 	await button('Пауза');

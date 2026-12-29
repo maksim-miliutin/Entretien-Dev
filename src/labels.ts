@@ -1,6 +1,8 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	example: ['Exemple en français', 'Example in French', 'Пример на французском', 'مثال بالفرنسية'],
+	adapt: ['Adaptez cet exemple à votre expérience.', 'Adapt this example to your own experience.', 'Используйте факты из своего опыта.', 'عدّل المثال حسب خبرتك.'],
 	intro: ['À votre rythme, à voix haute.', 'At your own pace, out loud.', 'Отвечайте вслух в своём темпе.', 'تدرّب بصوت عالٍ على مهل.'],
 	languages: ['Langues', 'Languages', 'Языки', 'اللغات'],
 	track: ['Parcours', 'Practice track', 'Направление', 'المسار'],
