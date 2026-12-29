@@ -1,6 +1,9 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	caseNote: ['Exercices fictifs inspirés du métier. Les questions ne viennent pas de l’employeur.', 'Original practice scenarios based on the role. These are not employer questions.', 'Учебные ситуации по описанию работы. Вопросы составлены для тренировки и не получены от работодателя.', 'تمارين مستوحاة من وصف الوظيفة وليست أسئلة من صاحب العمل.'],
+	source: ['Voir la fiche métier', 'Open job description', 'Описание работы на сайте компании', 'عرض وصف الوظيفة'],
+	unavailable: ['Lien indisponible', 'Link unavailable', 'Ссылка недоступна', 'الرابط غير متاح'],
 	example: ['Exemple en français', 'Example in French', 'Пример на французском', 'مثال بالفرنسية'],
 	adapt: ['Adaptez cet exemple à votre expérience.', 'Adapt this example to your own experience.', 'Используйте факты из своего опыта.', 'عدّل المثال حسب خبرتك.'],
 	intro: ['À votre rythme, à voix haute.', 'At your own pace, out loud.', 'Отвечайте вслух в своём темпе.', 'تدرّب بصوت عالٍ على مهل.'],
