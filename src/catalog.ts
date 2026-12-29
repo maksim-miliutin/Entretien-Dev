@@ -318,4 +318,74 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "case-front",
+		name: ["Accor · Réception", "Accor · Front desk", "Accor · Ресепшен", "Accor · الاستقبال"],
+		source: "https://careers.accor.com/global/en/job/fr-receptionniste-h-f-x-in-mercure-le-plessis-robinson-le-plessis-robinson-fr-jid-98560",
+		questions: [
+			{
+				id: "case-front-early",
+				topic: ["Arrivée anticipée", "Early arrival", "Ранний заезд", "الوصول المبكر"],
+				prompt: ["Il est 10 h et la chambre ne sera prête qu’à 15 h. Que proposez-vous ?", "It is 10 am and the room will be ready at 3 pm. What do you offer?", "Сейчас 10 утра, номер будет готов в 15 часов. Что предложите?", "الساعة العاشرة والغرفة جاهزة عند الثالثة. ماذا تقترح؟"],
+				hint: ["Proposez une option disponible sans garantir une arrivée anticipée.", "Offer an available option without promising early access.", "Предложите вариант без обещания раннего заезда.", "اقترح خياراً متاحاً دون ضمان الدخول المبكر."],
+				example: "La chambre est prévue pour 15 heures. Je peux vérifier si une autre chambre de même catégorie est prête. Sinon, souhaitez-vous laisser vos bagages à la réception si la consigne est disponible ?"
+			},
+			{
+				id: "case-front-dates",
+				topic: ["Changement de dates", "Date change", "Перенос дат", "تعديل المواعيد"],
+				prompt: ["Un client veut décaler son séjour d’une nuit. Que vérifiez-vous ?", "A guest wants to shift their stay by one night. What do you check?", "Гость хочет сдвинуть проживание на сутки. Что проверите?", "يريد النزيل تأجيل إقامته ليلة واحدة. ماذا تتحقق منه؟"],
+				hint: ["Confirmez les deux dates, le tarif et l’accord du client.", "Confirm both dates, rate and guest approval.", "Сверьте обе даты, тариф и согласие клиента.", "أكّد التاريخين والسعر وموافقة النزيل."],
+				example: "Je reformule les nouvelles dates d’arrivée et de départ. Je vérifie la disponibilité et les conditions du tarif, puis je demande votre accord sur le nouveau total avant de modifier la réservation."
+			},
+			{
+				id: "case-front-invoice",
+				topic: ["Facture", "Invoice", "Счёт", "الفاتورة"],
+				prompt: ["Un petit déjeuner apparaît deux fois sur la facture. Comment réagissez-vous ?", "Breakfast appears twice on the invoice. How do you respond?", "Завтрак дважды попал в счёт. Как поступите?", "الفطور مكرر في الفاتورة. كيف تتصرف؟"],
+				hint: ["Vérifiez les dates et le nombre de personnes avant correction.", "Check dates and guest count before correcting.", "Сверьте даты и число гостей до исправления.", "راجع التاريخ وعدد النزلاء قبل التصحيح."],
+				example: "Merci de me l’avoir signalé. Je vérifie les dates et le nombre de couverts avec vous. Si la ligne est en double, je fais corriger la facture et je vous présente le nouveau total."
+			},
+			{
+				id: "case-front-full",
+				topic: ["Hôtel complet", "Fully booked", "Нет мест", "اكتمال الحجز"],
+				prompt: ["Un voyageur sans réservation arrive tard et l’hôtel est complet. Comment l’aidez-vous ?", "A walk-in arrives late and the hotel is full. How do you help?", "Поздно вечером пришёл гость без брони, свободных мест нет. Как поможете?", "وصل مسافر ليلاً بلا حجز والفندق ممتلئ. كيف تساعده؟"],
+				hint: ["Proposez une recherche et vérifiez le prix avant le déplacement.", "Offer a search and check the rate before travel.", "Предложите поиск и уточните цену до поездки.", "اقترح البحث وتحقق من السعر قبل الانتقال."],
+				example: "Nous sommes complets ce soir. Si vous le souhaitez, je peux appeler un établissement voisin pour vérifier la disponibilité et le tarif. Quel budget souhaitez-vous respecter ?"
+			},
+		]
+	},
+	{
+		id: "case-dining",
+		name: ["Accor · Service en salle", "Accor · Table service", "Accor · Обслуживание в зале", "Accor · خدمة الطاولات"],
+		source: "https://careers.accor.com/fr/fr/job/chef-de-rang-le-bar-long-f-h-x-in-le-royal-monceau-raffles-paris-paris-france-jid-121799",
+		questions: [
+			{
+				id: "case-dining-menu",
+				topic: ["Suggestion", "Recommendation", "Рекомендация", "اقتراح"],
+				prompt: ["Un client veut un plat léger et dispose de 25 minutes. Que proposez-vous ?", "A guest wants a light dish and has 25 minutes. What do you suggest?", "Гость хочет лёгкое блюдо и располагает 25 минутами. Что предложите?", "يريد ضيف طبقاً خفيفاً ولديه 25 دقيقة. ماذا تقترح؟"],
+				hint: ["Vérifiez le délai en cuisine et décrivez deux choix.", "Check kitchen timing and describe two choices.", "Сверьте время с кухней и опишите два варианта.", "تحقق من الوقت مع المطبخ وصف خيارين."],
+				example: "Je vais vérifier le délai avec la cuisine. Si vous préférez quelque chose de frais, nous avons une salade de saison. Pour un plat chaud, je peux aussi vous proposer la soupe du jour."
+			},
+			{
+				id: "case-dining-missing",
+				topic: ["Plat épuisé", "Sold out", "Блюдо закончилось", "نفاد الطبق"],
+				prompt: ["La cuisine annonce que le plat commandé est épuisé. Que dites-vous ?", "The kitchen says an ordered dish is sold out. What do you say?", "Заказанное блюдо закончилось. Что скажете гостю?", "نفد الطبق المطلوب. ماذا تقول للضيف؟"],
+				hint: ["Expliquez la différence de prix et attendez la confirmation.", "Mention price differences and wait for confirmation.", "Укажите разницу в цене и дождитесь согласия.", "اذكر فرق السعر وانتظر الموافقة."],
+				example: "Je suis désolé, le dernier plat vient d’être servi. Le chef propose un autre poisson avec la même garniture, deux euros plus cher. Préférez-vous cette option ou souhaitez-vous revoir la carte ?"
+			},
+			{
+				id: "case-dining-delay",
+				topic: ["Retard", "Delay", "Задержка", "تأخير"],
+				prompt: ["Une table attend depuis trente minutes. Comment reprenez-vous le dialogue ?", "A table has waited thirty minutes. How do you reopen the conversation?", "Стол ждёт уже полчаса. Как начнёте разговор?", "انتظرت الطاولة نصف ساعة. كيف تبدأ الحوار؟"],
+				hint: ["Reconnaissez le délai et donnez un prochain point précis.", "Acknowledge the wait and give a clear update time.", "Признайте задержку и скажите, когда вернётесь.", "اعترف بالتأخير وحدّد موعداً للتحديث."],
+				example: "Je vous prie de nous excuser pour cette attente. Je vais vérifier où en est votre commande et je reviens dans deux minutes. Si le délai est trop long, je verrai avec le responsable quelles alternatives sont possibles."
+			},
+			{
+				id: "case-dining-feedback",
+				topic: ["Retour client", "Feedback", "Отзыв гостя", "رأي الضيف"],
+				prompt: ["Un client vous confie une critique au moment du départ. Comment la transmettez-vous ?", "A guest gives negative feedback when leaving. How do you pass it on?", "Гость высказал замечание на выходе. Как передадите его команде?", "قدّم ضيف ملاحظة سلبية عند المغادرة. كيف تنقلها للفريق؟"],
+				hint: ["Distinguez le fait observé, la demande et la suite donnée.", "Separate what happened, the request and your response.", "Разделите факт, просьбу и принятые меры.", "ميّز بين الواقعة والطلب والإجراء."],
+				example: "Je remercie le client et je reformule son commentaire pour vérifier ma compréhension. Je transmets au responsable le service concerné, l’heure et la réponse apportée. Au briefing suivant, je propose une mesure concrète."
+			},
+		]
+	},
 ];
