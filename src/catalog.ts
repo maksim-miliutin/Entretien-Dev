@@ -419,6 +419,150 @@ export const roles: Role[] = [
 				hint: ["Posez une question sur les objectifs et une sur l’accompagnement.", "Ask about goals and support.", "Спросите о первых задачах и поддержке.", "اسأل عن الأهداف والدعم."],
 				example: "Quel résultat attendez-vous de la personne recrutée au bout de trois mois ? Et avec qui travaillerai-je pour prendre en main les outils de l’équipe ?"
 			},
+			{
+				id: "hr-switch",
+				lesson: ["Parcours professionnel", "Career story", "Карьерный путь", "المسار المهني"],
+				topic: ["Parcours professionnel · 1", "Career story · 1", "Карьерный путь · 1", "المسار المهني · 1"],
+				prompt: ["Pourquoi changer de métier maintenant ?", "Why change careers now?", "Почему меняете профессию сейчас?", "لماذا تغيّر مهنتك الآن؟"],
+				hint: ["Reliez une expérience précise au poste visé.", "Connect one experience to the role.", "Свяжите конкретный опыт с вакансией.", "اربط خبرة محددة بالوظيفة."],
+				example: "En vente, j’ai découvert que je préférais analyser les retours clients. J’ai suivi une formation et construit un premier tableau de suivi pour tester ce choix."
+			},
+			{
+				id: "hr-gap",
+				lesson: ["Parcours professionnel", "Career story", "Карьерный путь", "المسار المهني"],
+				topic: ["Parcours professionnel · 2", "Career story · 2", "Карьерный путь · 2", "المسار المهني · 2"],
+				prompt: ["Comment expliquez-vous cette pause sur votre CV ?", "How do you explain this gap in your CV?", "Как объясните перерыв в резюме?", "كيف تشرح هذه الفجوة في سيرتك؟"],
+				hint: ["Reliez une expérience précise au poste visé.", "Connect one experience to the role.", "Свяжите конкретный опыт с вакансией.", "اربط خبرة محددة بالوظيفة."],
+				example: "J’ai interrompu mon activité pour un projet personnel. Pour préparer ma reprise, j’ai actualisé mes compétences et réalisé une mission courte."
+			},
+			{
+				id: "hr-first",
+				lesson: ["Parcours professionnel", "Career story", "Карьерный путь", "المسار المهني"],
+				topic: ["Parcours professionnel · 3", "Career story · 3", "Карьерный путь · 3", "المسار المهني · 3"],
+				prompt: ["Sans expérience salariée, quelle preuve de compétence apportez-vous ?", "Without paid experience, how can you show your skills?", "Как подтвердите навыки без опыта работы по найму?", "كيف تثبت مهاراتك دون خبرة مدفوعة؟"],
+				hint: ["Reliez une expérience précise au poste visé.", "Connect one experience to the role.", "Свяжите конкретный опыт с вакансией.", "اربط خبرة محددة بالوظيفة."],
+				example: "Je peux vous montrer un projet associatif. J’ai organisé les inscriptions et vérifié les doublons avant la remise de la liste à l’équipe."
+			},
+			{
+				id: "hr-ownership",
+				lesson: ["Parcours professionnel", "Career story", "Карьерный путь", "المسار المهني"],
+				topic: ["Parcours professionnel · 4", "Career story · 4", "Карьерный путь · 4", "المسار المهني · 4"],
+				prompt: ["Dans ce projet collectif, quelle partie avez-vous réalisée seul ?", "What part of this team project did you own?", "Что в командном проекте сделали лично вы?", "ما الجزء الذي أنجزته بنفسك في المشروع الجماعي؟"],
+				hint: ["Reliez une expérience précise au poste visé.", "Connect one experience to the role.", "Свяжите конкретный опыт с вакансией.", "اربط خبرة محددة بالوظيفة."],
+				example: "Nous avons choisi le format ensemble. J’ai pris en charge les entretiens utilisateurs, rédigé la synthèse et présenté les trois demandes prioritaires."
+			},
+			{
+				id: "hr-strength",
+				lesson: ["Parcours professionnel", "Career story", "Карьерный путь", "المسار المهني"],
+				topic: ["Parcours professionnel · 5", "Career story · 5", "Карьерный путь · 5", "المسار المهني · 5"],
+				prompt: ["Quel point fort vos collègues remarquent-ils ?", "What strength do teammates notice in you?", "Какое ваше сильное качество отмечают коллеги?", "ما نقطة القوة التي يلاحظها زملاؤك؟"],
+				hint: ["Reliez une expérience précise au poste visé.", "Connect one experience to the role.", "Свяжите конкретный опыт с вакансией.", "اربط خبرة محددة بالوظيفة."],
+				example: "On me confie souvent les transmissions de fin de journée. Je distingue les décisions prises des points à vérifier et je nomme la personne chargée du suivi."
+			},
+			{
+				id: "hr-weak",
+				lesson: ["Parcours professionnel", "Career story", "Карьерный путь", "المسار المهني"],
+				topic: ["Parcours professionnel · 6", "Career story · 6", "Карьерный путь · 6", "المسار المهني · 6"],
+				prompt: ["Quelle compétence développez-vous actuellement ?", "Which skill are you developing now?", "Какой навык сейчас развиваете?", "أي مهارة تطورها حالياً؟"],
+				hint: ["Reliez une expérience précise au poste visé.", "Connect one experience to the role.", "Свяжите конкретный опыт с вакансией.", "اربط خبرة محددة بالوظيفة."],
+				example: "Je travaille mes présentations courtes en français. Chaque semaine, je résume un projet en deux minutes et je demande à un collègue ce qu’il a retenu."
+			},
+			{
+				id: "hr-conflict",
+				lesson: ["Situations d’équipe", "Team scenarios", "Работа в команде", "مواقف الفريق"],
+				topic: ["Situations d’équipe · 1", "Team scenarios · 1", "Работа в команде · 1", "مواقف الفريق · 1"],
+				prompt: ["Deux responsables donnent des priorités opposées. Comment arbitrez-vous ?", "Two managers set conflicting priorities. What do you do?", "Два руководителя дали противоречивые приоритеты. Что делать?", "مديران يحددان أولويات متعارضة. ماذا تفعل؟"],
+				hint: ["Présentez le contexte, votre action et son effet.", "Describe context, action and impact.", "Опишите ситуацию, своё действие и эффект.", "صف السياق والإجراء والنتيجة."],
+				example: "Je précise les deux échéances et le coût de chaque retard. Je propose un ordre commun et je demande aux responsables de confirmer la décision ensemble."
+			},
+			{
+				id: "hr-feedback",
+				lesson: ["Situations d’équipe", "Team scenarios", "Работа в команде", "مواقف الفريق"],
+				topic: ["Situations d’équipe · 2", "Team scenarios · 2", "Работа в команде · 2", "مواقف الفريق · 2"],
+				prompt: ["Quel retour difficile vous a fait progresser ?", "What difficult feedback helped you improve?", "Какая неприятная обратная связь помогла вам вырасти?", "ما النقد الصعب الذي ساعدك على التطور؟"],
+				hint: ["Présentez le contexte, votre action et son effet.", "Describe context, action and impact.", "Опишите ситуацию, своё действие и эффект.", "صف السياق والإجراء والنتيجة."],
+				example: "Ma responsable trouvait mes comptes rendus trop longs. J’ai placé la décision en première ligne et demandé aux lecteurs si la prochaine action était claire."
+			},
+			{
+				id: "hr-late",
+				lesson: ["Situations d’équipe", "Team scenarios", "Работа в команде", "مواقف الفريق"],
+				topic: ["Situations d’équipe · 3", "Team scenarios · 3", "Работа в команде · 3", "مواقف الفريق · 3"],
+				prompt: ["Vous allez manquer une échéance. Quand prévenez-vous ?", "You will miss a deadline. When do you speak up?", "Когда предупредите о срыве срока?", "متى تبلغ الفريق بأنك ستتأخر عن الموعد؟"],
+				hint: ["Présentez le contexte, votre action et son effet.", "Describe context, action and impact.", "Опишите ситуацию, своё действие и эффект.", "صف السياق والإجراء والنتيجة."],
+				example: "Dès que le risque devient concret, j’annonce ce qui reste à faire. Je propose une livraison partielle à la date prévue et une date réaliste pour la suite."
+			},
+			{
+				id: "hr-coach",
+				lesson: ["Situations d’équipe", "Team scenarios", "Работа в команде", "مواقف الفريق"],
+				topic: ["Situations d’équipe · 4", "Team scenarios · 4", "Работа в команде · 4", "مواقف الفريق · 4"],
+				prompt: ["Comment accompagnez-vous un collègue débutant ?", "How do you support a new teammate?", "Как помогаете новичку?", "كيف تساعد زميلاً مبتدئاً؟"],
+				hint: ["Présentez le contexte, votre action et son effet.", "Describe context, action and impact.", "Опишите ситуацию, своё действие и эффект.", "صف السياق والإجراء والنتيجة."],
+				example: "Je montre une tâche complète, puis je le laisse la refaire avec ses mots. Le lendemain, nous revenons sur la partie qui lui a posé problème."
+			},
+			{
+				id: "hr-disagree",
+				lesson: ["Situations d’équipe", "Team scenarios", "Работа в команде", "مواقف الفريق"],
+				topic: ["Situations d’équipe · 5", "Team scenarios · 5", "Работа в команде · 5", "مواقف الفريق · 5"],
+				prompt: ["Que faites-vous si votre proposition est refusée ?", "What if your proposal is rejected?", "Что сделаете, если вашу идею отклонили?", "ماذا تفعل إذا رُفض اقتراحك؟"],
+				hint: ["Présentez le contexte, votre action et son effet.", "Describe context, action and impact.", "Опишите ситуацию, своё действие и эффект.", "صف السياق والإجراء والنتيجة."],
+				example: "Je demande quel critère a pesé le plus. Je soutiens la décision commune et je garde une trace des hypothèses à revoir si les résultats changent."
+			},
+			{
+				id: "hr-remote",
+				lesson: ["Situations d’équipe", "Team scenarios", "Работа в команде", "مواقف الفريق"],
+				topic: ["Situations d’équipe · 6", "Team scenarios · 6", "Работа в команде · 6", "مواقف الفريق · 6"],
+				prompt: ["Comment évitez-vous les malentendus à distance ?", "How do you avoid remote misunderstandings?", "Как избегаете недопонимания на удалёнке?", "كيف تتجنب سوء الفهم عند العمل عن بعد؟"],
+				hint: ["Présentez le contexte, votre action et son effet.", "Describe context, action and impact.", "Опишите ситуацию, своё действие и эффект.", "صف السياق والإجراء والنتيجة."],
+				example: "Après un échange oral, je partage un résumé avec le responsable et la date de chaque tâche. Je demande une confirmation pour les décisions difficiles à annuler."
+			},
+			{
+				id: "hr-salary",
+				lesson: ["Conditions et intégration", "Terms and onboarding", "Условия и адаптация", "الشروط والاندماج"],
+				topic: ["Conditions et intégration · 1", "Terms and onboarding · 1", "Условия и адаптация · 1", "الشروط والاندماج · 1"],
+				prompt: ["Quelles sont vos attentes salariales ?", "What are your salary expectations?", "Какие у вас ожидания по зарплате?", "ما توقعاتك للراتب؟"],
+				hint: ["Distinguez vos préférences, vos limites et les questions ouvertes.", "Separate preferences, constraints and open questions.", "Разделите пожелания, ограничения и вопросы.", "ميّز بين التفضيلات والقيود والأسئلة المفتوحة."],
+				example: "Avant de préciser ma fourchette, pourriez-vous confirmer le périmètre et la part variable ? Je préfère comparer les offres sur la même base annuelle brute."
+			},
+			{
+				id: "hr-travel",
+				lesson: ["Conditions et intégration", "Terms and onboarding", "Условия и адаптация", "الشروط والاندماج"],
+				topic: ["Conditions et intégration · 2", "Terms and onboarding · 2", "Условия и адаптация · 2", "الشروط والاندماج · 2"],
+				prompt: ["Êtes-vous disponible pour des déplacements réguliers ?", "Can you travel regularly for work?", "Готовы к регулярным командировкам?", "هل يمكنك السفر المنتظم للعمل؟"],
+				hint: ["Distinguez vos préférences, vos limites et les questions ouvertes.", "Separate preferences, constraints and open questions.", "Разделите пожелания, ограничения и вопросы.", "ميّز بين التفضيلات والقيود والأسئلة المفتوحة."],
+				example: "Je peux prévoir deux déplacements par mois si les dates sont communiquées à l’avance. Quelle est la durée habituelle des missions ?"
+			},
+			{
+				id: "hr-shift",
+				lesson: ["Conditions et intégration", "Terms and onboarding", "Условия и адаптация", "الشروط والاندماج"],
+				topic: ["Conditions et intégration · 3", "Terms and onboarding · 3", "Условия и адаптация · 3", "الشروط والاندماج · 3"],
+				prompt: ["Comment discutez-vous d’un horaire incompatible avec vos contraintes ?", "How do you discuss a shift you cannot cover?", "Как обсудить неподходящий график?", "كيف تناقش وردية لا تناسب ظروفك؟"],
+				hint: ["Distinguez vos préférences, vos limites et les questions ouvertes.", "Separate preferences, constraints and open questions.", "Разделите пожелания, ограничения и вопросы.", "ميّز بين التفضيلات والقيود والأسئلة المفتوحة."],
+				example: "Je ne suis pas disponible le mardi soir. En revanche, je peux prendre le créneau du jeudi. Est-ce compatible avec la rotation de l’équipe ?"
+			},
+			{
+				id: "hr-france",
+				lesson: ["Conditions et intégration", "Terms and onboarding", "Условия и адаптация", "الشروط والاندماج"],
+				topic: ["Conditions et intégration · 4", "Terms and onboarding · 4", "Условия и адаптация · 4", "الشروط والاندماج · 4"],
+				prompt: ["Pourquoi souhaitez-vous travailler en France ?", "Why do you want to work in France?", "Почему хотите работать во Франции?", "لماذا ترغب في العمل في فرنسا؟"],
+				hint: ["Distinguez vos préférences, vos limites et les questions ouvertes.", "Separate preferences, constraints and open questions.", "Разделите пожелания, ограничения и вопросы.", "ميّز بين التفضيلات والقيود والأسئلة المفتوحة."],
+				example: "Je développe déjà des outils pour des usagers francophones. Je veux travailler plus près de ces utilisateurs et mener les entretiens de terrain en français."
+			},
+			{
+				id: "hr-month",
+				lesson: ["Conditions et intégration", "Terms and onboarding", "Условия и адаптация", "الشروط والاندماج"],
+				topic: ["Conditions et intégration · 5", "Terms and onboarding · 5", "Условия и адаптация · 5", "الشروط والاندماج · 5"],
+				prompt: ["Comment organiseriez-vous votre premier mois ?", "How would you organize your first month?", "Как организуете первый месяц работы?", "كيف تنظم شهرك الأول؟"],
+				hint: ["Distinguez vos préférences, vos limites et les questions ouvertes.", "Separate preferences, constraints and open questions.", "Разделите пожелания, ограничения и вопросы.", "ميّز بين التفضيلات والقيود والأسئلة المفتوحة."],
+				example: "La première semaine, je rencontre les personnes clés et j’observe le travail quotidien. Ensuite, je prends une tâche limitée et je demande un bilan avant la fin du mois."
+			},
+			{
+				id: "hr-offer",
+				lesson: ["Conditions et intégration", "Terms and onboarding", "Условия и адаптация", "الشروط والاندماج"],
+				topic: ["Conditions et intégration · 6", "Terms and onboarding · 6", "Условия и адаптация · 6", "الشروط والاندماج · 6"],
+				prompt: ["Comment comparez-vous deux offres ?", "How do you compare two offers?", "Как сравниваете два предложения о работе?", "كيف تقارن عرضين للعمل؟"],
+				hint: ["Distinguez vos préférences, vos limites et les questions ouvertes.", "Separate preferences, constraints and open questions.", "Разделите пожелания, ограничения и вопросы.", "ميّز بين التفضيلات والقيود والأسئلة المفتوحة."],
+				example: "Je compare les missions réelles, l’accompagnement et les conditions pratiques. Pour départager deux offres proches, je demande un exemple de projet confié à une nouvelle recrue."
+			},
 		]
 	},
 	{
