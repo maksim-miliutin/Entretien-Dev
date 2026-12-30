@@ -5,8 +5,8 @@ import { lessonsFor, roles } from '../src/catalog.ts';
 test('Each question has a stable unique id and four translations', () =>
 {
 	const questions = roles.flatMap(role => role.questions);
-	assert.equal(roles.length, 11);
-	assert.equal(questions.length, 200);
+	assert.equal(roles.length, 12);
+	assert.equal(questions.length, 206);
 	assert.equal(new Set(questions.map(item => item.id)).size, questions.length);
 	const fields = questions.flatMap(item => [item.topic, item.prompt, item.hint]);
 	for (const values of [...roles.map(role => role.name), ...fields])
@@ -63,18 +63,34 @@ test('Lessons preserve progress keys, question order and company links', () =>
 	}
 });
 
-test('All 46 lessons have unique prompts per language', () =>
+test('All lessons have unique prompts per language', () =>
 {
-	assert.equal(roles.flatMap(lessonsFor).length, 46);
+	assert.equal(roles.flatMap(lessonsFor).length, 48);
 	const questions = roles.flatMap(role => role.questions);
 	for (const language of languages.keys())
 	{
 		const prompts = questions.map(item => item.prompt[language].trim());
-		assert.equal(new Set(prompts).size, 200);
+		assert.equal(new Set(prompts).size, 206);
 		for (const role of roles)
 		{
 			const names = lessonsFor(role).map(lesson => lesson.questions[0].lesson?.[language] ?? labels.basics[language]);
 			assert.equal(new Set(names).size, names.length);
+		}
+	}
+});
+
+test('Career lessons include theory and an external role description', () =>
+{
+	const careers = roles.filter(role => role.guide);
+	assert.ok(careers.length);
+	for (const role of careers)
+	{
+		assert.equal(new URL(role.guide).protocol, 'https:');
+		for (const lesson of lessonsFor(role))
+		{
+			const theory = lesson.questions[0].theory;
+			assert.equal(theory.length, languages.length);
+			assert.ok(theory.every(value => value.trim()));
 		}
 	}
 });

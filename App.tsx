@@ -58,9 +58,10 @@ export default function App()
 
 	function openSource()
 	{
-		if (role.source)
+		const url = role.source ?? role.guide;
+		if (url)
 		{
-			Linking.openURL(role.source).catch(() => setBrokenLink(true));
+			Linking.openURL(url).catch(() => setBrokenLink(true));
 		}
 	}
 
@@ -112,6 +113,16 @@ export default function App()
 						value={lesson}
 						onSelect={setLesson}
 					/>
+				</View>
+			)}
+			{role.guide && (
+				<View style={s.card}>
+					<Text style={s.label}>{role.questions[0].lesson?.[ui]}</Text>
+					<Text style={s.body}>{role.questions[0].theory?.[ui]}</Text>
+					<Pressable accessibilityRole="link" onPress={openSource} style={s.line}>
+						<Text style={[s.accent, { flex: 1 }]}>{t('source')} · {role.guide.includes('apec.fr') ? 'Apec' : 'Onisep'} ↗</Text>
+					</Pressable>
+					{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
 				</View>
 			)}
 			{role.source && (
