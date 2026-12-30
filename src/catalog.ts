@@ -5,7 +5,8 @@ export interface Role
 	id: string;
 	name: Translation;
 	source?: string;
-	questions: { id: string; lesson?: Translation; topic: Translation; prompt: Translation; hint: Translation; example: string }[];
+	guide?: string;
+	questions: { id: string; lesson?: Translation; theory?: Translation; topic: Translation; prompt: Translation; hint: Translation; example: string }[];
 }
 
 export const roles: Role[] = [
@@ -1633,6 +1634,63 @@ export const roles: Role[] = [
 				prompt: ["Plusieurs clients signalent une attente au paiement. Quelle solution testez-vous ?", "Guests repeatedly report payment delays. What would you test?", "Гости жалуются на ожидание оплаты. Что попробуете изменить?", "يتكرر التأخر عند الدفع. أي حل تختبر؟"],
 				hint: ["Expliquez comment éviter une erreur et informer le client.", "Explain how you avoid errors and keep the guest informed.", "Объясните, как избежать ошибки и сообщить результат.", "اشرح كيف تتجنب الخطأ وتبلغ الضيف."],
 				example: "Je mesure le délai entre la demande de note et le règlement. Je propose de répartir les terminaux par zone pendant un service puis de comparer les temps."
+			},
+		]
+	},
+	{
+		id: "qa",
+		name: ["Test logiciel · QA", "Software testing · QA", "Тестирование · QA", "اختبار البرمجيات · QA"],
+		guide: "https://www.onisep.fr/ressources/univers-metier/metiers/testeur-testeuse-en-informatique",
+		questions: [
+			{
+				id: "qa-bug",
+				topic: ["Diagnostic · 1", "Diagnosis · 1", "Диагностика · 1", "التشخيص · 1"],
+				lesson: ["Diagnostic", "Diagnosis", "Диагностика", "التشخيص"],
+				prompt: ["Comment documenter un panier qui se vide après connexion ?", "How do you report a cart clearing on login?", "Как опишете исчезновение корзины после входа?", "كيف توثّق اختفاء السلة عند الدخول؟"],
+				hint: ["Précisez la version et un cas témoin.", "Include the version and a control case.", "Назовите версию и контрольный сценарий.", "حدّد الإصدار وحالة للمقارنة."],
+				example: "Je note la version, ajoute un article en mode invité et me connecte à un compte de test vide. J’indique que le panier attendu contient un article et que le panier obtenu est vide. Je joins une capture sans données personnelles.",
+				theory: ["Un défaut reproductible relie un état initial, une action et un écart entre résultat attendu et observé. La gravité décrit l’impact, la priorité indique quand agir.", "A reproducible bug links initial state, action and expected versus actual results. Severity is impact, priority is urgency.", "Для воспроизведения нужны исходное состояние, действие, ожидаемый и фактический результат. Серьёзность описывает ущерб, приоритет определяет срочность исправления.", "يتطلب تكرار الخلل حالة أولية وإجراءً ونتيجة متوقعة وفعلية. الشدة تصف الأثر والأولوية تحدد الاستعجال."]
+			},
+			{
+				id: "qa-priority",
+				topic: ["Diagnostic · 2", "Diagnosis · 2", "Диагностика · 2", "التشخيص · 2"],
+				lesson: ["Diagnostic", "Diagnosis", "Диагностика", "التشخيص"],
+				prompt: ["Une faute en page d’accueil peut-elle passer avant un plantage rare ?", "Can a homepage typo take priority over a rare crash?", "Когда опечатка на главной важнее редкого сбоя?", "هل يمكن أن يسبق خطأ نصي إصلاح عطل نادر؟"],
+				hint: ["Précisez la version et un cas témoin.", "Include the version and a control case.", "Назовите версию и контрольный сценарий.", "حدّد الإصدار وحالة للمقارنة."],
+				example: "Si la faute change un prix public et que le plantage concerne une fonction interne avec solution de secours, je propose de corriger le prix en premier. Je documente séparément la gravité du plantage.",
+			},
+			{
+				id: "qa-intermittent",
+				topic: ["Diagnostic · 3", "Diagnosis · 3", "Диагностика · 3", "التشخيص · 3"],
+				lesson: ["Diagnostic", "Diagnosis", "Диагностика", "التشخيص"],
+				prompt: ["Un défaut apparaît seulement sur un téléphone. Que comparez-vous ?", "A bug appears on one phone. What do you compare?", "Дефект виден на одном телефоне. Что сравните?", "يظهر الخلل على هاتف واحد. ماذا تقارن؟"],
+				hint: ["Précisez la version et un cas témoin.", "Include the version and a control case.", "Назовите версию и контрольный сценарий.", "حدّد الإصدار وحالة للمقارنة."],
+				example: "Je garde le même compte et la même version. Je change un paramètre à la fois, par exemple la taille de police, puis je vérifie si le défaut suit ce réglage.",
+			},
+			{
+				id: "qa-range",
+				topic: ["Régression · 1", "Regression · 1", "Регрессия · 1", "اختبار الانحدار · 1"],
+				lesson: ["Régression", "Regression", "Регрессия", "اختبار الانحدار"],
+				prompt: ["Un champ accepte de 2 à 30 caractères inclus. Quels tests choisissez-vous ?", "A field accepts 2 to 30 characters inclusive. What do you test?", "Поле принимает от 2 до 30 символов. Какие границы проверите?", "الحقل يقبل من حرفين إلى 30 حرفاً. ماذا تختبر؟"],
+				hint: ["Donnez une entrée et un résultat observable.", "Give an input and observable outcome.", "Приведите входные данные и наблюдаемый результат.", "اذكر مدخلاً ونتيجة يمكن ملاحظتها."],
+				example: "Je teste 1, 2, 3 puis 29, 30 et 31 caractères. Seuls 1 et 31 doivent échouer parmi ces longueurs. Je clarifie ensuite le traitement des espaces.",
+				theory: ["Le retest confirme une correction. La non-régression couvre aussi les fonctions voisines qui pourraient avoir changé.", "Retesting checks the fix. Regression testing also covers related flows that might have broken.", "Повторная проверка подтверждает исправление. Регрессионное тестирование охватывает и связанные сценарии, которые могли сломаться.", "تتحقق إعادة الاختبار من الإصلاح ويشمل اختبار الانحدار المسارات المرتبطة التي قد تتأثر."]
+			},
+			{
+				id: "qa-fix",
+				topic: ["Régression · 2", "Regression · 2", "Регрессия · 2", "اختبار الانحدار · 2"],
+				lesson: ["Régression", "Regression", "Регрессия", "اختبار الانحدار"],
+				prompt: ["Le panier est réparé. Quels parcours voisins rejouez-vous ?", "The cart is fixed. Which related flows do you retest?", "Корзину исправили. Какие смежные сценарии проверите?", "أُصلحت السلة. ما المسارات المجاورة التي تختبرها؟"],
+				hint: ["Donnez une entrée et un résultat observable.", "Give an input and observable outcome.", "Приведите входные данные и наблюдаемый результат.", "اذكر مدخلاً ونتيجة يمكن ملاحظتها."],
+				example: "Je rejoue le cas initial, puis je teste un compte qui possède déjà des articles. Je vérifie la règle de fusion, les quantités et le total après reconnexion.",
+			},
+			{
+				id: "qa-release",
+				topic: ["Régression · 3", "Regression · 3", "Регрессия · 3", "اختبار الانحدار · 3"],
+				lesson: ["Régression", "Regression", "Регрессия", "اختبار الانحدار"],
+				prompt: ["Vous avez vingt minutes avant livraison. Que testez-vous ?", "You have twenty minutes before release. What do you test?", "До выпуска двадцать минут. Что проверите?", "تبقّت عشرون دقيقة للإصدار. ماذا تختبر؟"],
+				hint: ["Donnez une entrée et un résultat observable.", "Give an input and observable outcome.", "Приведите входные данные и наблюдаемый результат.", "اذكر مدخلاً ونتيجة يمكن ملاحظتها."],
+				example: "Je couvre le parcours d’achat et la zone modifiée sur les plateformes principales. Je signale les risques non vérifiés au responsable de livraison au lieu de déclarer une couverture complète.",
 			},
 		]
 	},
