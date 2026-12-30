@@ -1694,6 +1694,63 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "analytics",
+		name: ["Analyse de données", "Data analysis", "Аналитика данных", "تحليل البيانات"],
+		guide: "https://www.apec.fr/tous-nos-metiers/informatique/data-analyst.html/",
+		questions: [
+			{
+				id: "analytics-conversion",
+				topic: ["Mesures · 1", "Metrics · 1", "Метрики · 1", "المقاييس · 1"],
+				lesson: ["Mesures", "Metrics", "Метрики", "المقاييس"],
+				prompt: ["Sur 2 000 visiteurs, 80 achètent. Comment présenter ce chiffre ?", "80 of 2,000 visitors buy. How do you present it?", "Из 2000 посетителей купили 80. Как представите результат?", "اشترى 80 من 2000 زائر. كيف تعرض النتيجة؟"],
+				hint: ["Montrez votre calcul et nommez la période.", "Show your calculation and time window.", "Покажите расчёт и период.", "اعرض الحساب والفترة."],
+				example: "Sur la semaine, 80 acheteurs distincts divisés par 2 000 visiteurs distincts donnent 4 %. Je vérifie que les deux groupes utilisent la même définition de visiteur.",
+				theory: ["Une proportion dépend du dénominateur. Un passage de 4 % à 5 % représente un point de pourcentage et une hausse relative de 25 %.", "A proportion depends on its denominator. From 4% to 5% is one percentage point and a relative increase of 25%.", "Доля зависит от знаменателя. Рост с 4% до 5% составляет один процентный пункт или 25% относительно начального значения.", "تعتمد النسبة على المقام. الارتفاع من 4٪ إلى 5٪ يعني نقطة مئوية واحدة وزيادة نسبية 25٪."]
+			},
+			{
+				id: "analytics-growth",
+				topic: ["Mesures · 2", "Metrics · 2", "Метрики · 2", "المقاييس · 2"],
+				lesson: ["Mesures", "Metrics", "Метрики", "المقاييس"],
+				prompt: ["Les ventes passent de 120 à 150. Quelle est la progression ?", "Sales go from 120 to 150. What is the growth?", "Продажи выросли со 120 до 150. Какой прирост?", "ارتفعت المبيعات من 120 إلى 150. ما النمو؟"],
+				hint: ["Montrez votre calcul et nommez la période.", "Show your calculation and time window.", "Покажите расчёт и период.", "اعرض الحساب والفترة."],
+				example: "La différence est de 30 ventes. Je divise 30 par 120 pour obtenir 25 % de croissance, puis je vérifie que les deux périodes ont la même durée.",
+			},
+			{
+				id: "analytics-weighted",
+				topic: ["Mesures · 3", "Metrics · 3", "Метрики · 3", "المقاييس · 3"],
+				lesson: ["Mesures", "Metrics", "Метрики", "المقاييس"],
+				prompt: ["Deux canaux réalisent 1 vente sur 10 et 9 sur 990. Quel taux global ?", "Two channels convert 1 of 10 and 9 of 990. Overall rate?", "Два канала дали 1 из 10 и 9 из 990. Какова общая конверсия?", "قناتان حققتا 1 من 10 و9 من 990. ما النسبة الكلية؟"],
+				hint: ["Montrez votre calcul et nommez la période.", "Show your calculation and time window.", "Покажите расчёт и период.", "اعرض الحساب والفترة."],
+				example: "Je totalise dix ventes sur mille visites, soit 1 %. Faire la moyenne simple des deux pourcentages donnerait trop de poids au petit canal.",
+			},
+			{
+				id: "analytics-dup",
+				topic: ["Qualité des données · 1", "Data quality · 1", "Качество данных · 1", "جودة البيانات · 1"],
+				lesson: ["Qualité des données", "Data quality", "Качество данных", "جودة البيانات"],
+				prompt: ["Comment distinguer un doublon de deux achats légitimes ?", "How do you distinguish duplicates from repeat purchases?", "Как отличите дубликат от повторной покупки?", "كيف تميّز التكرار الخاطئ عن شراء جديد؟"],
+				hint: ["Nommez un contrôle et la décision qu’il protège.", "Name a check and the decision it protects.", "Назовите проверку и решение, которое от неё зависит.", "اذكر فحصاً والقرار الذي يعتمد عليه."],
+				example: "Je recherche l’identifiant de transaction et sa provenance. Deux achats du même montant par une personne ne suffisent pas à prouver un doublon.",
+				theory: ["Chaque ligne doit représenter une unité définie. Une commande peut contenir plusieurs articles. Compter les lignes produit comme des commandes gonfle le volume.", "Define what one row represents. An order may have several items. Counting item rows as orders inflates volume.", "Сначала определите единицу строки. В одном заказе бывает несколько товаров. Подсчёт строк товаров вместо заказов завысит результат.", "حدّد ما يمثله كل صف. قد يتضمن الطلب عدة منتجات، وعدّ صفوفها كطلبات يضخّم النتيجة."]
+			},
+			{
+				id: "analytics-season",
+				topic: ["Qualité des données · 2", "Data quality · 2", "Качество данных · 2", "جودة البيانات · 2"],
+				lesson: ["Qualité des données", "Data quality", "Качество данных", "جودة البيانات"],
+				prompt: ["Le trafic baisse chaque lundi. Faut-il alerter ?", "Traffic drops every Monday. Should you alert?", "По понедельникам трафик падает. Нужна ли тревога?", "تنخفض الزيارات كل اثنين. هل تنبّه الفريق؟"],
+				hint: ["Nommez un contrôle et la décision qu’il protège.", "Name a check and the decision it protects.", "Назовите проверку и решение, которое от неё зависит.", "اذكر فحصاً والقرار الذي يعتمد عليه."],
+				example: "Je compare ce lundi aux lundis précédents à heure égale. Je vérifie les jours fériés et la collecte avant de conclure à une baisse inhabituelle.",
+			},
+			{
+				id: "analytics-chart",
+				topic: ["Qualité des données · 3", "Data quality · 3", "Качество данных · 3", "جودة البيانات · 3"],
+				lesson: ["Qualité des données", "Data quality", "Качество данных", "جودة البيانات"],
+				prompt: ["Quel graphique pour expliquer la répartition des retards par région ?", "Which chart would you use for delays by region?", "Как покажете распределение опозданий по регионам?", "أي رسم يوضح التأخير حسب المنطقة؟"],
+				hint: ["Nommez un contrôle et la décision qu’il protège.", "Name a check and the decision it protects.", "Назовите проверку и решение, которое от неё зависит.", "اذكر فحصاً والقرار الذي يعتمد عليه."],
+				example: "Pour comparer la fréquence, je montre des barres de taux de retard avec le volume de chaque région. Pour la durée, je présenterais plutôt la médiane et un percentile élevé.",
+			},
+		]
+	},
 ];
 
 export function lessonsFor(role: Role)
