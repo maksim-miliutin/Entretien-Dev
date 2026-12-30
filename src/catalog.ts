@@ -421,6 +421,110 @@ export const roles: Role[] = [
 				hint: ["Indiquez le responsable, le délai et les actions déjà prises.","Name the owner, deadline and steps already taken.","Укажите ответственного, срок и уже выполненные действия.","حدّد المسؤول والمهلة وما أُنجز."],
 				example: "Je note la demande dans le journal de relève avec les démarches déjà faites. Je confirme avec ma collègue qui rappellera le client et à quelle heure."
 			},
+			{
+				id: "hotel-arrival",
+				lesson: ["Avant le séjour", "Before arrival", "До приезда", "قبل الوصول"],
+				topic: ["Avant le séjour · 1", "Before arrival · 1", "До приезда · 1", "قبل الوصول · 1"],
+				prompt: ["Le train arrive après minuit. Que confirmez-vous ?", "The train arrives after midnight. What do you confirm?", "Поезд прибывает после полуночи. Что уточните?", "يصل القطار بعد منتصف الليل. ماذا تؤكد؟"],
+				hint: ["Confirmez les détails par écrit.", "Confirm details in writing.", "Подтвердите детали письменно.", "أكّد التفاصيل كتابة."],
+				example: "Je vérifie la date de la nuit réservée et les modalités d’arrivée tardive. Je transmets les indications au voyageur et à l’équipe de nuit."
+			},
+			{
+				id: "hotel-group",
+				lesson: ["Avant le séjour", "Before arrival", "До приезда", "قبل الوصول"],
+				topic: ["Avant le séjour · 2", "Before arrival · 2", "До приезда · 2", "قبل الوصول · 2"],
+				prompt: ["Un groupe de quinze personnes arrive ensemble. Comment préparer les clés ?", "Fifteen guests arrive together. How do you prepare keys?", "Как подготовить ключи для группы из 15 человек?", "كيف تحضّر المفاتيح لمجموعة من 15 شخصاً؟"],
+				hint: ["Confirmez les détails par écrit.", "Confirm details in writing.", "Подтвердите детали письменно.", "أكّد التفاصيل كتابة."],
+				example: "Je rapproche la liste des chambres de la réservation et je prépare les pochettes. Je garde la remise individuelle après les vérifications prévues."
+			},
+			{
+				id: "hotel-access",
+				lesson: ["Avant le séjour", "Before arrival", "До приезда", "قبل الوصول"],
+				topic: ["Avant le séjour · 3", "Before arrival · 3", "До приезда · 3", "قبل الوصول · 3"],
+				prompt: ["Un client demande une chambre accessible. Que précisez-vous ?", "A guest requests an accessible room. What do you clarify?", "Гость просит доступный номер. Что уточните?", "طلب ضيف غرفة مهيأة. ماذا تستوضح؟"],
+				hint: ["Confirmez les détails par écrit.", "Confirm details in writing.", "Подтвердите детали письменно.", "أكّد التفاصيل كتابة."],
+				example: "Je demande quels aménagements lui sont utiles. Je vérifie précisément le trajet, la salle de bains et la disponibilité avant de confirmer."
+			},
+			{
+				id: "hotel-pet",
+				lesson: ["Avant le séjour", "Before arrival", "До приезда", "قبل الوصول"],
+				topic: ["Avant le séjour · 4", "Before arrival · 4", "До приезда · 4", "قبل الوصول · 4"],
+				prompt: ["Un voyageur vient avec un chien. Comment répondez-vous ?", "A guest is bringing a dog. How do you reply?", "Гость приезжает с собакой. Что ответите?", "سيحضر ضيف كلباً. كيف ترد؟"],
+				hint: ["Confirmez les détails par écrit.", "Confirm details in writing.", "Подтвердите детали письменно.", "أكّد التفاصيل كتابة."],
+				example: "Je consulte les conditions de l’établissement pour les dates demandées. Je précise les éventuels frais et les espaces concernés."
+			},
+			{
+				id: "hotel-wifi",
+				lesson: ["Pendant le séjour", "During the stay", "Во время проживания", "أثناء الإقامة"],
+				topic: ["Pendant le séjour · 1", "During the stay · 1", "Во время проживания · 1", "أثناء الإقامة · 1"],
+				prompt: ["Le Wi-Fi ne fonctionne pas avant une réunion. Comment aider ?", "Wi-Fi fails before a meeting. How do you help?", "Перед встречей пропал Wi-Fi. Как поможете?", "تعطلت الشبكة قبل اجتماع. كيف تساعد؟"],
+				hint: ["Annoncez une action et un moment de suivi.", "Offer an action and a follow-up time.", "Назовите действие и срок обратной связи.", "حدّد إجراءً وموعداً للمتابعة."],
+				example: "Je vérifie si la panne concerne tout l’étage. Je propose un espace où la connexion fonctionne et je transmets le problème au service technique."
+			},
+			{
+				id: "hotel-room",
+				lesson: ["Pendant le séjour", "During the stay", "Во время проживания", "أثناء الإقامة"],
+				topic: ["Pendant le séjour · 2", "During the stay · 2", "Во время проживания · 2", "أثناء الإقامة · 2"],
+				prompt: ["La chambre annoncée prête ne l’est pas. Que dites-vous ?", "A room marked ready is not ready. What do you say?", "Номер отмечен готовым по ошибке. Что скажете?", "الغرفة المسجلة كجاهزة ليست كذلك. ماذا تقول؟"],
+				hint: ["Annoncez une action et un moment de suivi.", "Offer an action and a follow-up time.", "Назовите действие и срок обратной связи.", "حدّد إجراءً وموعداً للمتابعة."],
+				example: "Je vous présente mes excuses. Je vérifie immédiatement avec l’étage si une autre chambre est prête et je reviens vers vous dans cinq minutes."
+			},
+			{
+				id: "hotel-key",
+				lesson: ["Pendant le séjour", "During the stay", "Во время проживания", "أثناء الإقامة"],
+				topic: ["Pendant le séjour · 3", "During the stay · 3", "Во время проживания · 3", "أثناء الإقامة · 3"],
+				prompt: ["Un visiteur demande le numéro de chambre d’un ami. Comment réagissez-vous ?", "A visitor wants a friend’s room number. What do you do?", "Посетитель просит номер комнаты друга. Как ответите?", "يريد زائر رقم غرفة صديقه. كيف ترد؟"],
+				hint: ["Annoncez une action et un moment de suivi.", "Offer an action and a follow-up time.", "Назовите действие и срок обратной связи.", "حدّد إجراءً وموعداً للمتابعة."],
+				example: "Je ne communique aucun numéro de chambre. Je propose de prendre un message selon la procédure de l’hôtel, sans confirmer la présence du client."
+			},
+			{
+				id: "hotel-lost",
+				lesson: ["Pendant le séjour", "During the stay", "Во время проживания", "أثناء الإقامة"],
+				topic: ["Pendant le séjour · 4", "During the stay · 4", "Во время проживания · 4", "أثناء الإقامة · 4"],
+				prompt: ["Un client a oublié son manteau. Quelles informations recueillez-vous ?", "A guest left a coat. What information do you collect?", "Гость забыл пальто. Что уточните?", "نسي ضيف معطفه. ما المعلومات المطلوبة؟"],
+				hint: ["Annoncez une action et un moment de suivi.", "Offer an action and a follow-up time.", "Назовите действие и срок обратной связи.", "حدّد إجراءً وموعداً للمتابعة."],
+				example: "Je demande une description, le dernier endroit où il l’a vu et un moyen de rappel. Je vérifie ensuite le registre des objets trouvés."
+			},
+			{
+				id: "hotel-late",
+				lesson: ["Départ et suivi", "Checkout and follow-up", "Выезд и сопровождение", "المغادرة والمتابعة"],
+				topic: ["Départ et suivi · 1", "Checkout and follow-up · 1", "Выезд и сопровождение · 1", "المغادرة والمتابعة · 1"],
+				prompt: ["Un départ à 17 h est demandé. Comment négociez-vous ?", "A guest wants a 5 pm checkout. How do you negotiate?", "Гость хочет выехать в 17 часов. Что предложите?", "يطلب ضيف المغادرة في الخامسة. ماذا تعرض؟"],
+				hint: ["Détaillez la vérification et le dernier échange avec le client.", "Describe verification and the final exchange.", "Опишите проверку и последний разговор с гостем.", "صف التحقق وآخر تواصل مع الضيف."],
+				example: "Je consulte les arrivées du jour. Si 17 heures est impossible, je propose l’heure la plus tardive disponible et une solution pour les bagages."
+			},
+			{
+				id: "hotel-business",
+				lesson: ["Départ et suivi", "Checkout and follow-up", "Выезд и сопровождение", "المغادرة والمتابعة"],
+				topic: ["Départ et suivi · 2", "Checkout and follow-up · 2", "Выезд и сопровождение · 2", "المغادرة والمتابعة · 2"],
+				prompt: ["Le client veut une facture au nom de sa société. Que vérifiez-vous ?", "A guest wants a company invoice. What do you check?", "Гость просит счёт на компанию. Что проверите?", "يريد الضيف فاتورة باسم الشركة. ماذا تتحقق منه؟"],
+				hint: ["Détaillez la vérification et le dernier échange avec le client.", "Describe verification and the final exchange.", "Опишите проверку и последний разговор с гостем.", "صف التحقق وآخر تواصل مع الضيف."],
+				example: "Je demande les coordonnées de facturation et je distingue les dépenses personnelles. Je fais relire les informations avant l’émission."
+			},
+			{
+				id: "hotel-taxi",
+				lesson: ["Départ et suivi", "Checkout and follow-up", "Выезд и сопровождение", "المغادرة والمتابعة"],
+				topic: ["Départ et suivi · 3", "Checkout and follow-up · 3", "Выезд и сопровождение · 3", "المغادرة والمتابعة · 3"],
+				prompt: ["Un taxi réservé n’arrive pas. Comment gérez-vous l’urgence ?", "A booked taxi is late. How do you handle the urgency?", "Заказанное такси не приехало. Как действуете?", "تأخرت سيارة الأجرة المحجوزة. كيف تتصرف؟"],
+				hint: ["Détaillez la vérification et le dernier échange avec le client.", "Describe verification and the final exchange.", "Опишите проверку и последний разговор с гостем.", "صف التحقق وآخر تواصل مع الضيف."],
+				example: "Je contacte le prestataire pour obtenir un délai fiable. Je vérifie l’heure limite du client et je propose une autre solution en évitant les doubles réservations."
+			},
+			{
+				id: "hotel-queue",
+				lesson: ["Départ et suivi", "Checkout and follow-up", "Выезд и сопровождение", "المغادرة والمتابعة"],
+				topic: ["Départ et suivi · 4", "Checkout and follow-up · 4", "Выезд и сопровождение · 4", "المغادرة والمتابعة · 4"],
+				prompt: ["Plusieurs départs coïncident avec la sonnerie du téléphone. Comment priorisez-vous ?", "Several guests check out while the phone rings. How do you prioritize?", "На выезде очередь, звонит телефон. Что в приоритете?", "يغادر عدة ضيوف والهاتف يرن. كيف ترتّب الأولويات؟"],
+				hint: ["Détaillez la vérification et le dernier échange avec le client.", "Describe verification and the final exchange.", "Опишите проверку и последний разговор с гостем.", "صف التحقق وآخر تواصل مع الضيف."],
+				example: "Je termine l’opération de paiement en cours. Je sollicite un collègue pour le téléphone ou je propose un rappel sans interrompre le contrôle de facture."
+			},
+			{
+				id: "hotel-rating",
+				lesson: ["Départ et suivi", "Checkout and follow-up", "Выезд и сопровождение", "المغادرة والمتابعة"],
+				topic: ["Départ et suivi · 5", "Checkout and follow-up · 5", "Выезд и сопровождение · 5", "المغادرة والمتابعة · 5"],
+				prompt: ["Un avis critique cite un problème déjà signalé. Que répondez-vous ?", "A review repeats a known issue. How do you reply?", "В отзыве повторилась старая жалоба. Что ответите?", "يرد في تقييم عيب معروف. كيف تجيب؟"],
+				hint: ["Détaillez la vérification et le dernier échange avec le client.", "Describe verification and the final exchange.", "Опишите проверку и последний разговор с гостем.", "صف التحقق وآخر تواصل مع الضيف."],
+				example: "Je remercie la personne, reconnais le désagrément et cite uniquement les actions déjà réalisées. Je poursuis en privé pour les détails du séjour."
+			},
 		]
 	},
 	{
@@ -578,6 +682,110 @@ export const roles: Role[] = [
 				prompt: ["Quatre personnes veulent payer séparément. Comment procédez-vous ?","Four guests want separate bills. How do you handle it?","Четыре гостя хотят заплатить отдельно. Как поступите?","يريد أربعة ضيوف الدفع بشكل منفصل. كيف تتصرف؟"],
 				hint: ["Clarifiez le partage des plats communs et vérifiez le total.","Clarify how to split shared dishes and verify the total.","Уточните разделение общих блюд и сверьте итог.","وضّح تقسيم الأطباق المشتركة وتحقق من المجموع."],
 				example: "Je demande comment répartir les plats partagés. Avant les paiements, je vérifie que les quatre sous-totaux correspondent à la note initiale."
+			},
+			{
+				id: "restaurant-pace",
+				lesson: ["Prise de commande", "Taking orders", "Приём заказа", "أخذ الطلب"],
+				topic: ["Prise de commande · 1", "Taking orders · 1", "Приём заказа · 1", "أخذ الطلب · 1"],
+				prompt: ["Comment demander si les plats doivent arriver ensemble ?", "How do you ask if dishes should arrive together?", "Как уточните, подавать ли всё одновременно?", "كيف تسأل عن تقديم الأطباق معاً؟"],
+				hint: ["Montrez comment vous confirmez la demande.", "Show how you confirm the request.", "Покажите, как уточните заказ.", "وضّح كيف تؤكد الطلب."],
+				example: "Préférez-vous que je fasse servir les plats dès qu’ils sont prêts ou souhaitez-vous attendre toute la table ?"
+			},
+			{
+				id: "restaurant-choice",
+				lesson: ["Prise de commande", "Taking orders", "Приём заказа", "أخذ الطلب"],
+				topic: ["Prise de commande · 2", "Taking orders · 2", "Приём заказа · 2", "أخذ الطلب · 2"],
+				prompt: ["Le client hésite entre deux desserts. Comment les présentez-vous ?", "How do you compare two desserts for a guest?", "Как опишете два десерта сомневающемуся гостю?", "كيف تقارن بين حلويين لضيف متردد؟"],
+				hint: ["Montrez comment vous confirmez la demande.", "Show how you confirm the request.", "Покажите, как уточните заказ.", "وضّح كيف تؤكد الطلب."],
+				example: "Si vous aimez les saveurs acidulées, je vous conseille la tarte au citron. Le fondant est plus riche et se sert chaud."
+			},
+			{
+				id: "restaurant-change",
+				lesson: ["Prise de commande", "Taking orders", "Приём заказа", "أخذ الطلب"],
+				topic: ["Prise de commande · 3", "Taking orders · 3", "Приём заказа · 3", "أخذ الطلب · 3"],
+				prompt: ["Une commande change après transmission. Quelle est votre première action ?", "An order changes after submission. What comes first?", "Заказ меняют после передачи на кухню. Ваш первый шаг?", "تغيّر الطلب بعد إرساله. ماذا تفعل أولاً؟"],
+				hint: ["Montrez comment vous confirmez la demande.", "Show how you confirm the request.", "Покажите, как уточните заказ.", "وضّح كيف تؤكد الطلب."],
+				example: "Je vérifie avec la cuisine si la préparation a commencé. Je confirme le changement au client seulement après accord et je mets le ticket à jour."
+			},
+			{
+				id: "restaurant-language",
+				lesson: ["Prise de commande", "Taking orders", "Приём заказа", "أخذ الطلب"],
+				topic: ["Prise de commande · 4", "Taking orders · 4", "Приём заказа · 4", "أخذ الطلب · 4"],
+				prompt: ["Comment servir une table sans langue commune ?", "How do you serve guests with no shared language?", "Как принять заказ без общего языка?", "كيف تخدم ضيوفاً بلا لغة مشتركة؟"],
+				hint: ["Montrez comment vous confirmez la demande.", "Show how you confirm the request.", "Покажите, как уточните заказ.", "وضّح كيف تؤكد الطلب."],
+				example: "Je montre les plats sur la carte et je confirme les quantités par écrit. Pour une demande complexe, je cherche un collègue qui parle leur langue."
+			},
+			{
+				id: "restaurant-course",
+				lesson: ["Coordination en salle", "Floor coordination", "Работа в зале", "تنسيق الصالة"],
+				topic: ["Coordination en salle · 1", "Floor coordination · 1", "Работа в зале · 1", "تنسيق الصالة · 1"],
+				prompt: ["Comment synchroniser les entrées et les plats ?", "How do you coordinate starters and mains?", "Как согласовать подачу закусок и горячего?", "كيف تنسق المقبلات والأطباق الرئيسية؟"],
+				hint: ["Précisez qui reçoit l’information et à quel moment.", "Say who needs the information and when.", "Уточните, кому и когда передадите информацию.", "حدّد من يحتاج المعلومة ومتى."],
+				example: "Je surveille l’avancement des entrées et je confirme avec la cuisine le moment de lancer la suite. Je tiens compte du rythme demandé par la table."
+			},
+			{
+				id: "restaurant-missing",
+				lesson: ["Coordination en salle", "Floor coordination", "Работа в зале", "تنسيق الصالة"],
+				topic: ["Coordination en salle · 2", "Floor coordination · 2", "Работа в зале · 2", "تنسيق الصالة · 2"],
+				prompt: ["Une assiette manque sur une table de six. Que faites-vous ?", "One dish is missing at a table of six. What now?", "Столу из шести гостей не принесли одно блюдо. Что делать?", "ينقص طبق لطاولة من ستة. ماذا تفعل؟"],
+				hint: ["Précisez qui reçoit l’information et à quel moment.", "Say who needs the information and when.", "Уточните, кому и когда передадите информацию.", "حدّد من يحتاج المعلومة ومتى."],
+				example: "Je compare le bon aux plats servis puis je demande à la cuisine un délai précis. Je préviens la personne concernée sans attendre une relance."
+			},
+			{
+				id: "restaurant-section",
+				lesson: ["Coordination en salle", "Floor coordination", "Работа в зале", "تنسيق الصالة"],
+				topic: ["Coordination en salle · 3", "Floor coordination · 3", "Работа в зале · 3", "تنسيق الصالة · 3"],
+				prompt: ["Vous reprenez un rang en plein service. Que demandez-vous ?", "You take over a section mid-service. What do you ask?", "Принимаете зону в разгар смены. Что спросите?", "تستلم قسماً أثناء الخدمة. ماذا تسأل؟"],
+				hint: ["Précisez qui reçoit l’information et à quel moment.", "Say who needs the information and when.", "Уточните, кому и когда передадите информацию.", "حدّد من يحتاج المعلومة ومتى."],
+				example: "Je demande quelles tables ont commandé, lesquelles attendent un plat et quelles additions sont ouvertes. Je note les demandes encore sans réponse."
+			},
+			{
+				id: "restaurant-waitlist",
+				lesson: ["Coordination en salle", "Floor coordination", "Работа в зале", "تنسيق الصالة"],
+				topic: ["Coordination en salle · 4", "Floor coordination · 4", "Работа в зале · 4", "تنسيق الصالة · 4"],
+				prompt: ["Deux groupes réclament la même table. Comment tranchez-vous ?", "Two parties claim the same table. How do you decide?", "Две компании претендуют на один стол. Как решите?", "مجموعتان تطلبان الطاولة نفسها. كيف تقرر؟"],
+				hint: ["Précisez qui reçoit l’information et à quel moment.", "Say who needs the information and when.", "Уточните, кому и когда передадите информацию.", "حدّد من يحتاج المعلومة ومتى."],
+				example: "Je consulte les réservations et l’ordre d’arrivée. J’explique le critère retenu et je propose une autre table ou une estimation d’attente."
+			},
+			{
+				id: "restaurant-cold",
+				lesson: ["Qualité du service", "Service quality", "Качество сервиса", "جودة الخدمة"],
+				topic: ["Qualité du service · 1", "Service quality · 1", "Качество сервиса · 1", "جودة الخدمة · 1"],
+				prompt: ["Le client trouve son plat froid. Que répondez-vous ?", "A guest says the dish is cold. How do you respond?", "Гость жалуется на холодное блюдо. Что ответите?", "يقول الضيف إن الطبق بارد. ماذا تقول؟"],
+				hint: ["Donnez une réplique puis l’action associée.", "Give a line of dialogue and the action behind it.", "Приведите реплику и последующее действие.", "اذكر عبارة ثم الإجراء المرتبط بها."],
+				example: "Je suis désolé. Puis-je reprendre votre assiette pour voir avec la cuisine comment vous servir le plat à la bonne température ?"
+			},
+			{
+				id: "restaurant-rush",
+				lesson: ["Qualité du service", "Service quality", "Качество сервиса", "جودة الخدمة"],
+				topic: ["Qualité du service · 2", "Service quality · 2", "Качество сервиса · 2", "جودة الخدمة · 2"],
+				prompt: ["Un client doit quitter la table avant le dessert. Que proposez-vous ?", "A guest must leave before dessert. What do you offer?", "Гостю нужно уйти до десерта. Что предложите?", "على الضيف المغادرة قبل الحلوى. ماذا تقترح؟"],
+				hint: ["Donnez une réplique puis l’action associée.", "Give a line of dialogue and the action behind it.", "Приведите реплику и последующее действие.", "اذكر عبارة ثم الإجراء المرتبط بها."],
+				example: "Je vérifie si le dessert peut être annulé ou emporté. Je prépare ensuite l’addition pour éviter une attente supplémentaire."
+			},
+			{
+				id: "restaurant-billerror",
+				lesson: ["Qualité du service", "Service quality", "Качество сервиса", "جودة الخدمة"],
+				topic: ["Qualité du service · 3", "Service quality · 3", "Качество сервиса · 3", "جودة الخدمة · 3"],
+				prompt: ["Un article inconnu figure sur l’addition. Comment vérifiez-vous ?", "An unknown item appears on the bill. How do you check?", "В счёте лишняя позиция. Как проверите?", "بند غير معروف في الحساب. كيف تتحقق؟"],
+				hint: ["Donnez une réplique puis l’action associée.", "Give a line of dialogue and the action behind it.", "Приведите реплику и последующее действие.", "اذكر عبارة ثم الإجراء المرتبط بها."],
+				example: "Je rapproche le ticket de commande du numéro de table. Si l’article a été imputé au mauvais endroit, je demande sa correction avant le paiement."
+			},
+			{
+				id: "restaurant-regular",
+				lesson: ["Qualité du service", "Service quality", "Качество сервиса", "جودة الخدمة"],
+				topic: ["Qualité du service · 4", "Service quality · 4", "Качество сервиса · 4", "جودة الخدمة · 4"],
+				prompt: ["Comment accueillir un habitué sans présumer de ses goûts ?", "How do you welcome a regular without assuming preferences?", "Как встретить постоянного гостя, не навязывая привычный выбор?", "كيف تستقبل ضيفاً معتاداً دون افتراض تفضيلاته؟"],
+				hint: ["Donnez une réplique puis l’action associée.", "Give a line of dialogue and the action behind it.", "Приведите реплику и последующее действие.", "اذكر عبارة ثم الإجراء المرتبط بها."],
+				example: "Bonjour, ravi de vous revoir. Souhaitez-vous retrouver votre table habituelle ou préférez-vous essayer la terrasse aujourd’hui ?"
+			},
+			{
+				id: "restaurant-closing",
+				lesson: ["Qualité du service", "Service quality", "Качество сервиса", "جودة الخدمة"],
+				topic: ["Qualité du service · 5", "Service quality · 5", "Качество сервиса · 5", "جودة الخدمة · 5"],
+				prompt: ["Que vérifiez-vous avant de quitter votre rang ?", "What do you check before leaving your section?", "Что проверите перед уходом из своей зоны?", "ماذا تراجع قبل مغادرة قسمك؟"],
+				hint: ["Donnez une réplique puis l’action associée.", "Give a line of dialogue and the action behind it.", "Приведите реплику и последующее действие.", "اذكر عبارة ثم الإجراء المرتبط بها."],
+				example: "Je vérifie les additions ouvertes et les dernières demandes, puis je transmets les points en attente au collègue qui prend le relais."
 			},
 		]
 	},
