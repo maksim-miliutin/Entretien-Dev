@@ -290,6 +290,110 @@ export const roles: Role[] = [
 				hint: ["Vérifiez les autres magasins avant de promettre une date.","Check nearby stores before promising a date.","Проверьте соседние магазины, прежде чем обещать срок.","تحقق من الفروع القريبة قبل أن تعد بموعد."],
 				example: "Je vérifie la référence dans les magasins voisins. Si je ne peux pas confirmer une date, je propose une alternative disponible et je précise la différence."
 			},
+			{
+				id: "sales-gift",
+				lesson: ["Découverte client", "Customer needs", "Запрос клиента", "احتياجات العميل"],
+				topic: ["Découverte client · 1", "Customer needs · 1", "Запрос клиента · 1", "احتياجات العميل · 1"],
+				prompt: ["Un cadeau sans taille connue, que proposez-vous ?", "A gift with no known size. What do you suggest?", "Как выбрать подарок без размера?", "كيف تختار هدية دون معرفة المقاس؟"],
+				hint: ["Posez une question ouverte puis reformulez.", "Ask an open question and paraphrase.", "Задайте открытый вопрос и перефразируйте ответ.", "اطرح سؤالاً مفتوحاً ثم أعد الصياغة."],
+				example: "Je demande ce que la personne aime faire. Je privilégie un accessoire sans taille et je vérifie les possibilités d’échange."
+			},
+			{
+				id: "sales-quiet",
+				lesson: ["Découverte client", "Customer needs", "Запрос клиента", "احتياجات العميل"],
+				topic: ["Découverte client · 2", "Customer needs · 2", "Запрос клиента · 2", "احتياجات العميل · 2"],
+				prompt: ["Le client dit « je regarde ». Que répondez-vous ?", "A shopper says “just looking”. What do you say?", "Что ответите на «я просто смотрю»?", "ماذا تقول لمن يتفرج فقط؟"],
+				hint: ["Posez une question ouverte puis reformulez.", "Ask an open question and paraphrase.", "Задайте открытый вопрос и перефразируйте ответ.", "اطرح سؤالاً مفتوحاً ثم أعد الصياغة."],
+				example: "Bien sûr, prenez votre temps. Les nouveautés sont à gauche et je suis près de la caisse si vous avez une question."
+			},
+			{
+				id: "sales-unknown",
+				lesson: ["Découverte client", "Customer needs", "Запрос клиента", "احتياجات العميل"],
+				topic: ["Découverte client · 3", "Customer needs · 3", "Запрос клиента · 3", "احتياجات العميل · 3"],
+				prompt: ["Vous ignorez une caractéristique. Comment réagissez-vous ?", "You do not know a specification. What now?", "Что делать, если не знаете характеристику?", "ماذا تفعل إن لم تعرف إحدى المواصفات؟"],
+				hint: ["Posez une question ouverte puis reformulez.", "Ask an open question and paraphrase.", "Задайте открытый вопрос и перефразируйте ответ.", "اطرح سؤالاً مفتوحاً ثم أعد الصياغة."],
+				example: "Je préfère vérifier la fiche du fabricant avec vous plutôt que de vous donner une information incertaine."
+			},
+			{
+				id: "sales-two",
+				lesson: ["Découverte client", "Customer needs", "Запрос клиента", "احتياجات العميل"],
+				topic: ["Découverte client · 4", "Customer needs · 4", "Запрос клиента · 4", "احتياجات العميل · 4"],
+				prompt: ["Deux personnes choisissent ensemble mais ne sont pas d’accord. Comment aider ?", "Two shoppers disagree. How do you help?", "Как помочь двум покупателям, которые спорят о выборе?", "كيف تساعد مشتريين مختلفين في الرأي؟"],
+				hint: ["Posez une question ouverte puis reformulez.", "Ask an open question and paraphrase.", "Задайте открытый вопрос и перефразируйте ответ.", "اطرح سؤالاً مفتوحاً ثم أعد الصياغة."],
+				example: "Je demande à chacun son critère indispensable. Je cherche un modèle qui respecte les deux, puis je montre le compromis restant."
+			},
+			{
+				id: "sales-discount",
+				lesson: ["Négociation", "Negotiation", "Переговоры", "التفاوض"],
+				topic: ["Négociation · 1", "Negotiation · 1", "Переговоры · 1", "التفاوض · 1"],
+				prompt: ["Un client demande 20 % de remise. Que répondez-vous ?", "A shopper wants 20% off. What do you say?", "Покупатель просит скидку 20%. Что ответите?", "طلب عميل خصماً بنسبة 20٪. ماذا تقول؟"],
+				hint: ["Donnez une formulation exacte et une alternative.", "Give exact wording and an alternative.", "Приведите реплику и предложите альтернативу.", "قدّم عبارة دقيقة وبديلاً."],
+				example: "Je ne peux pas accorder cette remise moi-même. Je peux vérifier les offres en cours ou vous montrer une gamme moins chère."
+			},
+			{
+				id: "sales-competitor",
+				lesson: ["Négociation", "Negotiation", "Переговоры", "التفاوض"],
+				topic: ["Négociation · 2", "Negotiation · 2", "Переговоры · 2", "التفاوض · 2"],
+				prompt: ["Le concurrent est moins cher. Que comparez-vous ?", "A competitor costs less. What do you compare?", "Как сравнить более дешёвое предложение конкурента?", "كيف تقارن عرضاً أرخص لدى منافس؟"],
+				hint: ["Donnez une formulation exacte et une alternative.", "Give exact wording and an alternative.", "Приведите реплику и предложите альтернативу.", "قدّم عبارة دقيقة وبديلاً."],
+				example: "Je vérifie la référence exacte, les accessoires inclus et les frais de livraison. J’explique ensuite les différences sans dénigrer l’autre magasin."
+			},
+			{
+				id: "sales-bundle",
+				lesson: ["Négociation", "Negotiation", "Переговоры", "التفاوض"],
+				topic: ["Négociation · 3", "Negotiation · 3", "Переговоры · 3", "التفاوض · 3"],
+				prompt: ["Comment proposer un accessoire sans insister ?", "How do you suggest an accessory without pressure?", "Как ненавязчиво предложить аксессуар?", "كيف تقترح ملحقاً دون ضغط؟"],
+				hint: ["Donnez une formulation exacte et une alternative.", "Give exact wording and an alternative.", "Приведите реплику и предложите альтернативу.", "قدّم عبارة دقيقة وبديلاً."],
+				example: "Avez-vous déjà un câble compatible ? Si oui, celui que vous possédez suffira. Sinon, je peux vous montrer les modèles adaptés."
+			},
+			{
+				id: "sales-expiry",
+				lesson: ["Négociation", "Negotiation", "Переговоры", "التفاوض"],
+				topic: ["Négociation · 4", "Negotiation · 4", "Переговоры · 4", "التفاوض · 4"],
+				prompt: ["La promotion vient de finir. Comment l’expliquer ?", "A promotion just ended. How do you explain it?", "Как объяснить окончание акции?", "كيف تشرح انتهاء العرض؟"],
+				hint: ["Donnez une formulation exacte et une alternative.", "Give exact wording and an alternative.", "Приведите реплику и предложите альтернативу.", "قدّم عبارة دقيقة وبديلاً."],
+				example: "Je vous montre les dates affichées. Si une ancienne étiquette est encore visible, je la signale immédiatement et je demande une vérification du prix."
+			},
+			{
+				id: "sales-return",
+				lesson: ["Après-vente", "After-sales", "После покупки", "بعد البيع"],
+				topic: ["Après-vente · 1", "After-sales · 1", "После покупки · 1", "بعد البيع · 1"],
+				prompt: ["Le produit ne convient pas. Quelle première question posez-vous ?", "The item is unsuitable. What do you ask first?", "Товар не подошёл. Что уточните первым?", "المنتج غير مناسب. ماذا تسأل أولاً؟"],
+				hint: ["Recueillez les faits avant de proposer la suite.", "Gather facts before offering next steps.", "Сначала уточните факты, затем предложите решение.", "اجمع الوقائع قبل اقتراح الحل."],
+				example: "Qu’est-ce qui ne correspond pas à votre usage ? Je vérifie ensuite les conditions applicables avant de proposer un échange."
+			},
+			{
+				id: "sales-receipt",
+				lesson: ["Après-vente", "After-sales", "После покупки", "بعد البيع"],
+				topic: ["Après-vente · 2", "After-sales · 2", "После покупки · 2", "بعد البيع · 2"],
+				prompt: ["Le client a perdu son ticket. Comment aidez-vous ?", "How do you help someone who lost a receipt?", "Как помочь клиенту, потерявшему чек?", "كيف تساعد من فقد الإيصال؟"],
+				hint: ["Recueillez les faits avant de proposer la suite.", "Gather facts before offering next steps.", "Сначала уточните факты, затем предложите решение.", "اجمع الوقائع قبل اقتراح الحل."],
+				example: "Je demande la date et le canal d’achat. Je vérifie avec le client si une confirmation électronique est disponible."
+			},
+			{
+				id: "sales-delay",
+				lesson: ["Après-vente", "After-sales", "После покупки", "بعد البيع"],
+				topic: ["Après-vente · 3", "After-sales · 3", "После покупки · 3", "بعد البيع · 3"],
+				prompt: ["Un colis promis hier manque. Quelle suite proposez-vous ?", "A parcel due yesterday is missing. What next?", "Вчерашняя посылка не пришла. Что предложите?", "لم يصل طرد الأمس. ما الخطوة التالية؟"],
+				hint: ["Recueillez les faits avant de proposer la suite.", "Gather facts before offering next steps.", "Сначала уточните факты, затем предложите решение.", "اجمع الوقائع قبل اقتراح الحل."],
+				example: "Je consulte le dernier événement de suivi et j’ouvre une demande si nécessaire. Je donne au client une heure de rappel."
+			},
+			{
+				id: "sales-wrong",
+				lesson: ["Après-vente", "After-sales", "После покупки", "بعد البيع"],
+				topic: ["Après-vente · 4", "After-sales · 4", "После покупки · 4", "بعد البيع · 4"],
+				prompt: ["La commande reçue est incorrecte. Que documentez-vous ?", "A wrong order arrived. What do you record?", "Получен неверный заказ. Что зафиксируете?", "وصل طلب خاطئ. ماذا تسجّل؟"],
+				hint: ["Recueillez les faits avant de proposer la suite.", "Gather facts before offering next steps.", "Сначала уточните факты, затем предложите решение.", "اجمع الوقائع قبل اقتراح الحل."],
+				example: "Je relève la référence commandée et celle reçue. Je joins ces éléments au dossier pour éviter au client de répéter son histoire."
+			},
+			{
+				id: "sales-loyalty",
+				lesson: ["Après-vente", "After-sales", "После покупки", "بعد البيع"],
+				topic: ["Après-vente · 5", "After-sales · 5", "После покупки · 5", "بعد البيع · 5"],
+				prompt: ["Comment rétablir la confiance après deux réclamations ?", "How do you rebuild trust after two complaints?", "Как вернуть доверие после двух жалоб?", "كيف تستعيد الثقة بعد شكويين؟"],
+				hint: ["Recueillez les faits avant de proposer la suite.", "Gather facts before offering next steps.", "Сначала уточните факты, затем предложите решение.", "اجمع الوقائع قبل اقتراح الحل."],
+				example: "Je relis les deux dossiers, je reconnais ce qui reste sans réponse et je deviens le point de contact jusqu’au prochain bilan."
+			},
 		]
 	},
 	{
@@ -343,6 +447,110 @@ export const roles: Role[] = [
 				prompt: ["Deux camions attendent. Quelle commande préparez-vous en premier ?","Two trucks are waiting. Which order do you pick first?","Ждут два грузовика. Какой заказ соберёте первым?","تنتظر شاحنتان. أي طلب تجهز أولاً؟"],
 				hint: ["Comparez les heures de départ et confirmez avec le responsable.","Compare departure times and confirm with the supervisor.","Сравните время отправки и согласуйте порядок с руководителем.","قارن أوقات المغادرة وأكّد الترتيب مع المشرف."],
 				example: "Je vérifie les créneaux de départ et les commandes déjà prêtes. Je fais confirmer la priorité par le responsable et j’informe les deux chauffeurs."
+			},
+			{
+				id: "warehouse-count",
+				lesson: ["Inventaire", "Inventory", "Инвентаризация", "الجرد"],
+				topic: ["Inventaire · 1", "Inventory · 1", "Инвентаризация · 1", "الجرد · 1"],
+				prompt: ["Le stock réel dépasse le système de cinq unités. Que faites-vous ?", "Physical stock exceeds records by five. What now?", "Фактически на пять единиц больше. Как поступите?", "المخزون الفعلي يزيد خمس قطع. ماذا تفعل؟"],
+				hint: ["Précisez le contrôle puis la trace conservée.", "Name a check and the record you keep.", "Назовите проверку и способ фиксации.", "اذكر التحقق والسجل المحفوظ."],
+				example: "Je fais un second comptage et je cherche une réception non enregistrée. Je transmets l’écart documenté avant tout ajustement."
+			},
+			{
+				id: "warehouse-label",
+				lesson: ["Inventaire", "Inventory", "Инвентаризация", "الجرد"],
+				topic: ["Inventaire · 2", "Inventory · 2", "Инвентаризация · 2", "الجرد · 2"],
+				prompt: ["Une étiquette est illisible. Comment identifier le colis ?", "How do you identify a box with an unreadable label?", "Как опознать коробку со стёртой этикеткой?", "كيف تحدّد طرداً بملصق غير مقروء؟"],
+				hint: ["Précisez le contrôle puis la trace conservée.", "Name a check and the record you keep.", "Назовите проверку и способ фиксации.", "اذكر التحقق والسجل المحفوظ."],
+				example: "Je rapproche le numéro de lot des documents disponibles. En cas de doute, je laisse le colis en attente de validation."
+			},
+			{
+				id: "warehouse-empty",
+				lesson: ["Inventaire", "Inventory", "Инвентаризация", "الجرد"],
+				topic: ["Inventaire · 3", "Inventory · 3", "Инвентаризация · 3", "الجرد · 3"],
+				prompt: ["Une case est vide malgré le stock annoncé. Que contrôlez-vous ?", "A bin is empty despite recorded stock. What do you check?", "Ячейка пуста вопреки учёту. Что проверите?", "الخانة فارغة رغم وجود رصيد. ماذا تفحص؟"],
+				hint: ["Précisez le contrôle puis la trace conservée.", "Name a check and the record you keep.", "Назовите проверку и способ фиксации.", "اذكر التحقق والسجل المحفوظ."],
+				example: "Je vérifie les derniers mouvements et les transferts en cours avant de signaler la rupture à l’équipe de préparation."
+			},
+			{
+				id: "warehouse-cycle",
+				lesson: ["Inventaire", "Inventory", "Инвентаризация", "الجرد"],
+				topic: ["Inventaire · 4", "Inventory · 4", "Инвентаризация · 4", "الجرد · 4"],
+				prompt: ["Comment compter sans fausser les mouvements en cours ?", "How do you count during stock movements?", "Как посчитать остатки во время перемещений?", "كيف تجرد أثناء حركة المخزون؟"],
+				hint: ["Précisez le contrôle puis la trace conservée.", "Name a check and the record you keep.", "Назовите проверку и способ фиксации.", "اذكر التحقق والسجل المحفوظ."],
+				example: "Je fixe une heure de référence avec l’équipe et je rapproche les entrées et sorties intervenues pendant le comptage."
+			},
+			{
+				id: "warehouse-lot",
+				lesson: ["Traçabilité", "Traceability", "Прослеживаемость", "التتبع"],
+				topic: ["Traçabilité · 1", "Traceability · 1", "Прослеживаемость · 1", "التتبع · 1"],
+				prompt: ["Deux lots identiques sont mélangés. Que séparez-vous ?", "Two similar batches are mixed. What do you separate?", "Перемешаны две партии одного товара. Что разделите?", "اختلطت دفعتان من المنتج نفسه. ماذا تفصل؟"],
+				hint: ["Identifiez le lot, la destination et le responsable.", "Identify batch, destination and owner.", "Уточните партию, адресата и ответственного.", "حدّد الدفعة والوجهة والمسؤول."],
+				example: "Je distingue les unités dont le lot est lisible de celles qui restent incertaines. Je demande une validation pour ces dernières."
+			},
+			{
+				id: "warehouse-scanner",
+				lesson: ["Traçabilité", "Traceability", "Прослеживаемость", "التتبع"],
+				topic: ["Traçabilité · 2", "Traceability · 2", "Прослеживаемость · 2", "التتبع · 2"],
+				prompt: ["Le lecteur enregistre deux fois un article. Comment le détecter ?", "How do you detect a duplicate scan?", "Как обнаружить двойное сканирование?", "كيف تكتشف المسح المكرر؟"],
+				hint: ["Identifiez le lot, la destination et le responsable.", "Identify batch, destination and owner.", "Уточните партию, адресата и ответственного.", "حدّد الدفعة والوجهة والمسؤول."],
+				example: "Je compare les quantités physiques à la ligne du terminal et je vérifie l’historique avant de demander une correction."
+			},
+			{
+				id: "warehouse-transfer",
+				lesson: ["Traçabilité", "Traceability", "Прослеживаемость", "التتبع"],
+				topic: ["Traçabilité · 3", "Traceability · 3", "Прослеживаемость · 3", "التتبع · 3"],
+				prompt: ["Un transfert reste ouvert le lendemain. Qui contactez-vous ?", "A transfer stays open overnight. Who do you contact?", "Перемещение не закрыто на следующий день. К кому обратитесь?", "بقي النقل مفتوحاً لليوم التالي. بمن تتصل؟"],
+				hint: ["Identifiez le lot, la destination et le responsable.", "Identify batch, destination and owner.", "Уточните партию, адресата и ответственного.", "حدّد الدفعة والوجهة والمسؤول."],
+				example: "Je contacte le point de départ puis la réception avec le numéro de transfert et la dernière heure enregistrée."
+			},
+			{
+				id: "warehouse-reverse",
+				lesson: ["Traçabilité", "Traceability", "Прослеживаемость", "التتبع"],
+				topic: ["Traçabilité · 4", "Traceability · 4", "Прослеживаемость · 4", "التتبع · 4"],
+				prompt: ["Un retour arrive sans numéro de dossier. Comment le suivez-vous ?", "How do you track a return without a case number?", "Как учесть возврат без номера заявки?", "كيف تتبع مرتجعاً بلا رقم ملف؟"],
+				hint: ["Identifiez le lot, la destination et le responsable.", "Identify batch, destination and owner.", "Уточните партию, адресата и ответственного.", "حدّد الدفعة والوجهة والمسؤول."],
+				example: "Je crée une référence provisoire selon la procédure et je conserve le lien avec le transporteur jusqu’à identification du dossier."
+			},
+			{
+				id: "warehouse-route",
+				lesson: ["Organisation", "Workflow", "Организация", "التنظيم"],
+				topic: ["Organisation · 1", "Workflow · 1", "Организация · 1", "التنظيم · 1"],
+				prompt: ["Comment réduire les allers-retours entre allées ?", "How would you reduce repeated aisle trips?", "Как сократить повторные проходы между рядами?", "كيف تقلل التنقل المتكرر بين الممرات؟"],
+				hint: ["Expliquez votre priorité et comment vérifier le résultat.", "Explain your priority and outcome check.", "Объясните приоритет и контроль результата.", "اشرح الأولوية وكيف تتحقق من النتيجة."],
+				example: "Je regroupe les lignes compatibles par zone et je mesure la distance par commande avant et après l’essai."
+			},
+			{
+				id: "warehouse-peak",
+				lesson: ["Organisation", "Workflow", "Организация", "التنظيم"],
+				topic: ["Organisation · 2", "Workflow · 2", "Организация · 2", "التنظيم · 2"],
+				prompt: ["Le volume double demain. Comment préparez-vous la relève ?", "Volume doubles tomorrow. How do you prepare the next shift?", "Завтра объём удвоится. Как подготовите смену?", "سيتضاعف الحجم غداً. كيف تجهز الوردية؟"],
+				hint: ["Expliquez votre priorité et comment vérifier le résultat.", "Explain your priority and outcome check.", "Объясните приоритет и контроль результата.", "اشرح الأولوية وكيف تتحقق من النتيجة."],
+				example: "Je partage le volume attendu par créneau, les postes à renforcer et les commandes déjà en attente."
+			},
+			{
+				id: "warehouse-paper",
+				lesson: ["Organisation", "Workflow", "Организация", "التنظيم"],
+				topic: ["Organisation · 3", "Workflow · 3", "Организация · 3", "التنظيم · 3"],
+				prompt: ["Le terminal tombe en panne. Comment éviter les doubles saisies ?", "A terminal fails. How do you prevent duplicate entries?", "Терминал сломался. Как избежать двойного ввода?", "تعطل الجهاز. كيف تمنع التسجيل المكرر؟"],
+				hint: ["Expliquez votre priorité et comment vérifier le résultat.", "Explain your priority and outcome check.", "Объясните приоритет и контроль результата.", "اشرح الأولوية وكيف تتحقق من النتيجة."],
+				example: "Je demande le support de secours prévu et je numérote les opérations. Une seule personne reprend la saisie après rétablissement."
+			},
+			{
+				id: "warehouse-train",
+				lesson: ["Organisation", "Workflow", "Организация", "التنظيم"],
+				topic: ["Organisation · 4", "Workflow · 4", "Организация · 4", "التنظيم · 4"],
+				prompt: ["Quelle tâche confier à un nouveau préparateur ?", "What first task would you assign a new picker?", "Какую первую задачу дадите новичку на сборке?", "ما أول مهمة تسندها لمجهز طلبات جديد؟"],
+				hint: ["Expliquez votre priorité et comment vérifier le résultat.", "Explain your priority and outcome check.", "Объясните приоритет и контроль результата.", "اشرح الأولوية وكيف تتحقق من النتيجة."],
+				example: "Je choisis une commande courte avec des références distinctes. Je fais une démonstration puis je contrôle avec lui chaque ligne."
+			},
+			{
+				id: "warehouse-quality",
+				lesson: ["Organisation", "Workflow", "Организация", "التنظيم"],
+				topic: ["Organisation · 5", "Workflow · 5", "Организация · 5", "التنظيم · 5"],
+				prompt: ["La cadence augmente mais les erreurs aussi. Que mesurez-vous ?", "Speed and errors both rise. What do you measure?", "Скорость и число ошибок выросли. Что измерите?", "ارتفعت السرعة والأخطاء معاً. ماذا تقيس؟"],
+				hint: ["Expliquez votre priorité et comment vérifier le résultat.", "Explain your priority and outcome check.", "Объясните приоритет и контроль результата.", "اشرح الأولوية وكيف تتحقق من النتيجة."],
+				example: "Je compare les erreurs pour mille lignes par zone et par créneau. Je teste une seconde vérification sur les références les plus confondues."
 			},
 		]
 	},
