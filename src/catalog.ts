@@ -1014,6 +1014,102 @@ export const roles: Role[] = [
 				hint: ["Indiquez le périmètre, les inconnues et le prochain point.", "Give the scope, unknowns and next update.", "Укажите масштаб, неизвестные и время следующего сообщения.", "حدّد النطاق وما لا تعرفه وموعد التحديث."],
 				example: "Depuis dix minutes, certains utilisateurs ne voient plus les créneaux disponibles. Nous vérifions si la confirmation des rendez-vous est aussi touchée. Je vous donne des nouvelles dans quinze minutes, même si la cause reste inconnue."
 			},
+			{
+				id: "case-ops-ratio",
+				lesson: ["Mesures du service", "Service metrics", "Метрики сервиса", "مقاييس الخدمة"],
+				topic: ["Mesures du service · 1", "Service metrics · 1", "Метрики сервиса · 1", "مقاييس الخدمة · 1"],
+				prompt: ["Que signifie un taux de réservation réussie ?", "What is a successful booking rate?", "Как определить долю успешных записей?", "كيف تعرّف نسبة نجاح الحجز؟"],
+				hint: ["Précisez la population, la période et le dénominateur.", "Define population, period and denominator.", "Уточните выборку, период и знаменатель.", "حدّد العينة والفترة والمقام."],
+				example: "Je divise les réservations confirmées par les tentatives valides sur la même période. Je distingue un abandon volontaire d’une erreur technique."
+			},
+			{
+				id: "case-ops-average",
+				lesson: ["Mesures du service", "Service metrics", "Метрики сервиса", "مقاييس الخدمة"],
+				topic: ["Mesures du service · 2", "Service metrics · 2", "Метрики сервиса · 2", "مقاييس الخدمة · 2"],
+				prompt: ["La moyenne est stable mais des plaintes arrivent. Que manque-t-il ?", "The mean is stable but complaints rise. What is missing?", "Среднее стабильно, жалоб больше. Что упустили?", "المتوسط ثابت والشكاوى تزيد. ما الناقص؟"],
+				hint: ["Précisez la population, la période et le dénominateur.", "Define population, period and denominator.", "Уточните выборку, период и знаменатель.", "حدّد العينة والفترة والمقام."],
+				example: "Je regarde les requêtes les plus lentes, puis je segmente par plateforme. Une petite population peut subir une forte hausse invisible dans la moyenne."
+			},
+			{
+				id: "case-ops-sample",
+				lesson: ["Mesures du service", "Service metrics", "Метрики сервиса", "مقاييس الخدمة"],
+				topic: ["Mesures du service · 3", "Service metrics · 3", "Метрики сервиса · 3", "مقاييس الخدمة · 3"],
+				prompt: ["Deux échecs sur cinq essais déclenchent une alerte. Est-elle utile ?", "Two failures in five attempts trigger an alert. Is it useful?", "Две ошибки из пяти вызвали тревогу. Насколько она полезна?", "فشلت محاولتان من خمس. هل التنبيه مفيد؟"],
+				hint: ["Précisez la population, la période et le dénominateur.", "Define population, period and denominator.", "Уточните выборку, период и знаменатель.", "حدّد العينة والفترة والمقام."],
+				example: "Je vérifie le volume habituel et la criticité du parcours. Je complète le taux par le nombre d’erreurs et une fenêtre plus longue."
+			},
+			{
+				id: "case-ops-cost",
+				lesson: ["Mesures du service", "Service metrics", "Метрики сервиса", "مقاييس الخدمة"],
+				topic: ["Mesures du service · 4", "Service metrics · 4", "Метрики сервиса · 4", "مقاييس الخدمة · 4"],
+				prompt: ["Le coût des métriques double. Quel détail vérifiez-vous ?", "Metrics costs double. What detail do you check?", "Расходы на метрики удвоились. Что проверите?", "تضاعفت تكلفة المقاييس. ماذا تفحص؟"],
+				hint: ["Précisez la population, la période et le dénominateur.", "Define population, period and denominator.", "Уточните выборку, период и знаменатель.", "حدّد العينة والفترة والمقام."],
+				example: "Je cherche des étiquettes ayant trop de valeurs distinctes. Je remplace les chemins contenant des identifiants par des noms de routes stables."
+			},
+			{
+				id: "case-ops-device",
+				lesson: ["Diagnostic en direct", "Live diagnosis", "Диагностика сбоя", "التشخيص المباشر"],
+				topic: ["Diagnostic en direct · 1", "Live diagnosis · 1", "Диагностика сбоя · 1", "التشخيص المباشر · 1"],
+				prompt: ["Seuls les téléphones Android échouent. Comment isolez-vous la cause ?", "Only Android phones fail. How do you isolate the cause?", "Сбой только на Android. Как локализуете причину?", "الفشل على أندرويد فقط. كيف تعزل السبب؟"],
+				hint: ["Formulez une hypothèse et le test qui pourrait la réfuter.", "State a hypothesis and how to disprove it.", "Назовите гипотезу и способ её опровергнуть.", "اقترح فرضية واختباراً قد ينفيها."],
+				example: "Je compare les versions installées sur un même réseau et le même scénario. Si une seule version échoue, je cherche le premier changement entre les deux."
+			},
+			{
+				id: "case-ops-queue",
+				lesson: ["Diagnostic en direct", "Live diagnosis", "Диагностика сбоя", "التشخيص المباشر"],
+				topic: ["Diagnostic en direct · 2", "Live diagnosis · 2", "Диагностика сбоя · 2", "التشخيص المباشر · 2"],
+				prompt: ["Les confirmations arrivent vingt minutes après la réservation. Que suivez-vous ?", "Confirmations arrive twenty minutes late. What do you trace?", "Подтверждения приходят на 20 минут позже. Что отследите?", "تتأخر التأكيدات عشرين دقيقة. ماذا تتبع؟"],
+				hint: ["Formulez une hypothèse et le test qui pourrait la réfuter.", "State a hypothesis and how to disprove it.", "Назовите гипотезу и способ её опровергнуть.", "اقترح فرضية واختباراً قد ينفيها."],
+				example: "Je compare les heures de création, de mise en file et d’envoi. L’âge du plus ancien message indique si le retard s’accumule avant le traitement."
+			},
+			{
+				id: "case-ops-region",
+				lesson: ["Diagnostic en direct", "Live diagnosis", "Диагностика сбоя", "التشخيص المباشر"],
+				topic: ["Diagnostic en direct · 3", "Live diagnosis · 3", "Диагностика сбоя · 3", "التشخيص المباشر · 3"],
+				prompt: ["Un seul site géographique est touché. Quel témoin choisissez-vous ?", "One region is affected. What control do you choose?", "Проблема в одном регионе. С чем сравните?", "تأثرت منطقة واحدة. بماذا تقارنها؟"],
+				hint: ["Formulez une hypothèse et le test qui pourrait la réfuter.", "State a hypothesis and how to disprove it.", "Назовите гипотезу и способ её опровергнуть.", "اقترح فرضية واختباراً قد ينفيها."],
+				example: "Je choisis une région de trafic et de version comparables. Je compare ensuite les dépendances locales avant d’attribuer l’écart au logiciel."
+			},
+			{
+				id: "case-ops-trace",
+				lesson: ["Diagnostic en direct", "Live diagnosis", "Диагностика сбоя", "التشخيص المباشر"],
+				topic: ["Diagnostic en direct · 4", "Live diagnosis · 4", "Диагностика сбоя · 4", "التشخيص المباشر · 4"],
+				prompt: ["Une trace s’arrête au milieu du parcours. Que concluez-vous ?", "A trace ends midway. What do you conclude?", "Трасса оборвалась на середине. Какой вывод?", "ينقطع التتبع في المنتصف. ماذا تستنتج؟"],
+				hint: ["Formulez une hypothèse et le test qui pourrait la réfuter.", "State a hypothesis and how to disprove it.", "Назовите гипотезу и способ её опровергнуть.", "اقترح فرضية واختباراً قد ينفيها."],
+				example: "Je vérifie la propagation du contexte et l’échantillonnage. Je consulte les compteurs du service suivant avant de conclure que la requête n’y est jamais arrivée."
+			},
+			{
+				id: "case-ops-end",
+				lesson: ["Après incident", "After an incident", "После инцидента", "بعد الحادث"],
+				topic: ["Après incident · 1", "After an incident · 1", "После инцидента · 1", "بعد الحادث · 1"],
+				prompt: ["Quand annoncez-vous la fin d’une panne ?", "When do you declare recovery?", "Когда объявите об окончании сбоя?", "متى تعلن انتهاء العطل؟"],
+				hint: ["Désignez un responsable et un critère de clôture.", "Name an owner and a closure criterion.", "Назовите ответственного и критерий завершения.", "حدّد المسؤول ومعيار الإغلاق."],
+				example: "J’attends que les parcours critiques fonctionnent pendant la période convenue. Je vérifie aussi le traitement des opérations restées en attente."
+			},
+			{
+				id: "case-ops-timeline",
+				lesson: ["Après incident", "After an incident", "После инцидента", "بعد الحادث"],
+				topic: ["Après incident · 2", "After an incident · 2", "После инцидента · 2", "بعد الحادث · 2"],
+				prompt: ["Deux équipes donnent des horaires différents. Comment reconstruire la chronologie ?", "Teams give conflicting times. How do you rebuild the timeline?", "Как восстановить хронологию при разных отметках времени?", "كيف ترتب الأحداث عند اختلاف التوقيت؟"],
+				hint: ["Désignez un responsable et un critère de clôture.", "Name an owner and a closure criterion.", "Назовите ответственного и критерий завершения.", "حدّد المسؤول ومعيار الإغلاق."],
+				example: "Je convertis les événements dans le même fuseau et je sépare le début mesuré du premier signalement humain. Je marque les heures encore incertaines."
+			},
+			{
+				id: "case-ops-action",
+				lesson: ["Après incident", "After an incident", "После инцидента", "بعد الحادث"],
+				topic: ["Après incident · 3", "After an incident · 3", "После инцидента · 3", "بعد الحادث · 3"],
+				prompt: ["Comment éviter qu’un compte rendu reste sans suite ?", "How do you make a review lead to action?", "Как добиться действий после разбора?", "كيف تضمن تنفيذ نتائج المراجعة؟"],
+				hint: ["Désignez un responsable et un critère de clôture.", "Name an owner and a closure criterion.", "Назовите ответственного и критерий завершения.", "حدّد المسؤول ومعيار الإغلاق."],
+				example: "Je transforme chaque action retenue en tâche avec responsable et date. La priorité va à une vérification automatique qui reproduit le défaut."
+			},
+			{
+				id: "case-ops-drill",
+				lesson: ["Après incident", "After an incident", "После инцидента", "بعد الحادث"],
+				topic: ["Après incident · 4", "After an incident · 4", "После инцидента · 4", "بعد الحادث · 4"],
+				prompt: ["Comment vérifier le nouveau guide d’astreinte ?", "How do you validate the new on-call guide?", "Как проверить новую инструкцию дежурного?", "كيف تختبر دليل المناوبة الجديد؟"],
+				hint: ["Désignez un responsable et un critère de clôture.", "Name an owner and a closure criterion.", "Назовите ответственного и критерий завершения.", "حدّد المسؤول ومعيار الإغلاق."],
+				example: "Je demande à un collègue qui ne l’a pas écrit de traiter un incident simulé. Nous chronométrons la première décision et corrigeons les passages ambigus."
+			},
 		]
 	},
 	{
@@ -1048,6 +1144,102 @@ export const roles: Role[] = [
 				prompt: ["Trois clients attendent pendant votre mise en rayon. Comment vous organisez-vous ?", "Three customers are waiting while you restock. What do you do?", "Трое покупателей ждут, пока вы выкладываете товар. Как поступите?", "ينتظر ثلاثة زبائن أثناء ترتيب الرفوف. كيف تتصرف؟"],
 				hint: ["Accueillez chacun et précisez qui prend le relais.", "Acknowledge everyone and arrange support.", "Поприветствуйте каждого и распределите помощь.", "رحّب بالجميع واطلب المساعدة."],
 				example: "Je libère le passage et je salue les clients. Je demande à un collègue de prendre le deuxième conseil pendant que j’accompagne la première personne. Je reprends ensuite la mise en rayon."
+			},
+			{
+				id: "case-sales-weather",
+				lesson: ["Conseil sportif", "Sports advice", "Спортивные товары", "الاستشارة الرياضية"],
+				topic: ["Conseil sportif · 1", "Sports advice · 1", "Спортивные товары · 1", "الاستشارة الرياضية · 1"],
+				prompt: ["Un cycliste roule sous la pluie. Comment comparez-vous deux vestes ?", "How do you compare rain jackets for a cyclist?", "Как сравните две куртки для езды в дождь?", "كيف تقارن سترتين لدراج في المطر؟"],
+				hint: ["Demandez le contexte d’usage avant de choisir.", "Ask about usage before choosing.", "Уточните условия использования до выбора.", "اسأل عن ظروف الاستخدام قبل الاختيار."],
+				example: "Je demande la durée des trajets et le rythme. Je compare la protection annoncée et la ventilation puis je propose un essai en position de conduite."
+			},
+			{
+				id: "case-sales-kid",
+				lesson: ["Conseil sportif", "Sports advice", "Спортивные товары", "الاستشارة الرياضية"],
+				topic: ["Conseil sportif · 2", "Sports advice · 2", "Спортивные товары · 2", "الاستشارة الرياضية · 2"],
+				prompt: ["Un parent veut acheter une raquette pour son enfant. Que demandez-vous ?", "A parent wants a child’s racket. What do you ask?", "Родитель выбирает ракетку ребёнку. Что уточните?", "يريد أب مضرباً لطفله. ماذا تسأل؟"],
+				hint: ["Demandez le contexte d’usage avant de choisir.", "Ask about usage before choosing.", "Уточните условия использования до выбора.", "اسأل عن ظروف الاستخدام قبل الاختيار."],
+				example: "Je demande la taille de l’enfant, sa pratique et ce qu’il utilise déjà. Si possible, je lui fais essayer la prise en main."
+			},
+			{
+				id: "case-sales-travel",
+				lesson: ["Conseil sportif", "Sports advice", "Спортивные товары", "الاستشارة الرياضية"],
+				topic: ["Conseil sportif · 3", "Sports advice · 3", "Спортивные товары · 3", "الاستشارة الرياضية · 3"],
+				prompt: ["Une cliente voyage avec peu de place. Quel critère illustrez-vous ?", "A customer travels light. What feature do you demonstrate?", "У покупательницы мало места в багаже. Что покажете?", "المساحة في حقيبة الزبونة محدودة. ماذا تعرض؟"],
+				hint: ["Demandez le contexte d’usage avant de choisir.", "Ask about usage before choosing.", "Уточните условия использования до выбора.", "اسأل عن ظروف الاستخدام قبل الاختيار."],
+				example: "Je montre le produit plié à côté d’un objet courant. Je vérifie les dimensions de son sac plutôt que de me fier au seul poids."
+			},
+			{
+				id: "case-sales-trial",
+				lesson: ["Conseil sportif", "Sports advice", "Спортивные товары", "الاستشارة الرياضية"],
+				topic: ["Conseil sportif · 4", "Sports advice · 4", "Спортивные товары · 4", "الاستشارة الرياضية · 4"],
+				prompt: ["Le client ne pratique ce sport qu’une fois. Comment le conseiller ?", "The customer will try a sport once. What do you suggest?", "Клиент хочет попробовать спорт один раз. Что предложите?", "سيجرّب العميل الرياضة مرة واحدة. ماذا تقترح؟"],
+				hint: ["Demandez le contexte d’usage avant de choisir.", "Ask about usage before choosing.", "Уточните условия использования до выбора.", "اسأل عن ظروف الاستخدام قبل الاختيار."],
+				example: "Je vérifie si une location existe pour cette activité. Sinon, je compare une option simple à un achat plus spécialisé en expliquant le coût d’usage."
+			},
+			{
+				id: "case-sales-notice",
+				lesson: ["Retrait en magasin", "Store pickup", "Самовывоз", "الاستلام من المتجر"],
+				topic: ["Retrait en magasin · 1", "Store pickup · 1", "Самовывоз · 1", "الاستلام من المتجر · 1"],
+				prompt: ["Le client arrive avant le message de retrait. Que vérifiez-vous ?", "A shopper arrives before pickup notification. What do you check?", "Клиент пришёл до уведомления. Что проверите?", "وصل العميل قبل إشعار الاستلام. ماذا تتحقق منه؟"],
+				hint: ["Séparez commande, préparation et remise.", "Separate ordering, picking and handover.", "Различайте заказ, сборку и выдачу.", "فرّق بين الطلب والتجهيز والتسليم."],
+				example: "Je consulte l’état de préparation avec la référence. Si le colis est encore en cours, je demande un délai à l’équipe avant de proposer d’attendre."
+			},
+			{
+				id: "case-sales-split",
+				lesson: ["Retrait en magasin", "Store pickup", "Самовывоз", "الاستلام من المتجر"],
+				topic: ["Retrait en magasin · 2", "Store pickup · 2", "Самовывоз · 2", "الاستلام من المتجر · 2"],
+				prompt: ["Une commande est prête à moitié. Quelles options présentez-vous ?", "Half an order is ready. What options do you present?", "Готова половина заказа. Какие варианты предложите?", "نصف الطلب جاهز. ما الخيارات؟"],
+				hint: ["Séparez commande, préparation et remise.", "Separate ordering, picking and handover.", "Различайте заказ, сборку и выдачу.", "فرّق بين الطلب والتجهيز والتسليم."],
+				example: "Je vérifie si le retrait partiel est possible et si le client souhaite revenir. Je précise le statut de chaque article restant."
+			},
+			{
+				id: "case-sales-colour",
+				lesson: ["Retrait en magasin", "Store pickup", "Самовывоз", "الاستلام من المتجر"],
+				topic: ["Retrait en magasin · 3", "Store pickup · 3", "Самовывоз · 3", "الاستلام من المتجر · 3"],
+				prompt: ["La couleur remise diffère de la photo. Comment vérifiez-vous ?", "The colour differs from the photo. What do you verify?", "Цвет отличается от фото. Как проверите?", "اللون مختلف عن الصورة. ماذا تتحقق منه؟"],
+				hint: ["Séparez commande, préparation et remise.", "Separate ordering, picking and handover.", "Различайте заказ, сборку и выдачу.", "فرّق بين الطلب والتجهيز والتسليم."],
+				example: "Je compare le code couleur sur l’étiquette au détail de commande. Si les codes correspondent, je montre les alternatives disponibles au client."
+			},
+			{
+				id: "case-sales-branch",
+				lesson: ["Retrait en magasin", "Store pickup", "Самовывоз", "الاستلام من المتجر"],
+				topic: ["Retrait en magasin · 4", "Store pickup · 4", "Самовывоз · 4", "الاستلام من المتجر · 4"],
+				prompt: ["Le client s’est trompé de magasin. Comment évitez-vous un trajet inutile ?", "A shopper visited the wrong branch. How do you prevent another wasted trip?", "Клиент пришёл не в тот магазин. Как избежать лишней поездки?", "جاء العميل إلى فرع خاطئ. كيف تتجنب رحلة أخرى؟"],
+				hint: ["Séparez commande, préparation et remise.", "Separate ordering, picking and handover.", "Различайте заказ, сборку и выдачу.", "فرّق بين الطلب والتجهيز والتسليم."],
+				example: "Je confirme l’adresse et les horaires du point choisi. Je vérifie avec ce magasin que le colis est prêt avant d’orienter le client."
+			},
+			{
+				id: "case-sales-sizes",
+				lesson: ["Vie du rayon", "Department operations", "Работа отдела", "إدارة القسم"],
+				topic: ["Vie du rayon · 1", "Department operations · 1", "Работа отдела · 1", "إدارة القسم · 1"],
+				prompt: ["Une taille manque chaque samedi. Comment anticiper ?", "One size runs out every Saturday. How do you plan ahead?", "Размер заканчивается каждую субботу. Что сделаете?", "ينفد مقاس كل سبت. كيف تستعد؟"],
+				hint: ["Proposez une observation et un indicateur simple.", "Suggest an observation and a simple measure.", "Предложите наблюдение и показатель.", "اقترح ملاحظة ومؤشراً بسيطاً."],
+				example: "Je compare les ventes et les ruptures par taille sur plusieurs semaines. Je propose un réassort avant le week-end puis je mesure la durée de rupture."
+			},
+			{
+				id: "case-sales-sign",
+				lesson: ["Vie du rayon", "Department operations", "Работа отдела", "إدارة القسم"],
+				topic: ["Vie du rayon · 2", "Department operations · 2", "Работа отдела · 2", "إدارة القسم · 2"],
+				prompt: ["Les clients confondent deux prix voisins. Que changez-vous ?", "Shoppers confuse adjacent prices. What do you change?", "Покупатели путают соседние ценники. Что измените?", "يخلط الزبائن بين سعرين متجاورين. ماذا تغيّر؟"],
+				hint: ["Proposez une observation et un indicateur simple.", "Suggest an observation and a simple measure.", "Предложите наблюдение и показатель.", "اقترح ملاحظة ومؤشراً بسيطاً."],
+				example: "Je replace chaque étiquette devant la bonne référence et je contrôle la lecture depuis l’allée. Je vérifie ensuite si les mêmes questions reviennent."
+			},
+			{
+				id: "case-sales-returns",
+				lesson: ["Vie du rayon", "Department operations", "Работа отдела", "إدارة القسم"],
+				topic: ["Vie du rayon · 3", "Department operations · 3", "Работа отдела · 3", "إدارة القسم · 3"],
+				prompt: ["Un modèle revient souvent trop petit. Que remontez-vous ?", "One model is often returned as too small. What do you report?", "Модель часто возвращают из-за размера. Что сообщите?", "يتكرر إرجاع موديل لصغر مقاسه. ماذا تبلغ؟"],
+				hint: ["Proposez une observation et un indicateur simple.", "Suggest an observation and a simple measure.", "Предложите наблюдение и показатель.", "اقترح ملاحظة ومؤشراً بسيطاً."],
+				example: "Je rapporte les retours par taille au nombre de ventes et je partage les commentaires anonymisés. Je propose de tester un conseil d’essayage plus précis."
+			},
+			{
+				id: "case-sales-display",
+				lesson: ["Vie du rayon", "Department operations", "Работа отдела", "إدارة القسم"],
+				topic: ["Vie du rayon · 4", "Department operations · 4", "Работа отдела · 4", "إدارة القسم · 4"],
+				prompt: ["Une nouvelle présentation attire sans vendre. Comment l’évaluer ?", "A new display draws attention but no sales. How do you assess it?", "Витрина привлекает внимание без продаж. Как оцените?", "العرض يجذب النظر دون مبيعات. كيف تقيّمه؟"],
+				hint: ["Proposez une observation et un indicateur simple.", "Suggest an observation and a simple measure.", "Предложите наблюдение и показатель.", "اقترح ملاحظة ومؤشراً بسيطاً."],
+				example: "Je vérifie les tailles disponibles et j’écoute les objections au moment de l’essai. Je change un élément à la fois sur deux périodes comparables."
 			},
 		]
 	},
@@ -1084,6 +1276,102 @@ export const roles: Role[] = [
 				hint: ["Donnez les références manquantes et une estimation réaliste.", "Name missing items and give a realistic estimate.", "Назовите недостающие позиции и реальный срок.", "حدّد الأصناف الناقصة والوقت المتوقع."],
 				example: "Je transmets au quai les deux références et le délai estimé de préparation. Je demande au responsable de confirmer la décision de départ et je laisse les lignes manquantes ouvertes."
 			},
+			{
+				id: "case-logistics-pack",
+				lesson: ["Contrôle de commande", "Order checks", "Контроль заказа", "تدقيق الطلب"],
+				topic: ["Contrôle de commande · 1", "Order checks · 1", "Контроль заказа · 1", "تدقيق الطلب · 1"],
+				prompt: ["Douze bouteilles sont demandées, le scanner compte des packs. Que vérifiez-vous ?", "Twelve bottles ordered, scanner counts packs. What do you check?", "Нужно 12 бутылок, сканер считает упаковки. Что проверите?", "طُلبت 12 زجاجة والماسح يعدّ العبوات. ماذا تراجع؟"],
+				hint: ["Comparez document, produit et saisie.", "Compare paperwork, product and entry.", "Сопоставьте документ, товар и запись.", "قارن المستند والمنتج والسجل."],
+				example: "Je vérifie le nombre de bouteilles par pack et l’unité du terminal. Avec six par pack, je confirme deux packs et douze bouteilles."
+			},
+			{
+				id: "case-logistics-same",
+				lesson: ["Contrôle de commande", "Order checks", "Контроль заказа", "تدقيق الطلب"],
+				topic: ["Contrôle de commande · 2", "Order checks · 2", "Контроль заказа · 2", "تدقيق الطلب · 2"],
+				prompt: ["Deux références ne diffèrent que par le parfum. Comment contrôlez-vous ?", "Two items differ only in scent. How do you check?", "Два артикула различаются только ароматом. Как сверите?", "منتجان يختلفان بالرائحة فقط. كيف تتحقق؟"],
+				hint: ["Comparez document, produit et saisie.", "Compare paperwork, product and entry.", "Сопоставьте документ, товар и запись.", "قارن المستند والمنتج والسجل."],
+				example: "Je lis la variante sur le bon et je compare le code complet. Je garde les références dans des bacs distincts pendant le contrôle."
+			},
+			{
+				id: "case-logistics-short",
+				lesson: ["Contrôle de commande", "Order checks", "Контроль заказа", "تدقيق الطلب"],
+				topic: ["Contrôle de commande · 3", "Order checks · 3", "Контроль заказа · 3", "تدقيق الطلب · 3"],
+				prompt: ["Il reste sept unités pour une demande de neuf. Que saisissez-vous ?", "Seven units remain for an order of nine. What do you enter?", "Есть семь единиц из девяти. Что внесёте?", "تتوفر سبع قطع من تسع. ماذا تسجّل؟"],
+				hint: ["Comparez document, produit et saisie.", "Compare paperwork, product and entry.", "Сопоставьте документ, товар и запись.", "قارن المستند والمنتج والسجل."],
+				example: "Je confirme les sept unités effectivement préparées et je signale les deux manquantes. Je vérifie si un réapprovisionnement est prévu."
+			},
+			{
+				id: "case-logistics-double",
+				lesson: ["Contrôle de commande", "Order checks", "Контроль заказа", "تدقيق الطلب"],
+				topic: ["Contrôle de commande · 4", "Order checks · 4", "Контроль заказа · 4", "تدقيق الطلب · 4"],
+				prompt: ["Deux bons portent le même numéro. Que faites-vous avant de préparer ?", "Two slips share a number. What do you do before picking?", "Два документа с одним номером. Что делать до сборки?", "مستندان بالرقم نفسه. ماذا تفعل قبل التجهيز؟"],
+				hint: ["Comparez document, produit et saisie.", "Compare paperwork, product and entry.", "Сопоставьте документ, товар и запись.", "قارن المستند والمنتج والسجل."],
+				example: "Je compare les versions et l’état de préparation dans le système. Je fais identifier le bon valide avant de lancer une seconde préparation."
+			},
+			{
+				id: "case-logistics-address",
+				lesson: ["Expédition", "Dispatch", "Отправка", "الشحن"],
+				topic: ["Expédition · 1", "Dispatch · 1", "Отправка · 1", "الشحن · 1"],
+				prompt: ["L’étiquette et le bon indiquent deux magasins différents. Quelle décision prenez-vous ?", "Label and slip name different stores. What do you decide?", "На ярлыке и в накладной разные магазины. Ваше решение?", "المتجر على الملصق يختلف عن المستند. ماذا تقرر؟"],
+				hint: ["Expliquez ce qui autorise la validation finale.", "Explain when final validation is appropriate.", "Укажите условие подтверждения отправки.", "اشرح متى يمكن تأكيد الشحن."],
+				example: "Je suspends la validation et je compare les identifiants de destination avec le planning du quai. Je fais remplacer l’étiquette incorrecte après confirmation."
+			},
+			{
+				id: "case-logistics-partial",
+				lesson: ["Expédition", "Dispatch", "Отправка", "الشحن"],
+				topic: ["Expédition · 2", "Dispatch · 2", "Отправка · 2", "الشحن · 2"],
+				prompt: ["Un magasin accepte une expédition partielle. Comment suivez-vous le solde ?", "A store accepts partial dispatch. How do you track the balance?", "Магазин согласен на частичную поставку. Как учтёте остаток?", "يقبل المتجر شحنة جزئية. كيف تتابع الباقي؟"],
+				hint: ["Expliquez ce qui autorise la validation finale.", "Explain when final validation is appropriate.", "Укажите условие подтверждения отправки.", "اشرح متى يمكن تأكيد الشحن."],
+				example: "Je rattache le reliquat à la commande initiale et je note les quantités parties. Je transmets la prochaine échéance au magasin."
+			},
+			{
+				id: "case-logistics-late",
+				lesson: ["Expédition", "Dispatch", "Отправка", "الشحن"],
+				topic: ["Expédition · 3", "Dispatch · 3", "Отправка · 3", "الشحن · 3"],
+				prompt: ["Un camion est annoncé en retard de deux heures. Que réorganisez-vous ?", "A truck is two hours late. What do you reorganize?", "Грузовик опаздывает на два часа. Что перестроите?", "الشاحنة متأخرة ساعتين. ماذا تعيد تنظيمه؟"],
+				hint: ["Expliquez ce qui autorise la validation finale.", "Explain when final validation is appropriate.", "Укажите условие подтверждения отправки.", "اشرح متى يمكن تأكيد الشحن."],
+				example: "Je préviens le responsable du quai, je vérifie les autres créneaux et je propose d’avancer une commande prête sans bloquer la zone."
+			},
+			{
+				id: "case-logistics-stability",
+				lesson: ["Expédition", "Dispatch", "Отправка", "الشحن"],
+				topic: ["Expédition · 4", "Dispatch · 4", "Отправка · 4", "الشحن · 4"],
+				prompt: ["Un support paraît instable juste avant validation. Comment réagissez-vous ?", "A load looks unstable before sign-off. What do you do?", "Перед подтверждением груз выглядит неустойчиво. Как поступите?", "الحمولة تبدو غير مستقرة قبل الاعتماد. كيف تتصرف؟"],
+				hint: ["Expliquez ce qui autorise la validation finale.", "Explain when final validation is appropriate.", "Укажите условие подтверждения отправки.", "اشرح متى يمكن تأكيد الشحن."],
+				example: "Je bloque la validation et je préviens le responsable habilité. Je ne reprends le dossier qu’après le contrôle prévu sur le site."
+			},
+			{
+				id: "case-logistics-error",
+				lesson: ["Amélioration continue", "Continuous improvement", "Улучшение процесса", "التحسين المستمر"],
+				topic: ["Amélioration continue · 1", "Continuous improvement · 1", "Улучшение процесса · 1", "التحسين المستمر · 1"],
+				prompt: ["Sur 500 lignes, dix sont erronées. Quel taux annoncez-vous ?", "Ten of 500 lines are wrong. What rate do you report?", "Из 500 строк ошибочны десять. Какова доля?", "عشرة أسطر خاطئة من 500. ما النسبة؟"],
+				hint: ["Comparez deux périodes équivalentes.", "Compare equivalent periods.", "Сравните сопоставимые периоды.", "قارن فترتين متماثلتين."],
+				example: "Dix divisé par cinq cents donne 2 %. Je précise que le calcul porte sur les lignes et non sur les commandes complètes."
+			},
+			{
+				id: "case-logistics-walk",
+				lesson: ["Amélioration continue", "Continuous improvement", "Улучшение процесса", "التحسين المستمر"],
+				topic: ["Amélioration continue · 2", "Continuous improvement · 2", "Улучшение процесса · 2", "التحسين المستمر · 2"],
+				prompt: ["Comment mesurer le bénéfice d’un nouvel emplacement ?", "How do you measure a new storage location’s benefit?", "Как оценить эффект смены ячейки?", "كيف تقيس فائدة تغيير موقع التخزين؟"],
+				hint: ["Comparez deux périodes équivalentes.", "Compare equivalent periods.", "Сравните сопоставимые периоды.", "قارن فترتين متماثلتين."],
+				example: "Je mesure les déplacements par ligne avant et après le changement sur des commandes similaires. Je contrôle que les erreurs n’augmentent pas."
+			},
+			{
+				id: "case-logistics-repeat",
+				lesson: ["Amélioration continue", "Continuous improvement", "Улучшение процесса", "التحسين المستمر"],
+				topic: ["Amélioration continue · 3", "Continuous improvement · 3", "Улучшение процесса · 3", "التحسين المستمر · 3"],
+				prompt: ["Les écarts se concentrent sur une seule heure. Quelle hypothèse testez-vous ?", "Discrepancies cluster in one hour. What do you test?", "Расхождения возникают в один и тот же час. Что проверите?", "تتركز الفروق في ساعة واحدة. ماذا تختبر؟"],
+				hint: ["Comparez deux périodes équivalentes.", "Compare equivalent periods.", "Сравните сопоставимые периоды.", "قارن فترتين متماثلتين."],
+				example: "Je compare cette heure au planning de relève et aux arrivées. Je rapporte les écarts au volume traité avant d’incriminer un créneau."
+			},
+			{
+				id: "case-logistics-brief",
+				lesson: ["Amélioration continue", "Continuous improvement", "Улучшение процесса", "التحسين المستمر"],
+				topic: ["Amélioration continue · 4", "Continuous improvement · 4", "Улучшение процесса · 4", "التحسين المستمر · 4"],
+				prompt: ["Comment résumer une journée difficile au chef d’équipe ?", "How do you summarize a difficult shift for the team lead?", "Как подведёте итоги сложной смены для руководителя?", "كيف تلخّص وردية صعبة للمشرف؟"],
+				hint: ["Comparez deux périodes équivalentes.", "Compare equivalent periods.", "Сравните сопоставимые периоды.", "قارن فترتين متماثلتين."],
+				example: "Je présente le volume prévu et réalisé, les lignes encore ouvertes et le principal obstacle. Je propose une action à tester dès la prochaine relève."
+			},
 		]
 	},
 	{
@@ -1119,6 +1407,102 @@ export const roles: Role[] = [
 				hint: ["Proposez une recherche et vérifiez le prix avant le déplacement.", "Offer a search and check the rate before travel.", "Предложите поиск и уточните цену до поездки.", "اقترح البحث وتحقق من السعر قبل الانتقال."],
 				example: "Nous sommes complets ce soir. Si vous le souhaitez, je peux appeler un établissement voisin pour vérifier la disponibilité et le tarif. Quel budget souhaitez-vous respecter ?"
 			},
+			{
+				id: "case-front-split",
+				lesson: ["Réservations complexes", "Complex bookings", "Сложные брони", "حجوزات معقدة"],
+				topic: ["Réservations complexes · 1", "Complex bookings · 1", "Сложные брони · 1", "حجوزات معقدة · 1"],
+				prompt: ["Deux nuits sont sous deux réservations. Comment éviter un changement de chambre ?", "Two nights have separate bookings. How can you avoid a room move?", "Как избежать смены номера при двух отдельных бронях?", "ليلتان بحجزين منفصلين. كيف تتجنب تغيير الغرفة؟"],
+				hint: ["Clarifiez les engagements avant toute modification.", "Clarify commitments before changes.", "Уточните обязательства до изменений.", "وضّح الالتزامات قبل التعديل."],
+				example: "Je vérifie la catégorie et la disponibilité sur les deux nuits. Si la même chambre convient, je relie les dossiers et je préviens l’équipe d’étage."
+			},
+			{
+				id: "case-front-beds",
+				lesson: ["Réservations complexes", "Complex bookings", "Сложные брони", "حجوزات معقدة"],
+				topic: ["Réservations complexes · 2", "Complex bookings · 2", "Сложные брони · 2", "حجوزات معقدة · 2"],
+				prompt: ["La confirmation indique un lit double au lieu de deux lits. Que proposez-vous ?", "The booking says one double instead of twin beds. What do you offer?", "Вместо двух кроватей указана одна двуспальная. Ваши действия?", "الحجز لسرير مزدوج بدل سريرين. ماذا تقترح؟"],
+				hint: ["Clarifiez les engagements avant toute modification.", "Clarify commitments before changes.", "Уточните обязательства до изменений.", "وضّح الالتزامات قبل التعديل."],
+				example: "Je vérifie la demande initiale et les chambres libres. Je présente les solutions possibles avec leur tarif avant de modifier l’attribution."
+			},
+			{
+				id: "case-front-party",
+				lesson: ["Réservations complexes", "Complex bookings", "Сложные брони", "حجوزات معقدة"],
+				topic: ["Réservations complexes · 3", "Complex bookings · 3", "Сложные брони · 3", "حجوزات معقدة · 3"],
+				prompt: ["Une troisième personne rejoint une réservation pour deux. Que contrôlez-vous ?", "A third guest joins a booking for two. What do you check?", "К двум гостям присоединяется третий. Что проверите?", "ينضم ضيف ثالث إلى حجز لشخصين. ماذا تراجع؟"],
+				hint: ["Clarifiez les engagements avant toute modification.", "Clarify commitments before changes.", "Уточните обязательства до изменений.", "وضّح الالتزامات قبل التعديل."],
+				example: "Je consulte la capacité de la chambre et les options disponibles. Je confirme le prix total avec le client avant d’enregistrer le changement."
+			},
+			{
+				id: "case-front-agency",
+				lesson: ["Réservations complexes", "Complex bookings", "Сложные брони", "حجوزات معقدة"],
+				topic: ["Réservations complexes · 4", "Complex bookings · 4", "Сложные брони · 4", "حجوزات معقدة · 4"],
+				prompt: ["Le tarif de l’agence diffère de votre écran. Que dites-vous ?", "The agency rate differs from your screen. What do you say?", "Цена агентства отличается от вашей. Что скажете?", "سعر الوكالة يختلف عن شاشتك. ماذا تقول؟"],
+				hint: ["Clarifiez les engagements avant toute modification.", "Clarify commitments before changes.", "Уточните обязательства до изменений.", "وضّح الالتزامات قبل التعديل."],
+				example: "Comparons les dates, les prestations incluses et la confirmation de l’agence. Je contacte ensuite notre service de réservation pour clarifier l’écart."
+			},
+			{
+				id: "case-front-linen",
+				lesson: ["Coordination hôtel", "Hotel coordination", "Службы отеля", "تنسيق الفندق"],
+				topic: ["Coordination hôtel · 1", "Hotel coordination · 1", "Службы отеля · 1", "تنسيق الفندق · 1"],
+				prompt: ["Des serviettes manquent après le ménage. Comment assurez-vous le suivi ?", "Towels are missing after cleaning. How do you follow up?", "После уборки нет полотенец. Как проконтролируете доставку?", "المناشف ناقصة بعد التنظيف. كيف تتابع؟"],
+				hint: ["Identifiez le bon service et fermez la boucle.", "Choose the right team and confirm resolution.", "Назовите исполнителя и проверьте результат.", "حدّد القسم وتأكد من الحل."],
+				example: "Je confirme la quantité demandée et je préviens l’étage. Je demande une confirmation de livraison avant de clore la demande."
+			},
+			{
+				id: "case-front-meeting",
+				lesson: ["Coordination hôtel", "Hotel coordination", "Службы отеля", "تنسيق الفندق"],
+				topic: ["Coordination hôtel · 2", "Hotel coordination · 2", "Службы отеля · 2", "تنسيق الفندق · 2"],
+				prompt: ["Une salle de réunion est encore occupée. Que proposez-vous au groupe suivant ?", "A meeting room is still occupied. What do you offer the next group?", "Переговорная ещё занята. Что предложите следующей группе?", "قاعة الاجتماع مشغولة. ماذا تقترح للمجموعة التالية؟"],
+				hint: ["Identifiez le bon service et fermez la boucle.", "Choose the right team and confirm resolution.", "Назовите исполнителя и проверьте результат.", "حدّد القسم وتأكد من الحل."],
+				example: "Je vérifie l’heure prévue de libération et je cherche une salle de capacité équivalente. Je confirme aussi la présence du matériel demandé."
+			},
+			{
+				id: "case-front-wake",
+				lesson: ["Coordination hôtel", "Hotel coordination", "Службы отеля", "تنسيق الفندق"],
+				topic: ["Coordination hôtel · 3", "Hotel coordination · 3", "Службы отеля · 3", "تنسيق الفندق · 3"],
+				prompt: ["Un client demande un réveil à 4 h 30. Comment évitez-vous une erreur de date ?", "A guest requests a 4:30 wake-up call. How do you avoid a date error?", "Гость просит разбудить в 4:30. Как не перепутать дату?", "طلب نزيل إيقاظه في الرابعة والنصف. كيف تتجنب خطأ التاريخ؟"],
+				hint: ["Identifiez le bon service et fermez la boucle.", "Choose the right team and confirm resolution.", "Назовите исполнителя и проверьте результат.", "حدّد القسم وتأكد من الحل."],
+				example: "Je répète le jour et l’heure avec le client, puis je vérifie l’enregistrement dans le système de réveil avant la relève."
+			},
+			{
+				id: "case-front-move",
+				lesson: ["Coordination hôtel", "Hotel coordination", "Службы отеля", "تنسيق الفندق"],
+				topic: ["Coordination hôtel · 4", "Hotel coordination · 4", "Службы отеля · 4", "تنسيق الفندق · 4"],
+				prompt: ["Un client change de chambre. Qui doit le savoir ?", "A guest changes rooms. Who needs to know?", "Гость меняет номер. Кого уведомите?", "انتقل نزيل لغرفة أخرى. من يجب إبلاغه؟"],
+				hint: ["Identifiez le bon service et fermez la boucle.", "Choose the right team and confirm resolution.", "Назовите исполнителя и проверьте результат.", "حدّد القسم وتأكد من الحل."],
+				example: "Je mets à jour l’attribution dans le dossier et je préviens les services concernés. Je vérifie le transfert des demandes en attente."
+			},
+			{
+				id: "case-front-view",
+				lesson: ["Relation client", "Guest relations", "Диалог с гостем", "علاقة النزلاء"],
+				topic: ["Relation client · 1", "Guest relations · 1", "Диалог с гостем · 1", "علاقة النزلاء · 1"],
+				prompt: ["La vue demandée est indisponible. Comment annoncer la nouvelle ?", "The requested view is unavailable. How do you explain it?", "Номера с желаемым видом нет. Как сообщите?", "الإطلالة المطلوبة غير متاحة. كيف تخبر الضيف؟"],
+				hint: ["Donnez une phrase concrète et une solution réaliste.", "Give exact wording and a realistic option.", "Приведите реплику и реалистичный вариант.", "قدّم عبارة وحلاً واقعياً."],
+				example: "Je vois votre préférence pour la cour. Cette orientation est complète ce soir. Souhaitez-vous que je vérifie une possibilité de changement demain ?"
+			},
+			{
+				id: "case-front-cancel",
+				lesson: ["Relation client", "Guest relations", "Диалог с гостем", "علاقة النزلاء"],
+				topic: ["Relation client · 2", "Guest relations · 2", "Диалог с гостем · 2", "علاقة النزلاء · 2"],
+				prompt: ["Un client veut annuler seulement la dernière nuit. Que clarifiez-vous ?", "A guest wants to cancel only the last night. What do you clarify?", "Гость хочет отменить последнюю ночь. Что уточните?", "يريد النزيل إلغاء الليلة الأخيرة فقط. ماذا تستوضح؟"],
+				hint: ["Donnez une phrase concrète et une solution réaliste.", "Give exact wording and a realistic option.", "Приведите реплику и реалистичный вариант.", "قدّم عبارة وحلاً واقعياً."],
+				example: "Confirmez-moi votre nouvelle date de départ. Je vérifie les conditions du tarif et je vous indique le montant révisé avant toute modification."
+			},
+			{
+				id: "case-front-parking",
+				lesson: ["Relation client", "Guest relations", "Диалог с гостем", "علاقة النزلاء"],
+				topic: ["Relation client · 3", "Guest relations · 3", "Диалог с гостем · 3", "علاقة النزلاء · 3"],
+				prompt: ["Le parking est complet. Comment renseignez-vous un arrivant ?", "The car park is full. How do you help an arriving guest?", "Парковка заполнена. Как сориентируете гостя?", "الموقف ممتلئ. كيف ترشد الضيف القادم؟"],
+				hint: ["Donnez une phrase concrète et une solution réaliste.", "Give exact wording and a realistic option.", "Приведите реплику и реалистичный вариант.", "قدّم عبارة وحلاً واقعياً."],
+				example: "Notre parking est complet. Je peux vérifier les horaires et le tarif du parking voisin et vous indiquer le trajet depuis l’hôtel."
+			},
+			{
+				id: "case-front-language",
+				lesson: ["Relation client", "Guest relations", "Диалог с гостем", "علاقة النزلاء"],
+				topic: ["Relation client · 4", "Guest relations · 4", "Диалог с гостем · 4", "علاقة النزلاء · 4"],
+				prompt: ["Comment expliquer le départ à un voyageur qui parle peu français ?", "How do you explain checkout to a guest with limited French?", "Как объяснить выезд гостю со слабым французским?", "كيف تشرح المغادرة لضيف لا يتقن الفرنسية؟"],
+				hint: ["Donnez une phrase concrète et une solution réaliste.", "Give exact wording and a realistic option.", "Приведите реплику и реалистичный вариант.", "قدّم عبارة وحلاً واقعياً."],
+				example: "Je montre l’heure de départ par écrit et j’indique où rendre la clé. Je propose une explication dans une autre langue si cela lui convient."
+			},
 		]
 	},
 	{
@@ -1153,6 +1537,102 @@ export const roles: Role[] = [
 				prompt: ["Un client vous confie une critique au moment du départ. Comment la transmettez-vous ?", "A guest gives negative feedback when leaving. How do you pass it on?", "Гость высказал замечание на выходе. Как передадите его команде?", "قدّم ضيف ملاحظة سلبية عند المغادرة. كيف تنقلها للفريق؟"],
 				hint: ["Distinguez le fait observé, la demande et la suite donnée.", "Separate what happened, the request and your response.", "Разделите факт, просьбу и принятые меры.", "ميّز بين الواقعة والطلب والإجراء."],
 				example: "Je remercie le client et je reformule son commentaire pour vérifier ma compréhension. Je transmets au responsable le service concerné, l’heure et la réponse apportée. Au briefing suivant, je propose une mesure concrète."
+			},
+			{
+				id: "case-dining-seat",
+				lesson: ["Accueil en salle", "Dining room welcome", "Встреча в зале", "استقبال الضيوف"],
+				topic: ["Accueil en salle · 1", "Dining room welcome · 1", "Встреча в зале · 1", "استقبال الضيوف · 1"],
+				prompt: ["Un couple demande une table calme près de la fenêtre. Un seul critère est possible. Que dites-vous ?", "A couple wants a quiet window seat. Only one is possible. What do you say?", "Пара хочет тихий стол у окна. Выполнимо одно условие. Что скажете?", "يريد زوجان طاولة هادئة قرب النافذة ولا يمكن الجمع بينهما. ماذا تقول؟"],
+				hint: ["Proposez un choix précis et demandez confirmation.", "Offer a specific choice and confirm.", "Предложите конкретный вариант и уточните согласие.", "اعرض خياراً محدداً واطلب التأكيد."],
+				example: "J’ai une table près de la fenêtre dans la partie animée et une autre au calme côté jardin. Quelle préférence souhaitez-vous privilégier ?"
+			},
+			{
+				id: "case-dining-late",
+				lesson: ["Accueil en salle", "Dining room welcome", "Встреча в зале", "استقبال الضيوف"],
+				topic: ["Accueil en salle · 2", "Dining room welcome · 2", "Встреча в зале · 2", "استقبال الضيوف · 2"],
+				prompt: ["La moitié du groupe est en retard. Comment lancez-vous le service ?", "Half the group is late. How do you begin service?", "Половина группы опаздывает. Как начнёте обслуживание?", "تأخر نصف المجموعة. كيف تبدأ الخدمة؟"],
+				hint: ["Proposez un choix précis et demandez confirmation.", "Offer a specific choice and confirm.", "Предложите конкретный вариант и уточните согласие.", "اعرض خياراً محدداً واطلب التأكيد."],
+				example: "Souhaitez-vous commander les boissons en attendant les autres convives ? Je peux aussi vous présenter la carte dès maintenant et revenir pour les plats."
+			},
+			{
+				id: "case-dining-birthday",
+				lesson: ["Accueil en salle", "Dining room welcome", "Встреча в зале", "استقبال الضيوف"],
+				topic: ["Accueil en salle · 3", "Dining room welcome · 3", "Встреча в зале · 3", "استقبال الضيوف · 3"],
+				prompt: ["Un anniversaire doit rester secret. Comment coordonnez-vous le dessert ?", "A birthday is a surprise. How do you coordinate dessert?", "Как согласуете подачу десерта для сюрприза на день рождения?", "عيد الميلاد مفاجأة. كيف تنسق تقديم الحلوى؟"],
+				hint: ["Proposez un choix précis et demandez confirmation.", "Offer a specific choice and confirm.", "Предложите конкретный вариант и уточните согласие.", "اعرض خياراً محدداً واطلب التأكيد."],
+				example: "Je conviens discrètement d’un signal avec la personne qui organise la surprise. Je confirme le moment avec la cuisine et le collègue chargé de la table."
+			},
+			{
+				id: "case-dining-terrace",
+				lesson: ["Accueil en salle", "Dining room welcome", "Встреча в зале", "استقبال الضيوف"],
+				topic: ["Accueil en salle · 4", "Dining room welcome · 4", "Встреча в зале · 4", "استقبال الضيوف · 4"],
+				prompt: ["La pluie oblige plusieurs tables à rentrer. Comment organisez-vous le transfert ?", "Rain forces several tables indoors. How do you organize the move?", "Из-за дождя несколько столов переходят внутрь. Как организуете пересадку?", "أجبر المطر الضيوف على الدخول. كيف تنظم الانتقال؟"],
+				hint: ["Proposez un choix précis et demandez confirmation.", "Offer a specific choice and confirm.", "Предложите конкретный вариант и уточните согласие.", "اعرض خياراً محدداً واطلب التأكيد."],
+				example: "Je vérifie les places intérieures avec le responsable de salle. Je note la correspondance entre les tables pour que les commandes suivent chaque groupe."
+			},
+			{
+				id: "case-dining-local",
+				lesson: ["Présentation de la carte", "Explaining the menu", "Знакомство с меню", "شرح القائمة"],
+				topic: ["Présentation de la carte · 1", "Explaining the menu · 1", "Знакомство с меню · 1", "شرح القائمة · 1"],
+				prompt: ["Comment présenter une spécialité régionale à un visiteur ?", "How do you introduce a regional speciality to a visitor?", "Как познакомите туриста с местным блюдом?", "كيف تقدم طبقاً محلياً لزائر؟"],
+				hint: ["Décrivez le plat sans inventer d’ingrédient ni de prix.", "Describe the dish without guessing ingredients or price.", "Опишите блюдо, не выдумывая состав и цену.", "صف الطبق دون تخمين المكونات أو السعر."],
+				example: "Je décris d’abord les ingrédients principaux et la texture avec des mots simples. Je précise ensuite ce qui distingue la préparation de la maison."
+			},
+			{
+				id: "case-dining-side",
+				lesson: ["Présentation de la carte", "Explaining the menu", "Знакомство с меню", "شرح القائمة"],
+				topic: ["Présentation de la carte · 2", "Explaining the menu · 2", "Знакомство с меню · 2", "شرح القائمة · 2"],
+				prompt: ["La garniture peut-elle être remplacée ? Comment répondez-vous ?", "A guest asks to swap the side dish. How do you reply?", "Гость хочет заменить гарнир. Как ответите?", "يريد الضيف تغيير الطبق الجانبي. كيف ترد؟"],
+				hint: ["Décrivez le plat sans inventer d’ingrédient ni de prix.", "Describe the dish without guessing ingredients or price.", "Опишите блюдо, не выдумывая состав и цену.", "صف الطبق دون تخمين المكونات أو السعر."],
+				example: "Je demande à la cuisine quelles garnitures sont disponibles. Je vous confirme aussi le supplément éventuel avant de valider le changement."
+			},
+			{
+				id: "case-dining-set",
+				lesson: ["Présentation de la carte", "Explaining the menu", "Знакомство с меню", "شرح القائمة"],
+				topic: ["Présentation de la carte · 3", "Explaining the menu · 3", "Знакомство с меню · 3", "شرح القائمة · 3"],
+				prompt: ["Comment comparer un menu fixe et la carte pour deux personnes ?", "How do you compare a set menu and à la carte for two?", "Как сравнить комплексное меню и отдельные блюда на двоих?", "كيف تقارن قائمة ثابتة وطلبات منفصلة لشخصين؟"],
+				hint: ["Décrivez le plat sans inventer d’ingrédient ni de prix.", "Describe the dish without guessing ingredients or price.", "Опишите блюдо, не выдумывая состав и цену.", "صف الطبق دون تخمين المكونات أو السعر."],
+				example: "Je reprends les plats que vous souhaitez vraiment commander. Je calcule le total des deux options en distinguant les boissons et les suppléments."
+			},
+			{
+				id: "case-dining-portion",
+				lesson: ["Présentation de la carte", "Explaining the menu", "Знакомство с меню", "شرح القائمة"],
+				topic: ["Présentation de la carte · 4", "Explaining the menu · 4", "Знакомство с меню · 4", "شرح القائمة · 4"],
+				prompt: ["Deux clients souhaitent partager une entrée. Que précisez-vous ?", "Two guests want to share a starter. What do you clarify?", "Двое хотят разделить закуску. Что уточните?", "يريد ضيفان مشاركة مقبلات. ماذا توضّح؟"],
+				hint: ["Décrivez le plat sans inventer d’ingrédient ni de prix.", "Describe the dish without guessing ingredients or price.", "Опишите блюдо, не выдумывая состав и цену.", "صف الطبق دون تخمين المكونات أو السعر."],
+				example: "Je décris la taille de la portion et le nombre de pièces. Je vérifie si la cuisine peut présenter l’entrée sur deux assiettes."
+			},
+			{
+				id: "case-dining-terminal",
+				lesson: ["Encaissement et suivi", "Payment and follow-up", "Оплата и обратная связь", "الدفع والمتابعة"],
+				topic: ["Encaissement et suivi · 1", "Payment and follow-up · 1", "Оплата и обратная связь · 1", "الدفع والمتابعة · 1"],
+				prompt: ["Le terminal ne confirme pas le paiement. Que faites-vous avant de recommencer ?", "The terminal gives no confirmation. What do you check before retrying?", "Терминал не подтвердил оплату. Что проверите перед повтором?", "لم يؤكد الجهاز الدفع. ماذا تفحص قبل الإعادة؟"],
+				hint: ["Expliquez comment éviter une erreur et informer le client.", "Explain how you avoid errors and keep the guest informed.", "Объясните, как избежать ошибки и сообщить результат.", "اشرح كيف تتجنب الخطأ وتبلغ الضيف."],
+				example: "Je vérifie l’état de la transaction avec le responsable avant de demander un nouveau paiement. J’explique au client que ce contrôle évite un doublon."
+			},
+			{
+				id: "case-dining-voucher",
+				lesson: ["Encaissement et suivi", "Payment and follow-up", "Оплата и обратная связь", "الدفع والمتابعة"],
+				topic: ["Encaissement et suivi · 2", "Payment and follow-up · 2", "Оплата и обратная связь · 2", "الدفع والمتابعة · 2"],
+				prompt: ["Un bon cadeau couvre une partie de la note. Que confirmez-vous ?", "A voucher covers part of the bill. What do you confirm?", "Сертификат покрывает часть счёта. Что уточните?", "تغطي قسيمة جزءاً من الحساب. ماذا تؤكد؟"],
+				hint: ["Expliquez comment éviter une erreur et informer le client.", "Explain how you avoid errors and keep the guest informed.", "Объясните, как избежать ошибки и сообщить результат.", "اشرح كيف تتجنب الخطأ وتبلغ الضيف."],
+				example: "Je vérifie les conditions du bon puis j’annonce le montant déduit et le solde. Je confirme avec le client le moyen de régler la différence."
+			},
+			{
+				id: "case-dining-mix",
+				lesson: ["Encaissement et suivi", "Payment and follow-up", "Оплата и обратная связь", "الدفع والمتابعة"],
+				topic: ["Encaissement et suivi · 3", "Payment and follow-up · 3", "Оплата и обратная связь · 3", "الدفع والمتابعة · 3"],
+				prompt: ["Deux tables ont échangé leurs additions. Comment réparez-vous l’erreur ?", "Two tables received each other’s bills. How do you fix it?", "Двум столам перепутали счета. Как исправите?", "تبادلت طاولتان الفاتورتين بالخطأ. كيف تصحح ذلك؟"],
+				hint: ["Expliquez comment éviter une erreur et informer le client.", "Explain how you avoid errors and keep the guest informed.", "Объясните, как избежать ошибки и сообщить результат.", "اشرح كيف تتجنب الخطأ وتبلغ الضيف."],
+				example: "Je récupère les deux notes et je vérifie les commandes avec chaque table séparément. Si un règlement a déjà eu lieu, je fais intervenir le responsable."
+			},
+			{
+				id: "case-dining-repeat",
+				lesson: ["Encaissement et suivi", "Payment and follow-up", "Оплата и обратная связь", "الدفع والمتابعة"],
+				topic: ["Encaissement et suivi · 4", "Payment and follow-up · 4", "Оплата и обратная связь · 4", "الدفع والمتابعة · 4"],
+				prompt: ["Plusieurs clients signalent une attente au paiement. Quelle solution testez-vous ?", "Guests repeatedly report payment delays. What would you test?", "Гости жалуются на ожидание оплаты. Что попробуете изменить?", "يتكرر التأخر عند الدفع. أي حل تختبر؟"],
+				hint: ["Expliquez comment éviter une erreur et informer le client.", "Explain how you avoid errors and keep the guest informed.", "Объясните, как избежать ошибки и сообщить результат.", "اشرح كيف تتجنب الخطأ وتبلغ الضيف."],
+				example: "Je mesure le délai entre la demande de note et le règlement. Je propose de répartir les terminaux par zone pendant un service puis de comparer les temps."
 			},
 		]
 	},
