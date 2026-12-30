@@ -71,6 +71,7 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 								<Icon name={done ? 'yes' : 'no'} />
 								<View style={{ flex: 1 }}>
 									<Text style={s.label}>{item.topic[ui]}</Text>
+									<Text style={[s.body, { textAlign: language === 3 ? 'right' : 'left' }]}>{item.prompt[language]}</Text>
 									<Text style={s.small}>{done ? t('done') : t('pending')}</Text>
 								</View>
 								<Icon name="right" mirror={ui === 3} />

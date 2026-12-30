@@ -1,6 +1,8 @@
 # Entretien Dev
 
-Préparez un entretien dans une autre langue. Choisissez la langue des conseils et celle des questions séparément. Le catalogue contient 44 questions. Commencez par un métier (18 questions réparties entre cinq parcours), préparez un entretien RH (6 questions) ou choisissez une mise en situation (5 séries de 4 questions).
+Préparez un entretien dans une autre langue. Choisissez la langue des conseils et celle des questions séparément. Le catalogue réunit 200 questions en 46 séances. Le développement compte 32 questions, les autres métiers 16 chacun. L’entretien RH en propose 24. Les cinq parcours en entreprise réunissent 80 mises en situation.
+
+Choisissez une séance de trois à six questions. La première conserve les questions initiales. Les suivantes sont thématiques et partagent un conseil par séance. Dans le bilan, touchez une question pour la reprendre. Pour retrouver vos notes, sélectionnez à nouveau la même séance et la même langue d’entretien.
 
 Répondez une première fois sans aide. Ouvrez ensuite le conseil, puis l’exemple en français. Remplacez les détails fictifs par votre expérience réelle et refaites une tentative. Les questions et conseils existent en quatre langues. Les exemples restent en français pour travailler la formulation.
 

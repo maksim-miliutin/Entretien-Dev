@@ -51,12 +51,25 @@ try
 		await click('Дальше');
 	}
 	await click('Завершить');
+	await page.getByText('Parlez-moi d’un projet dont vous êtes fier.').waitFor();
 	await click('К первому пропущенному');
 	await page.getByText(/2 \/ 6/).first().waitFor();
 	await button('Назад');
 	assert.equal(await page.locator('textarea').inputValue(), 'Проверка');
 
 	await page.reload();
+	await click('Commencer');
+	assert.equal(await page.locator('textarea').inputValue(), 'Проверка');
+	await click('Retour');
+	await click('Séance');
+	await click('PostgreSQL');
+	await click('Commencer');
+	await page.getByText(/Une recherche par ville/).waitFor();
+	assert.equal(await page.locator('textarea').inputValue(), '');
+	await page.locator('textarea').fill('EXPLAIN');
+	await click('Retour');
+	await click('Séance');
+	await click('Les bases');
 	await click('Commencer');
 	assert.equal(await page.locator('textarea').inputValue(), 'Проверка');
 	await click('Retour');
