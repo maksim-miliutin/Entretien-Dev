@@ -5,8 +5,8 @@ import { lessonsFor, roles } from '../src/catalog.ts';
 test('Each question has a stable unique id and four translations', () =>
 {
 	const questions = roles.flatMap(role => role.questions);
-	assert.equal(roles.length, 13);
-	assert.equal(questions.length, 212);
+	assert.equal(roles.length, 14);
+	assert.equal(questions.length, 218);
 	assert.equal(new Set(questions.map(item => item.id)).size, questions.length);
 	const fields = questions.flatMap(item => [item.topic, item.prompt, item.hint]);
 	for (const values of [...roles.map(role => role.name), ...fields])
@@ -65,12 +65,12 @@ test('Lessons preserve progress keys, question order and company links', () =>
 
 test('All lessons have unique prompts per language', () =>
 {
-	assert.equal(roles.flatMap(lessonsFor).length, 50);
+	assert.equal(roles.flatMap(lessonsFor).length, 52);
 	const questions = roles.flatMap(role => role.questions);
 	for (const language of languages.keys())
 	{
 		const prompts = questions.map(item => item.prompt[language].trim());
-		assert.equal(new Set(prompts).size, 212);
+		assert.equal(new Set(prompts).size, 218);
 		for (const role of roles)
 		{
 			const names = lessonsFor(role).map(lesson => lesson.questions[0].lesson?.[language] ?? labels.basics[language]);

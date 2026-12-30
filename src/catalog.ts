@@ -1751,6 +1751,63 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "helpdesk",
+		name: ["Support informatique", "IT support", "Техподдержка", "الدعم التقني"],
+		guide: "https://www.onisep.fr/ressources/univers-metier/metiers/technicien-technicienne-de-maintenance-en-informatique",
+		questions: [
+			{
+				id: "helpdesk-slow",
+				topic: ["Premier contact · 1", "First contact · 1", "Первое обращение · 1", "التواصل الأول · 1"],
+				lesson: ["Premier contact", "First contact", "Первое обращение", "التواصل الأول"],
+				prompt: ["Un utilisateur dit seulement « tout est lent ». Que demandez-vous ?", "A user says everything is slow. What do you ask?", "Пользователь говорит «всё тормозит». Что уточните?", "يقول المستخدم إن كل شيء بطيء. ماذا تسأل؟"],
+				hint: ["Reformulez le problème et confirmez son périmètre.", "Restate the issue and check its scope.", "Перефразируйте проблему и определите масштаб.", "أعد صياغة المشكلة وحدّد نطاقها."],
+				example: "Quelle action vous prend plus de temps que d’habitude ? Depuis quand ? Je vérifie si le problème touche une application, le poste entier ou plusieurs collègues.",
+				theory: ["Un incident perturbe un service existant. Une demande de service porte sur un besoin nouveau. La priorité combine le nombre de personnes touchées et l’urgence métier.", "An incident disrupts an existing service. A request asks for something new. Priority considers scope and business urgency.", "Инцидент нарушает работу существующей услуги. Запрос связан с новой потребностью. Приоритет зависит от масштаба и срочности для бизнеса.", "الحادث يعطل خدمة قائمة والطلب يعبّر عن حاجة جديدة. تعتمد الأولوية على نطاق التأثير والاستعجال."]
+			},
+			{
+				id: "helpdesk-request",
+				topic: ["Premier contact · 2", "First contact · 2", "Первое обращение · 2", "التواصل الأول · 2"],
+				lesson: ["Premier contact", "First contact", "Первое обращение", "التواصل الأول"],
+				prompt: ["Un nouvel arrivant veut une application. Incident ou demande ?", "A new hire needs an app. Incident or request?", "Новичку нужна программа. Инцидент или запрос?", "موظف جديد يحتاج تطبيقاً. حادث أم طلب؟"],
+				hint: ["Reformulez le problème et confirmez son périmètre.", "Restate the issue and check its scope.", "Перефразируйте проблему и определите масштаб.", "أعد صياغة المشكلة وحدّد نطاقها."],
+				example: "Si l’application n’était pas encore prévue sur son poste, je traite une demande d’installation. Si elle fonctionnait hier et ne démarre plus, je recherche un incident.",
+			},
+			{
+				id: "helpdesk-urgent",
+				topic: ["Premier contact · 3", "First contact · 3", "Первое обращение · 3", "التواصل الأول · 3"],
+				lesson: ["Premier contact", "First contact", "Первое обращение", "التواصل الأول"],
+				prompt: ["Une imprimante de caisse et un écran de salle tombent en panne. Que priorisez-vous ?", "A till printer and meeting display fail. Which comes first?", "Сломались кассовый принтер и экран переговорной. Что важнее?", "تعطلت طابعة الصندوق وشاشة الاجتماع. أيهما أولاً؟"],
+				hint: ["Reformulez le problème et confirmez son périmètre.", "Restate the issue and check its scope.", "Перефразируйте проблему и определите масштаб.", "أعد صياغة المشكلة وحدّد نطاقها."],
+				example: "Je demande si les ventes sont bloquées et s’il existe une autre caisse. Je vérifie aussi l’heure de la réunion avant de fixer la priorité et de prévenir les deux équipes.",
+			},
+			{
+				id: "helpdesk-printer",
+				topic: ["Suivi du ticket · 1", "Ticket follow-up · 1", "Ведение заявки · 1", "متابعة التذكرة · 1"],
+				lesson: ["Suivi du ticket", "Ticket follow-up", "Ведение заявки", "متابعة التذكرة"],
+				prompt: ["Une autre imprimante fonctionne. Peut-on clore le ticket ?", "Another printer works. Can you close the ticket?", "Другой принтер работает. Можно закрыть заявку?", "تعمل طابعة أخرى. هل تغلق التذكرة؟"],
+				hint: ["Distinguez le rétablissement du diagnostic.", "Separate recovery from diagnosis.", "Разделите восстановление и поиск причины.", "افصل استعادة الخدمة عن التشخيص."],
+				example: "Je confirme que la personne peut imprimer en attendant. Je garde une action de suivi pour l’imprimante initiale et je précise qui la prend en charge.",
+				theory: ["Un contournement rétablit l’usage, mais la cause peut rester inconnue. Documentez les essais, leurs résultats et la prochaine action avant le transfert.", "A workaround restores use while the cause may remain unknown. Document attempts, outcomes and next steps before handover.", "Обходной путь возвращает работоспособность, но причина может остаться неизвестной. Перед передачей запишите проверки, результаты и следующий шаг.", "الحل المؤقت يعيد الخدمة وقد يبقى السبب مجهولاً. وثّق المحاولات والنتائج والخطوة التالية قبل التحويل."]
+			},
+			{
+				id: "helpdesk-escalate",
+				topic: ["Suivi du ticket · 2", "Ticket follow-up · 2", "Ведение заявки · 2", "متابعة التذكرة · 2"],
+				lesson: ["Suivi du ticket", "Ticket follow-up", "Ведение заявки", "متابعة التذكرة"],
+				prompt: ["Que transmettez-vous au niveau deux ?", "What do you hand over to second-line support?", "Что передадите второй линии поддержки?", "ماذا ترسل إلى الدعم من المستوى الثاني؟"],
+				hint: ["Distinguez le rétablissement du diagnostic.", "Separate recovery from diagnosis.", "Разделите восстановление и поиск причины.", "افصل استعادة الخدمة عن التشخيص."],
+				example: "Je fournis l’impact, la version, l’heure, les étapes et les résultats des contrôles déjà faits. Je joins uniquement les captures nécessaires, sans données personnelles.",
+			},
+			{
+				id: "helpdesk-close",
+				topic: ["Suivi du ticket · 3", "Ticket follow-up · 3", "Ведение заявки · 3", "متابعة التذكرة · 3"],
+				lesson: ["Suivi du ticket", "Ticket follow-up", "Ведение заявки", "متابعة التذكرة"],
+				prompt: ["Comment valider la résolution avec une personne peu technique ?", "How do you confirm a fix with a nontechnical user?", "Как проверить решение с нетехническим пользователем?", "كيف تتأكد من الحل مع مستخدم غير تقني؟"],
+				hint: ["Distinguez le rétablissement du diagnostic.", "Separate recovery from diagnosis.", "Разделите восстановление и поиск причины.", "افصل استعادة الخدمة عن التشخيص."],
+				example: "Je demande à la personne de refaire son opération habituelle et de me dire ce qu’elle voit. Je résume la solution dans ses mots et j’explique comment nous recontacter.",
+			},
+		]
+	},
 ];
 
 export function lessonsFor(role: Role)
