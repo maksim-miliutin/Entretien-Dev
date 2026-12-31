@@ -1865,6 +1865,63 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "hr-admin",
+		name: ["Administration RH", "HR administration", "Кадровое администрирование", "إدارة شؤون الموظفين"],
+		guide: "https://www.onisep.fr/ressources/univers-metier/metiers/assistant-assistante-en-rh-ressources-humaines",
+		questions: [
+			{
+				id: "hr-admin-arrival",
+				topic: ["Accueil des recrues · 1", "Onboarding · 1", "Выход на работу · 1", "استقبال الموظفين · 1"],
+				lesson: ["Accueil des recrues", "Onboarding", "Выход на работу", "استقبال الموظفين"],
+				prompt: ["Trois personnes arrivent lundi dans deux équipes. Comment préparez-vous leur accueil ?", "Three people join two teams on Monday. How do you prepare?", "В понедельник в две команды выходят три человека. Как подготовитесь?", "ينضم ثلاثة أشخاص إلى فريقين يوم الاثنين. كيف تستعد؟"],
+				hint: ["Indiquez qui confirme que tout est prêt.", "Say who confirms readiness.", "Скажите, кто подтвердит готовность.", "حدّد من يؤكد الجاهزية."],
+				example: "Je confirme les horaires avec chaque responsable. Vendredi, je vérifie les postes et les badges puis j’envoie à chacun le nom de sa personne d’accueil.",
+				theory: ["Un plan d’intégration attribue chaque tâche à une personne avec une échéance et un moyen de confirmer sa réalisation. Distinguez les prérequis du premier jour du suivi de la première semaine.", "An onboarding plan assigns each task an owner, deadline and completion check. Separate day-one needs from week-one follow-up.", "В плане адаптации у каждой задачи есть ответственный, срок и способ проверки. Разделите подготовку к первому дню и итоги первой недели.", "حدّد لكل مهمة مسؤولًا وموعدًا وطريقة للتحقق. افصل متطلبات اليوم الأول عن متابعة الأسبوع الأول."]
+			},
+			{
+				id: "hr-admin-absent",
+				topic: ["Accueil des recrues · 2", "Onboarding · 2", "Выход на работу · 2", "استقبال الموظفين · 2"],
+				lesson: ["Accueil des recrues", "Onboarding", "Выход на работу", "استقبال الموظفين"],
+				prompt: ["Le tuteur est absent le premier matin. Quelle solution proposez-vous ?", "The mentor is away on the first morning. What do you propose?", "Наставник отсутствует в первое утро. Что предложите?", "غاب المشرف في الصباح الأول. ما الحل؟"],
+				hint: ["Indiquez qui confirme que tout est prêt.", "Say who confirms readiness.", "Скажите, кто подтвердит готовность.", "حدّد من يؤكد الجاهزية."],
+				example: "Je demande au responsable de désigner un relais. Je présente cette personne à la recrue et je fixe un nouveau rendez-vous avec le tuteur.",
+			},
+			{
+				id: "hr-admin-week",
+				topic: ["Accueil des recrues · 3", "Onboarding · 3", "Выход на работу · 3", "استقبال الموظفين · 3"],
+				lesson: ["Accueil des recrues", "Onboarding", "Выход на работу", "استقبال الموظفين"],
+				prompt: ["Comment savoir après une semaine si l’intégration se passe bien ?", "How do you assess onboarding after a week?", "Как через неделю оцените адаптацию?", "كيف تقيّم الاندماج بعد أسبوع؟"],
+				hint: ["Indiquez qui confirme que tout est prêt.", "Say who confirms readiness.", "Скажите, кто подтвердит готовность.", "حدّد من يؤكد الجاهزية."],
+				example: "Je demande à la recrue de décrire sa première mission et de nommer son interlocuteur en cas de difficulté. Nous fixons une action pour chaque blocage.",
+			},
+			{
+				id: "hr-admin-attendance",
+				topic: ["Suivi des formations · 1", "Training records · 1", "Учёт обучения · 1", "متابعة التدريب · 1"],
+				lesson: ["Suivi des formations", "Training records", "Учёт обучения", "متابعة التدريب"],
+				prompt: ["Sur 20 inscrits, 15 étaient présents. Comment présentez-vous le bilan ?", "15 out of 20 registrants attended. How do you report this?", "Пришли 15 из 20 записанных. Как представите результат?", "حضر 15 من أصل 20 مسجلًا. كيف تعرض النتيجة؟"],
+				hint: ["Précisez la source et la date du bilan.", "Give the source and reporting date.", "Уточните источник и дату отчёта.", "اذكر المصدر وتاريخ التقرير."],
+				example: "Selon la feuille de présence du mardi, le taux de présence est de 75 %. Je propose une autre session aux cinq absents.",
+				theory: ["Une inscription, une présence et une compétence acquise sont trois indicateurs différents. Précisez le groupe et la période quand vous communiquez un taux.", "Registration, attendance and skill acquisition are distinct measures. Specify the group and period for any rate.", "Регистрация, посещение и освоение навыка измеряются отдельно. Укажите группу и период для каждого показателя.", "التسجيل والحضور واكتساب المهارة مؤشرات مختلفة. حدّد المجموعة والفترة عند عرض النسبة."]
+			},
+			{
+				id: "hr-admin-missing",
+				topic: ["Suivi des formations · 2", "Training records · 2", "Учёт обучения · 2", "متابعة التدريب · 2"],
+				lesson: ["Suivi des formations", "Training records", "Учёт обучения", "متابعة التدريب"],
+				prompt: ["Une personne dit avoir participé mais sa signature manque. Comment vérifier ?", "Someone reports attending but their signature is missing. How do you check?", "Сотрудник был на занятии, но подписи нет. Как проверите?", "يؤكد موظف حضوره لكن توقيعه غائب. كيف تتحقق؟"],
+				hint: ["Précisez la source et la date du bilan.", "Give the source and reporting date.", "Уточните источник и дату отчёта.", "اذكر المصدر وتاريخ التقرير."],
+				example: "Je garde le statut à confirmer et je contacte le formateur. Je mets le tableau à jour dès réception du justificatif.",
+			},
+			{
+				id: "hr-admin-impact",
+				topic: ["Suivi des formations · 3", "Training records · 3", "Учёт обучения · 3", "متابعة التدريب · 3"],
+				lesson: ["Suivi des formations", "Training records", "Учёт обучения", "متابعة التدريب"],
+				prompt: ["Comment mesurer l’utilité d’une formation à un nouvel outil ?", "How do you measure whether training on a new tool helped?", "Как оцените пользу обучения новому инструменту?", "كيف تقيس فائدة التدريب على أداة جديدة؟"],
+				hint: ["Précisez la source et la date du bilan.", "Give the source and reporting date.", "Уточните источник и дату отчёта.", "اذكر المصدر وتاريخ التقرير."],
+				example: "Je propose la même tâche avant la formation et deux semaines après. Je compare le nombre de personnes qui la terminent sans aide.",
+			},
+		]
+	},
 ];
 
 export function lessonsFor(role: Role)
