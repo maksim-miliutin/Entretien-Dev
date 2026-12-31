@@ -1808,6 +1808,63 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "accounting",
+		name: ["Comptabilité", "Accounting", "Бухгалтерия", "المحاسبة"],
+		guide: "https://kiosque.onisep.fr/ressources/univers-metier/metiers/comptable",
+		questions: [
+			{
+				id: "accounting-quantity",
+				topic: ["Contrôle des achats · 1", "Checking purchases · 1", "Проверка закупок · 1", "مراجعة المشتريات · 1"],
+				lesson: ["Contrôle des achats", "Checking purchases", "Проверка закупок", "مراجعة المشتريات"],
+				prompt: ["On facture 50 unités mais le dépôt en confirme 47. Comment procédez-vous ?", "You are billed for 50 units but the warehouse confirms 47. What next?", "В счёте 50 единиц, склад подтвердил 47. Что сделаете?", "الفاتورة تضم 50 وحدة والمخزن يؤكد 47. ماذا تفعل؟"],
+				hint: ["Nommez la pièce à vérifier et la personne à contacter.", "Name the document and contact.", "Назовите документ и того, кто уточнит расхождение.", "حدّد المستند والشخص المعني."],
+				example: "Je vérifie si une deuxième livraison est prévue. Je signale les trois unités en attente aux achats et je demande une facture rectifiée si la livraison est définitive.",
+				theory: ["Le bon de commande indique ce qui a été commandé, le bon de réception ce qui a été livré et la facture ce qui est demandé en paiement. Comparez les lignes avant les totaux.", "The order lists what was requested, the receipt what arrived and the invoice what is billed. Compare lines before totals.", "Заказ показывает, что заказали, акт приёмки показывает, что получили, а счёт показывает, за что нужно заплатить. Сначала сверьте позиции, затем итог.", "يوضح الطلب ما طُلب ومحضر الاستلام ما وصل والفاتورة ما يُطلب دفعه. قارن البنود قبل المجاميع."]
+			},
+			{
+				id: "accounting-duplicate",
+				topic: ["Contrôle des achats · 2", "Checking purchases · 2", "Проверка закупок · 2", "مراجعة المشتريات · 2"],
+				lesson: ["Contrôle des achats", "Checking purchases", "Проверка закупок", "مراجعة المشتريات"],
+				prompt: ["Deux factures du même montant sont-elles forcément des doublons ?", "Are two invoices for the same amount necessarily duplicates?", "Одинаковая сумма означает дубликат счёта?", "هل تساوي مبلغ فاتورتين يعني أنهما مكررتان؟"],
+				hint: ["Nommez la pièce à vérifier et la personne à contacter.", "Name the document and contact.", "Назовите документ и того, кто уточнит расхождение.", "حدّد المستند والشخص المعني."],
+				example: "Je compare le fournisseur, le numéro de facture, la période et la commande. Deux abonnements mensuels peuvent avoir le même prix pour des mois différents.",
+			},
+			{
+				id: "accounting-discount",
+				topic: ["Contrôle des achats · 3", "Checking purchases · 3", "Проверка закупок · 3", "مراجعة المشتريات · 3"],
+				lesson: ["Contrôle des achats", "Checking purchases", "Проверка закупок", "مراجعة المشتريات"],
+				prompt: ["Une remise de 5 % manque sur 800 € hors taxes. Que signalez-vous ?", "A 5% discount is missing on €800 before tax. What do you report?", "На 800 евро до налогов забыли скидку 5 %. Что сообщите?", "لم يطبق خصم 5٪ على 800 يورو قبل الضريبة. ماذا تبلغ؟"],
+				hint: ["Nommez la pièce à vérifier et la personne à contacter.", "Name the document and contact.", "Назовите документ и того, кто уточнит расхождение.", "حدّد المستند والشخص المعني."],
+				example: "La remise prévue est de 40 euros. Je transmets aux achats le devis signé et le montant attendu de 760 euros hors taxes.",
+			},
+			{
+				id: "accounting-transfer",
+				topic: ["Rapprochement bancaire · 1", "Bank reconciliation · 1", "Банковская сверка · 1", "التسوية البنكية · 1"],
+				lesson: ["Rapprochement bancaire", "Bank reconciliation", "Банковская сверка", "التسوية البنكية"],
+				prompt: ["Un virement du 31 apparaît le 2 du mois suivant. Comment le suivez-vous ?", "A transfer from the 31st appears on the 2nd. How do you track it?", "Перевод от 31-го виден в выписке 2-го. Как его отследить?", "ظهر تحويل يوم 31 في الثاني من الشهر التالي. كيف تتابعه؟"],
+				hint: ["Expliquez comment confirmer votre hypothèse.", "Explain how you would verify your hypothesis.", "Объясните, как проверите предположение.", "اشرح كيف تتحقق من فرضيتك."],
+				example: "Je note la référence parmi les opérations en attente et je contrôle le montant sur le relevé suivant avant de solder l’écart.",
+				theory: ["Le rapprochement compare les mouvements du relevé bancaire et ceux du compte en comptabilité. Un décalage de date peut expliquer un écart sans écriture manquante.", "Reconcile bank statement movements with ledger entries. Timing alone can explain a difference.", "При сверке сравнивают операции из выписки и учётной системы. Разница дат может объяснить расхождение даже при наличии всех записей.", "قارن حركات كشف البنك بقيود الدفتر. قد يفسر اختلاف التواريخ الفارق رغم اكتمال القيود."]
+			},
+			{
+				id: "accounting-batch",
+				topic: ["Rapprochement bancaire · 2", "Bank reconciliation · 2", "Банковская сверка · 2", "التسوية البنكية · 2"],
+				lesson: ["Rapprochement bancaire", "Bank reconciliation", "Банковская сверка", "التسوية البنكية"],
+				prompt: ["Un client verse 450 € sans référence. Deux factures de 200 et 250 € sont ouvertes. Que faites-vous ?", "A customer sends €450 without a reference. €200 and €250 are due. What do you do?", "Пришло 450 евро без назначения. Открыты счета на 200 и 250. Ваши действия?", "وصل 450 يورو بلا مرجع مع فاتورتين بمبلغ 200 و250. ماذا تفعل؟"],
+				hint: ["Expliquez comment confirmer votre hypothèse.", "Explain how you would verify your hypothesis.", "Объясните, как проверите предположение.", "اشرح كيف تتحقق من فرضيتك."],
+				example: "La somme correspond mais je demande le détail du règlement au client. Je rapproche les deux factures après confirmation.",
+			},
+			{
+				id: "accounting-fee",
+				topic: ["Rapprochement bancaire · 3", "Bank reconciliation · 3", "Банковская сверка · 3", "التسوية البنكية · 3"],
+				lesson: ["Rapprochement bancaire", "Bank reconciliation", "Банковская сверка", "التسوية البنكية"],
+				prompt: ["Comment expliquer un écart mensuel récurrent de 12 € ?", "How would you investigate a recurring €12 monthly difference?", "Как выясните причину ежемесячной разницы в 12 евро?", "كيف تبحث عن سبب فرق شهري قدره 12 يورو؟"],
+				hint: ["Expliquez comment confirmer votre hypothèse.", "Explain how you would verify your hypothesis.", "Объясните, как проверите предположение.", "اشرح كيف تتحقق من فرضيتك."],
+				example: "Je cherche un libellé récurrent sur trois relevés. Si le tarif bancaire confirme des frais, je vérifie leur enregistrement avec le responsable comptable.",
+			},
+		]
+	},
 ];
 
 export function lessonsFor(role: Role)
