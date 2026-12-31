@@ -22,7 +22,7 @@ export default function App()
 	const [lesson, setLesson] = useState(0);
 	const [job, setJob] = useState(0);
 	const [brokenLink, setBrokenLink] = useState(false);
-	const [active, setActive] = useState(false);
+	const [session, setSession] = useState<'practice' | 'mock' | null>(null);
 	const [ready, error] = useFonts(
 	{
 		Atkinson: AtkinsonHyperlegibleNext_400Regular,
@@ -142,7 +142,8 @@ export default function App()
 				</View>
 			</View>
 			<View style={{ marginTop: 'auto' }}>
-				<Button primary label={t('start')} action={() => setActive(true)} />
+				<Button primary label={t('start')} action={() => setSession('practice')} />
+				<Button label={t('mock')} action={() => setSession('mock')} />
 			</View>
 		</>
 	);
@@ -158,8 +159,8 @@ export default function App()
 						<Text style={s.small}>{languages[ui]}</Text>
 					</View>
 				</View>
-				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(active)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
-					{active ? <Interview onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => setActive(false)} /> : setup}
+				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(session)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
+					{session ? <Interview mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => setSession(null)} /> : setup}
 				</ScrollView>
 			</SafeAreaView>
 		</SafeAreaProvider>
