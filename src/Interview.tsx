@@ -3,7 +3,7 @@ import { Icon } from './Icon';
 import { Timer } from './Timer';
 import { useState } from 'react';
 import { useProgress } from './useProgress';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Linking, Pressable, Text, TextInput, View } from 'react-native';
 import type { Role } from './catalog';
 import { labels } from './labels';
 import { Button, color, s } from './ui';
@@ -20,6 +20,8 @@ interface InterviewProps
 export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 {
 	const [position, setPosition] = useState(0);
+	const [star, setStar] = useState(false);
+	const [brokenLink, setBrokenLink] = useState(false);
 	const [example, setExample] = useState(false);
 	const [hint, setHint] = useState(false);
 	const [translation, setTranslation] = useState(false);
@@ -27,8 +29,14 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 	const question = role.questions[position];
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
+	function openGuide()
+	{
+		Linking.openURL("https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/recherche-d%27emploi-vendez-votre.html").catch(() => setBrokenLink(true));
+	}
+
 	function move(target: number)
 	{
+		setStar(false);
 		setExample(false);
 		setHint(false);
 		setTranslation(false);
@@ -139,6 +147,22 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 					<View style={{ padding: 14, paddingTop: 0, gap: 8 }}>
 						<Text selectable style={[s.body, { textAlign: 'left', writingDirection: 'ltr' }]}>{question.example}</Text>
 						<Text style={s.small}>{t('adapt')}</Text>
+					</View>
+				)}
+				<Pressable accessibilityRole="button" accessibilityState={{ expanded: star }} onPress={() => setStar(!star)} style={[s.line, s.rule]}>
+					<Text style={[s.accent, { flex: 1 }]}>{t('star')}</Text>
+					<Text style={s.accent}>{star ? '−' : '+'}</Text>
+				</Pressable>
+				{star && (
+					<View style={{ padding: 14, gap: 8 }}>
+						<Text style={s.body}>{t('situation')}</Text>
+						<Text style={s.body}>{t('task')}</Text>
+						<Text style={s.body}>{t('action')}</Text>
+						<Text style={s.body}>{t('result')}</Text>
+						<Pressable accessibilityRole="link" onPress={openGuide} style={s.line}>
+							<Text style={s.accent}>France Travail ↗</Text>
+						</Pressable>
+						{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
 					</View>
 				)}
 			</View>

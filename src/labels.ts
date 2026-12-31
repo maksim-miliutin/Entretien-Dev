@@ -1,6 +1,11 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	star: ['Raconter une expérience avec STAR', 'Describe an experience with STAR', 'Рассказать об опыте по STAR', 'صف تجربة بطريقة STAR'],
+	situation: ['S · Quelle était la situation de départ ?', 'S · What was happening?', 'S · Что происходило в начале?', 'S · ما الوضع في البداية؟'],
+	task: ['T · Quel objectif vous a-t-on confié ?', 'T · What was your responsibility?', 'T · Какая задача стояла перед вами?', 'T · ما المهمة التي أُسندت إليك؟'],
+	action: ['A · Qu’avez-vous fait personnellement et pourquoi ?', 'A · What did you personally do and why?', 'A · Что именно вы сделали и почему?', 'A · ماذا فعلت بنفسك ولماذا؟'],
+	result: ['R · Quel changement avez-vous constaté ? Donnez un fait vérifiable.', 'R · What changed? Give a verifiable outcome.', 'R · Что изменилось? Приведите проверяемый факт.', 'R · ما الذي تغير؟ اذكر نتيجة يمكن التحقق منها.'],
 	lesson: ['Séance', 'Lesson', 'Занятие', 'الدرس'],
 	basics: ['Les bases', 'Essentials', 'Основы', 'الأساسيات'],
 	mode: ['Type de séance', 'Practice mode', 'Тип тренировки', 'نوع التدريب'],
@@ -9,7 +14,7 @@ export const labels = {
 	companies: ['Cas en entreprise', 'Company cases', 'Кейсы компаний', 'حالات من الشركات'],
 	company: ['Entreprise et métier', 'Company and role', 'Компания и профессия', 'الشركة والمهنة'],
 	caseNote: ['Exercices fictifs inspirés du métier. Les questions ne viennent pas de l’employeur.', 'Original practice scenarios based on the role. These are not employer questions.', 'Учебные ситуации по описанию работы. Вопросы составлены для тренировки и не получены от работодателя.', 'تمارين مستوحاة من وصف الوظيفة وليست أسئلة من صاحب العمل.'],
-	source: ['Voir la fiche métier', 'Open job description', 'Описание работы на сайте компании', 'عرض وصف الوظيفة'],
+	source: ['Voir la fiche métier', 'Open job description', 'Описание профессии', 'عرض وصف الوظيفة'],
 	unavailable: ['Lien indisponible', 'Link unavailable', 'Ссылка недоступна', 'الرابط غير متاح'],
 	example: ['Exemple en français', 'Example in French', 'Пример на французском', 'مثال بالفرنسية'],
 	adapt: ['Adaptez cet exemple à votre expérience.', 'Adapt this example to your own experience.', 'Используйте факты из своего опыта.', 'عدّل المثال حسب خبرتك.'],
