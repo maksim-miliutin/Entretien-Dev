@@ -10,6 +10,7 @@ import { Button, color, s } from './ui';
 
 interface InterviewProps
 {
+	mock: boolean;
 	role: Role;
 	ui: number;
 	language: number;
@@ -17,9 +18,10 @@ interface InterviewProps
 	onMove: () => void;
 }
 
-export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
+export function Interview({ mock, role, ui, language, exit, onMove }: InterviewProps)
 {
 	const [position, setPosition] = useState(0);
+	const [revealed, setRevealed] = useState(false);
 	const [star, setStar] = useState(false);
 	const [brokenLink, setBrokenLink] = useState(false);
 	const [example, setExample] = useState(false);
@@ -36,6 +38,7 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 
 	function move(target: number)
 	{
+		setRevealed(false);
 		setStar(false);
 		setExample(false);
 		setHint(false);
@@ -114,58 +117,62 @@ export function Interview({ role, ui, language, exit, onMove }: InterviewProps)
 				<Text style={[s.title, { textAlign: language === 3 ? 'right' : 'left' }]}>{question.prompt[language]}</Text>
 				<Timer key={question.id} ui={ui} />
 			</View>
-			<View style={s.panel}>
-				{ui !== language && (
-					<Pressable accessibilityRole="button" accessibilityState={{ expanded: translation }} onPress={() => setTranslation(!translation)}>
+			{mock && !revealed ? (
+				<Button label={t('reveal')} action={() => setRevealed(true)} />
+			) : (
+				<View style={s.panel}>
+					{ui !== language && (
+						<Pressable accessibilityRole="button" accessibilityState={{ expanded: translation }} onPress={() => setTranslation(!translation)}>
+							<View style={[s.line, { padding: 14 }]}>
+								<Icon name="speech" />
+								<Text style={[s.accent, { flex: 1 }]}>{t('translation')}</Text>
+								<Icon name="down" />
+							</View>
+							{translation && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.prompt[ui]}</Text>}
+						</Pressable>
+					)}
+					<Pressable accessibilityRole="button" accessibilityState={{ expanded: hint }} onPress={() => setHint(!hint)} style={ui !== language && s.rule}>
 						<View style={[s.line, { padding: 14 }]}>
-							<Icon name="speech" />
-							<Text style={[s.accent, { flex: 1 }]}>{t('translation')}</Text>
+							<Icon name="bulb" />
+							<Text style={[s.accent, { flex: 1 }]}>{t('hint')}</Text>
 							<Icon name="down" />
 						</View>
-						{translation && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.prompt[ui]}</Text>}
+						{hint && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.hint[ui]}</Text>}
 					</Pressable>
-				)}
-				<Pressable accessibilityRole="button" accessibilityState={{ expanded: hint }} onPress={() => setHint(!hint)} style={ui !== language && s.rule}>
-					<View style={[s.line, { padding: 14 }]}>
-						<Icon name="bulb" />
-						<Text style={[s.accent, { flex: 1 }]}>{t('hint')}</Text>
+					<Pressable
+						accessibilityRole="button"
+						accessibilityState={{ expanded: example }}
+						onPress={() => setExample(!example)}
+						style={[s.rule, s.line, { padding: 14 }]}
+					>
+						<Icon name="job" />
+						<Text style={[s.accent, { flex: 1 }]}>{t('example')}</Text>
 						<Icon name="down" />
-					</View>
-					{hint && <Text style={[s.body, { padding: 14, paddingTop: 0 }]}>{question.hint[ui]}</Text>}
-				</Pressable>
-				<Pressable
-					accessibilityRole="button"
-					accessibilityState={{ expanded: example }}
-					onPress={() => setExample(!example)}
-					style={[s.rule, s.line, { padding: 14 }]}
-				>
-					<Icon name="job" />
-					<Text style={[s.accent, { flex: 1 }]}>{t('example')}</Text>
-					<Icon name="down" />
-				</Pressable>
-				{example && (
-					<View style={{ padding: 14, paddingTop: 0, gap: 8 }}>
-						<Text selectable style={[s.body, { textAlign: 'left', writingDirection: 'ltr' }]}>{question.example}</Text>
-						<Text style={s.small}>{t('adapt')}</Text>
-					</View>
-				)}
-				<Pressable accessibilityRole="button" accessibilityState={{ expanded: star }} onPress={() => setStar(!star)} style={[s.line, s.rule]}>
-					<Text style={[s.accent, { flex: 1 }]}>{t('star')}</Text>
-					<Text style={s.accent}>{star ? '−' : '+'}</Text>
-				</Pressable>
-				{star && (
-					<View style={{ padding: 14, gap: 8 }}>
-						<Text style={s.body}>{t('situation')}</Text>
-						<Text style={s.body}>{t('task')}</Text>
-						<Text style={s.body}>{t('action')}</Text>
-						<Text style={s.body}>{t('result')}</Text>
-						<Pressable accessibilityRole="link" onPress={openGuide} style={s.line}>
-							<Text style={s.accent}>France Travail ↗</Text>
-						</Pressable>
-						{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
-					</View>
-				)}
-			</View>
+					</Pressable>
+					{example && (
+						<View style={{ padding: 14, paddingTop: 0, gap: 8 }}>
+							<Text selectable style={[s.body, { textAlign: 'left', writingDirection: 'ltr' }]}>{question.example}</Text>
+							<Text style={s.small}>{t('adapt')}</Text>
+						</View>
+					)}
+					<Pressable accessibilityRole="button" accessibilityState={{ expanded: star }} onPress={() => setStar(!star)} style={[s.line, s.rule]}>
+						<Text style={[s.accent, { flex: 1 }]}>{t('star')}</Text>
+						<Text style={s.accent}>{star ? '−' : '+'}</Text>
+					</Pressable>
+					{star && (
+						<View style={{ padding: 14, gap: 8 }}>
+							<Text style={s.body}>{t('situation')}</Text>
+							<Text style={s.body}>{t('task')}</Text>
+							<Text style={s.body}>{t('action')}</Text>
+							<Text style={s.body}>{t('result')}</Text>
+							<Pressable accessibilityRole="link" onPress={openGuide} style={s.line}>
+								<Text style={s.accent}>France Travail ↗</Text>
+							</Pressable>
+							{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
+						</View>
+					)}
+				</View>
+			)}
 			<View style={{ gap: 8 }}>
 				<Text style={s.accent}>{t('notes')}</Text>
 				<TextInput

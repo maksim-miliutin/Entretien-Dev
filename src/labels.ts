@@ -1,6 +1,8 @@
 export const languages = ['Français', 'English', 'Русский', 'العربية'];
 
 export const labels = {
+	mock: ['Entretien sans aide', 'Mock interview', 'Интервью без подсказок', 'مقابلة دون مساعدة'],
+	reveal: ['Comparer ma réponse', 'Compare my answer', 'Сравнить свой ответ', 'قارن إجابتي'],
 	star: ['Raconter une expérience avec STAR', 'Describe an experience with STAR', 'Рассказать об опыте по STAR', 'صف تجربة بطريقة STAR'],
 	situation: ['S · Quelle était la situation de départ ?', 'S · What was happening?', 'S · Что происходило в начале?', 'S · ما الوضع في البداية؟'],
 	task: ['T · Quel objectif vous a-t-on confié ?', 'T · What was your responsibility?', 'T · Какая задача стояла перед вами?', 'T · ما المهمة التي أُسندت إليك؟'],
