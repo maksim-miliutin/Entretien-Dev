@@ -1,8 +1,8 @@
 # Entretien Dev
 
-Préparez un entretien dans une autre langue. Choisissez la langue des conseils et celle des questions séparément. Le catalogue réunit 200 questions en 46 séances. Le développement compte 32 questions, les autres métiers 16 chacun. L’entretien RH en propose 24. Les cinq parcours en entreprise réunissent 80 mises en situation.
+Préparez un entretien dans une autre langue. Choisissez la langue des conseils et celle des questions séparément. Le catalogue réunit 236 questions en 58 séances. Le développement compte 32 questions, la vente, l’hôtellerie, la logistique et la restauration en comptent 16 chacune. Six métiers supplémentaires proposent deux séances de trois questions chacun. L’entretien RH en propose 24. Les cinq parcours en entreprise réunissent 80 mises en situation.
 
-Choisissez une séance de trois à six questions. La première conserve les questions initiales. Les suivantes sont thématiques et partagent un conseil par séance. Dans le bilan, touchez une question pour la reprendre. Pour retrouver vos notes, sélectionnez à nouveau la même séance et la même langue d’entretien.
+Choisissez une séance de trois à six questions. Les parcours existants conservent leurs questions initiales. Les suivantes sont thématiques et partagent un conseil par séance. Dans le bilan, touchez une question pour la reprendre. Pour retrouver vos notes, sélectionnez à nouveau la même séance et la même langue d’entretien.
 
 Répondez une première fois sans aide. Ouvrez ensuite le conseil, puis l’exemple en français. Remplacez les détails fictifs par votre expérience réelle et refaites une tentative. Les questions et conseils existent en quatre langues. Les exemples restent en français pour travailler la formulation.
 
@@ -11,6 +11,19 @@ Les scénarios sont des exercices originaux, sans affiliation avec les employeur
 Répondez à voix haute, consultez la traduction si nécessaire et cochez les réponses travaillées. Le chrono facultatif repart à deux minutes à chaque changement de question. La synthèse compte les réponses cochées. Aucun enregistrement audio ni évaluation automatique.
 
 Les notes sont locales, séparées par métier et langue d’entretien. Pour les retrouver, ouvrez le même parcours sur le même appareil et dans le même navigateur. Évitez les informations sensibles. En cas d’erreur de stockage, copiez vos notes avant de quitter.
+
+## Se préparer par métier
+
+Les nouvelles séances commencent par une notion clé. Consultez la fiche métier pour relier chaque exercice aux missions du poste.
+
+- [Test logiciel](https://www.onisep.fr/ressources/univers-metier/metiers/testeur-testeuse-en-informatique)
+- [Analyse de données](https://www.apec.fr/tous-nos-metiers/informatique/data-analyst.html/)
+- [Assistance informatique](https://www.onisep.fr/ressources/univers-metier/metiers/technicien-technicienne-de-maintenance-en-informatique)
+- [Comptabilité](https://kiosque.onisep.fr/ressources/univers-metier/metiers/comptable)
+- [Administration RH](https://www.onisep.fr/ressources/univers-metier/metiers/assistant-assistante-en-rh-ressources-humaines)
+- [Gestion de communauté](https://www.onisep.fr/ressources/univers-metier/metiers/community-manager-animateur-animatrice-de-communaute-en-ligne)
+
+Choisissez « Entretien sans aide » pour masquer les aides à chaque question. Après votre réponse orale, touchez « Comparer ma réponse ». Les notes déjà enregistrées restent visibles. Pour une question sur votre expérience, utilisez la [méthode STAR](https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/recherche-d%27emploi-vendez-votre.html) proposée par France Travail. Décrivez la situation, votre tâche, votre action et le résultat observé.
 
 ## Development
 
