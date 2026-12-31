@@ -105,6 +105,24 @@ try
 	await click('ابدأ المقابلة');
 	await page.locator('textarea').waitFor();
 	assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+	await page.reload();
+	await click('Votre métier');
+	await option('Test logiciel · QA');
+	await page.getByText(/Un défaut reproductible/).waitFor();
+	await click('Entretien sans aide');
+	await page.getByText(/Comment documenter un panier/).waitFor();
+	assert.equal(await page.getByText('Exemple en français').count(), 0);
+	await click('Comparer ma réponse');
+	await click('Raconter une expérience avec STAR');
+	await page.getByText(/Quel changement avez-vous/).waitFor();
+	await click('Exemple en français');
+	await page.getByText(/Je note la version/).waitFor();
+	await click('Suivante');
+	await page.getByText('Comparer ma réponse').waitFor();
+	assert.equal(await page.getByText(/Je note la version/).count(), 0);
+	await click('Retour');
+	await click('Commencer');
+	await page.getByText('Exemple en français').waitFor();
 	assert.deepEqual(errors, []);
 	console.log('PASS: navigation, timer, progress, language isolation and Arabic layout');
 }
