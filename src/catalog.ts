@@ -1922,6 +1922,63 @@ export const roles: Role[] = [
 			},
 		]
 	},
+	{
+		id: "community",
+		name: ["Gestion de communauté", "Community management", "Работа с сообществом", "إدارة المجتمعات الرقمية"],
+		guide: "https://www.onisep.fr/ressources/univers-metier/metiers/community-manager-animateur-animatrice-de-communaute-en-ligne",
+		questions: [
+			{
+				id: "community-delay",
+				topic: ["Modération · 1", "Moderation · 1", "Модерация · 1", "الإشراف · 1"],
+				lesson: ["Modération", "Moderation", "Модерация", "الإشراف"],
+				prompt: ["Un client publie trois fois que son colis tarde. Que répondez-vous ?", "A customer posts three times about a late parcel. How do you reply?", "Клиент трижды написал о задержке посылки. Как ответите?", "كرر عميل شكواه من تأخر الطرد ثلاث مرات. كيف ترد؟"],
+				hint: ["Formulez votre première réponse.", "Give your opening reply.", "Сформулируйте первую реплику.", "صغ ردك الأول."],
+				example: "Je comprends votre inquiétude. Pour vérifier le suivi, pouvez-vous transmettre votre référence au service client via le formulaire privé ? Je regroupe ensuite les demandes dans un seul dossier.",
+				theory: ["Une critique du service, une demande individuelle et une violation de la charte appellent des réponses différentes. Traitez publiquement les informations utiles à tous et réservez les détails personnels au canal prévu.", "Service criticism, a personal request and a rules violation need different responses. Share useful facts publicly and keep individual details in the designated channel.", "Отзыв, личный запрос и нарушение правил требуют разных действий. Общую информацию публикуйте открыто, детали обращения обсуждайте в специальном канале.", "يختلف التعامل مع النقد والطلب الفردي ومخالفة القواعد. انشر المعلومات العامة وخصّص قناة مناسبة للتفاصيل الشخصية."]
+			},
+			{
+				id: "community-rumour",
+				topic: ["Modération · 2", "Moderation · 2", "Модерация · 2", "الإشراف · 2"],
+				lesson: ["Modération", "Moderation", "Модерация", "الإشراف"],
+				prompt: ["Une date de lancement non confirmée circule. Comment intervenez-vous ?", "An unconfirmed launch date is circulating. How do you respond?", "В сети обсуждают неподтверждённую дату запуска. Что скажете?", "ينتشر موعد إطلاق غير مؤكد. كيف تتدخل؟"],
+				hint: ["Formulez votre première réponse.", "Give your opening reply.", "Сформулируйте первую реплику.", "صغ ردك الأول."],
+				example: "Aucune date n’a encore été annoncée. Nous publierons la confirmation ici. Je vérifie ensuite avec l’équipe produit si une ancienne publication prête à confusion.",
+			},
+			{
+				id: "community-mistake",
+				topic: ["Modération · 3", "Moderation · 3", "Модерация · 3", "الإشراف · 3"],
+				lesson: ["Modération", "Moderation", "Модерация", "الإشراف"],
+				prompt: ["Votre publication indique le mauvais horaire. Comment corrigez-vous ?", "Your post lists the wrong opening time. How do you correct it?", "В посте неверные часы работы. Как исправите?", "نشرت موعدًا خاطئًا. كيف تصححه؟"],
+				hint: ["Formulez votre première réponse.", "Give your opening reply.", "Сформулируйте первую реплику.", "صغ ردك الأول."],
+				example: "Après confirmation auprès du magasin, je publie une correction visible. « Correction pour samedi, ouverture à 10 h. Merci de nous avoir signalé cette erreur. » Je mets aussi à jour le visuel.",
+			},
+			{
+				id: "community-clicks",
+				topic: ["Bilan de campagne · 1", "Campaign review · 1", "Анализ кампании · 1", "تحليل الحملة · 1"],
+				lesson: ["Bilan de campagne", "Campaign review", "Анализ кампании", "تحليل الحملة"],
+				prompt: ["A obtient 60 clics sur 3 000 impressions, B en obtient 45 sur 1 500. Que retenez-vous ?", "A gets 60 clicks from 3,000 impressions, B gets 45 from 1,500. What stands out?", "У A 60 кликов на 3000 показов, у B 45 на 1500. Какой вывод?", "حقق أ 60 نقرة من 3000 ظهور وب 45 من 1500. ماذا تستنتج؟"],
+				hint: ["Donnez un chiffre puis une décision.", "Give a number and a decision.", "Назовите число и решение.", "اذكر رقمًا وقرارًا."],
+				example: "A apporte plus de visites potentielles mais B atteint 3 % contre 2 % pour A. Je reteste B sur une audience comparable avant de généraliser.",
+				theory: ["Choisissez un indicateur lié au but de la campagne. Pour un taux de clics par impression, divisez les clics par les impressions. Une personne peut générer plusieurs impressions.", "Pick a metric tied to the goal. Divide clicks by impressions for click-through rate. One person can generate multiple impressions.", "Выберите метрику под цель. Для CTR разделите клики на показы и выразите результат в процентах. Один человек может дать несколько показов.", "اختر مقياسًا يناسب الهدف. اقسم النقرات على مرات الظهور لحساب معدل النقر. قد يرى الشخص المنشور عدة مرات."]
+			},
+			{
+				id: "community-event",
+				topic: ["Bilan de campagne · 2", "Campaign review · 2", "Анализ кампании · 2", "تحليل الحملة · 2"],
+				lesson: ["Bilan de campagne", "Campaign review", "Анализ кампании", "تحليل الحملة"],
+				prompt: ["Beaucoup de réactions mais deux inscriptions à un atelier. Que vérifiez-vous ?", "Many reactions but only two workshop sign-ups. What do you check?", "Много реакций и две записи на семинар. Что проверите?", "تفاعلات كثيرة وتسجيلان فقط في الورشة. ماذا تفحص؟"],
+				hint: ["Donnez un chiffre puis une décision.", "Give a number and a decision.", "Назовите число и решение.", "اذكر رقمًا وقرارًا."],
+				example: "Je compare les clics aux deux inscriptions et je teste le formulaire sur mobile. Si les visiteurs abandonnent au choix du créneau, je vérifie les horaires proposés.",
+			},
+			{
+				id: "community-test",
+				topic: ["Bilan de campagne · 3", "Campaign review · 3", "Анализ кампании · 3", "تحليل الحملة · 3"],
+				lesson: ["Bilan de campagne", "Campaign review", "Анализ кампании", "تحليل الحملة"],
+				prompt: ["Comment tester deux titres pour la même vidéo ?", "How do you test two titles for one video?", "Как сравните два заголовка одного видео?", "كيف تختبر عنوانين للفيديو نفسه؟"],
+				hint: ["Donnez un chiffre puis une décision.", "Give a number and a decision.", "Назовите число и решение.", "اذكر رقمًا وقرارًا."],
+				example: "Je répartis le public au hasard en deux groupes de taille comparable. Je garde la même miniature et je compare après 48 heures la part des impressions qui aboutissent à une lecture.",
+			},
+		]
+	},
 ];
 
 export function lessonsFor(role: Role)
