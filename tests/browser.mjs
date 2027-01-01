@@ -153,7 +153,7 @@ try
 	await page.getByText('Suivante', { exact: true }).scrollIntoViewIfNeeded();
 	assert.equal((await microphone.boundingBox()).y, start.y);
 	await click('1×');
-	await click('Question');
+	await button('Écouter la question');
 	assert.deepEqual(await page.evaluate(() => window.spoken), ['Tell me about a project you are proud of.', 'en-GB', 0.8]);
 	await click('Arrêter');
 	await click('Comparer ma réponse');

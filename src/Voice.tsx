@@ -1,11 +1,13 @@
 import { Path, Rect, Svg } from 'react-native-svg';
-import { useEffect, useRef, useState } from 'react';
+import { type Ref, useImperativeHandle, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 import { labels } from './labels';
 import { color, s } from './ui';
 
 interface VoiceProps
 {
+	ref: Ref<() => void>;
+	onBusy: (busy: boolean) => void;
 	id: string;
 	ui: number;
 	language: number;
@@ -15,7 +17,7 @@ interface VoiceProps
 
 const locales = ['fr-FR', 'en-GB', 'ru-RU', 'ar-SA'];
 
-export function Voice({ id, ui, language, prompt, example }: VoiceProps)
+export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceProps)
 {
 	const t = (key: keyof typeof labels) => labels[key][ui];
 	const [slow, setSlow] = useState(false);
@@ -289,6 +291,20 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 		}
 	}
 
+	function listen()
+	{
+		if (!speaking && phase === 'idle')
+		{
+			speak(prompt, locales[language], String(language));
+		}
+	}
+
+	useImperativeHandle(ref, () => listen);
+	useEffect(() =>
+	{
+		onBusy(speaking || phase !== 'idle');
+	}, [speaking, phase, onBusy]);
+
 	if (Platform.OS !== 'web')
 	{
 		return null;
@@ -317,7 +333,7 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 								</Svg>
 							</Pressable>
 						)}
-						{control(t('listen'), () => speak(prompt, locales[language], String(language)))}
+						{control(t('listen'), listen)}
 						{example && control(t('modelVoice'), () => speak(example, 'fr-FR', 'example'))}
 						{control(slow ? '0.8×' : '1×', () => setSlow(!slow))}
 						{clip && control(t('micReplay'), () => play(clip))}

@@ -47,16 +47,17 @@ export function Timer({ ui }: { ui: number })
 	}
 
 	return (
-		<View style={[s.line, { backgroundColor: color.sky, borderRadius: 12, padding: 8 }]}>
+		<View style={[s.line, { gap: 6 }]}>
 			<Pressable
 				accessibilityRole="button"
 				accessibilityLabel={deadline ? labels.pause[ui] : labels.timer[ui]}
 				onPress={toggle}
-				style={{ backgroundColor: color.navy, padding: 11, borderRadius: 24 }}
+				style={[s.line, { gap: 6, flexShrink: 1, paddingHorizontal: 4 }]}
 			>
-				<Icon name={deadline ? 'pause' : 'play'} />
+				<Icon name="time" />
+				<Text style={[s.accent, { flexShrink: 1 }]}>{deadline ? labels.pause[ui] : labels.timer[ui]}</Text>
 			</Pressable>
-			<Text style={[s.brand, { flex: 1, fontVariant: ['tabular-nums'], fontSize: 24 }]}>{clock(remaining)}</Text>
+			<Text style={[s.brand, { flexGrow: 1, textAlign: 'center', fontVariant: ['tabular-nums'], fontSize: 20 }]}>{clock(remaining)}</Text>
 			<Pressable accessibilityRole="button" accessibilityLabel={labels.reset[ui]} onPress={reset} style={{ padding: 10 }}>
 				<Icon name="reset" />
 			</Pressable>
