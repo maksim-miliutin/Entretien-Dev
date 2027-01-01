@@ -4,13 +4,14 @@ import { Icon } from './Icon';
 import { Timer } from './Timer';
 import { useState } from 'react';
 import { useProgress } from './useProgress';
-import { Linking, Pressable, Text, TextInput, View } from 'react-native';
+import { Platform, Linking, Pressable, Text, TextInput, View } from 'react-native';
 import type { Role } from './catalog';
 import { labels } from './labels';
 import { Button, color, s } from './ui';
 
 interface InterviewProps
 {
+	listen?: () => void;
 	revealed: boolean;
 	reveal: () => void;
 	mock: boolean;
@@ -22,7 +23,7 @@ interface InterviewProps
 	onMove: (target: number) => void;
 }
 
-export function Interview({ revealed, reveal, position, mock, role, ui, language, exit, onMove }: InterviewProps)
+export function Interview({ listen, revealed, reveal, position, mock, role, ui, language, exit, onMove }: InterviewProps)
 {
 	const [star, setStar] = useState(false);
 	const [brokenLink, setBrokenLink] = useState(false);
@@ -117,6 +118,13 @@ export function Interview({ revealed, reveal, position, mock, role, ui, language
 			<View style={s.card}>
 				<Text style={s.accent}>{position + 1} / {role.questions.length} · {question.topic[ui]}</Text>
 				<Text style={[s.title, { textAlign: language === 3 ? 'right' : 'left' }]}>{question.prompt[language]}</Text>
+				{Platform.OS === 'web' && (
+					<Pressable accessibilityRole="button" onPress={listen} disabled={!listen}
+						style={[s.line, s.selected, { borderRadius: 12, paddingHorizontal: 14, opacity: listen ? 1 : 0.55 }]}>
+						<Icon name="speaker" />
+						<Text style={[s.accent, { flex: 1 }]}>{t('hearQuestion')}</Text>
+					</Pressable>
+				)}
 				<Timer key={question.id} ui={ui} />
 				<View style={{ gap: 4 }}>
 					<Text style={s.small}>{role.source ? t('caseNote') : t('credit')}</Text>

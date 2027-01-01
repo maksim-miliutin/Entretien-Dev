@@ -10,6 +10,7 @@ export const labels = {
 	result: ['R · Quel changement avez-vous constaté ? Donnez un fait vérifiable.', 'R · What changed? Give a verifiable outcome.', 'R · Что изменилось? Приведите проверяемый факт.', 'R · ما الذي تغير؟ اذكر نتيجة يمكن التحقق منها.'],
 	credit: ["Question et exemple créés pour Entretien Dev.", "Question and example written for Entretien Dev.", "Вопрос и пример составлены для Entretien Dev.", "أُعدّ السؤال والمثال لتطبيق Entretien Dev."],
 	reading: ["Pour approfondir", "Further reading", "Материал по теме", "للمزيد من القراءة"],
+	hearQuestion: ['Écouter la question', 'Listen to the question', 'Слушать вопрос', 'استمع إلى السؤال'],
 	listen: ["Question", "Question", "Вопрос", "السؤال"],
 	stopVoice: ["Arrêter", "Stop", "Стоп", "توقف"],
 	audioFile: ['Audio de secours', 'Backup audio', 'Запасная озвучка', 'صوت بديل'],

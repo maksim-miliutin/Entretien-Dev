@@ -14,6 +14,8 @@ import { Button, color, s } from './src/ui';
 
 export default function App()
 {
+	const questionAudio = useRef<(() => void) | null>(null);
+	const [busy, setBusy] = useState(false);
 	const scroll = useRef<ScrollView>(null);
 	const { width, fontScale } = useWindowDimensions();
 	const compact = width < 360 || fontScale > 1.25;
@@ -166,9 +168,9 @@ export default function App()
 					</View>
 				</View>
 				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(session)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
-					{session ? <Interview revealed={revealed} reveal={() => setRevealed(true)} position={position} mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => { setPosition(0); setRevealed(false); setSession(null); }} /> : setup}
+					{session ? <Interview listen={busy ? undefined : () => questionAudio.current?.()} revealed={revealed} reveal={() => setRevealed(true)} position={position} mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => { setPosition(0); setRevealed(false); setSession(null); }} /> : setup}
 				</ScrollView>
-				{session && item && <Voice key={item.id} id={item.id} ui={ui} language={language} prompt={item.prompt[language]} example={session === 'practice' || revealed ? item.example : undefined} />}
+				{session && item && <Voice ref={questionAudio} onBusy={setBusy} key={item.id} id={item.id} ui={ui} language={language} prompt={item.prompt[language]} example={session === 'practice' || revealed ? item.example : undefined} />}
 			</SafeAreaView>
 		</SafeAreaProvider>
 	);
