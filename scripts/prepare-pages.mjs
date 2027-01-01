@@ -4,7 +4,7 @@ const file = 'dist/index.html';
 const page = readFileSync(file, 'utf8');
 const head = `<title>Entretien Dev — Préparer un entretien en français | Kit Futé</title>
     <link rel="canonical" href="https://entretien.kitfute.org/">
-    <link rel="icon" href="/icon.svg">
+    <link rel="icon" href="/icon.svg?v=2">
     <meta name="description" content="Préparez votre entretien par métier. Écoutez les questions et comparez vos réponses aux exemples en français.">`;
 
 if (!page.includes('<title>Entretien Dev</title>') || !page.includes('<html lang="en">'))
