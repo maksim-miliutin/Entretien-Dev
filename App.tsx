@@ -1,3 +1,4 @@
+import { Voice } from './src/Voice';
 import { Choice } from './src/Choice';
 import { Icon } from './src/Icon';
 import { useFonts } from 'expo-font';
@@ -22,6 +23,7 @@ export default function App()
 	const [lesson, setLesson] = useState(0);
 	const [job, setJob] = useState(0);
 	const [brokenLink, setBrokenLink] = useState(false);
+	const [position, setPosition] = useState(0);
 	const [session, setSession] = useState<'practice' | 'mock' | null>(null);
 	const [ready, error] = useFonts(
 	{
@@ -40,6 +42,7 @@ export default function App()
 	const options = groups[mode];
 	const lessons = lessonsFor(options[job]);
 	const role = lessons[lesson];
+	const item = role.questions[position];
 
 	const t = (key: keyof typeof labels) => labels[key][ui];
 
@@ -65,8 +68,9 @@ export default function App()
 		}
 	}
 
-	function scrollToQuestion()
+	function scrollToQuestion(target: number)
 	{
+		setPosition(target);
 		Keyboard.dismiss();
 		scroll.current?.scrollTo({ y: 0, animated: false });
 	}
@@ -160,8 +164,9 @@ export default function App()
 					</View>
 				</View>
 				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(session)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
-					{session ? <Interview mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => setSession(null)} /> : setup}
+					{session ? <Interview position={position} mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => { setPosition(0); setSession(null); }} /> : setup}
 				</ScrollView>
+				{session && item && <Voice key={item.id} ui={ui} language={language} prompt={item.prompt[language]} />}
 			</SafeAreaView>
 		</SafeAreaProvider>
 	);
