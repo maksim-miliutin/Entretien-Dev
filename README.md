@@ -59,3 +59,12 @@ After npm ci, run these commands from the repository root.
     npm run test:web
 
 The test serves the exported files inside Playwright. Set CHROME_PATH to use an existing Chromium executable. The flow covers language and role selection, hints, timer controls, notes, review and a narrow Arabic layout. Native screen readers and keyboards still require device testing.
+
+## Audio de secours
+
+Sous Linux, installez eSpeak NG et LAME. Après l’export web et l’installation de Chromium, lancez les commandes suivantes depuis la racine du projet.
+
+    node scripts/render-audio.mjs
+    node tests/audio.mjs
+
+Le test vérifie les noms de toutes les pistes, puis lit la question de vente et son exemple dans Chromium sans voix locale. Il vérifie la progression de la lecture, la vitesse et l’arrêt au changement de question. Les MP3 restent dans le dossier de publication. GitHub Actions les recrée à chaque publication.
