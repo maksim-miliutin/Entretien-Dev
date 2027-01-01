@@ -1,3 +1,4 @@
+import { Path, Rect, Svg } from 'react-native-svg';
 import { useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, Text, View } from 'react-native';
 import { labels } from './labels';
@@ -21,6 +22,148 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 	const [speaking, setSpeaking] = useState(false);
 	const current = useRef<SpeechSynthesisUtterance | null>(null);
 
+	const [phase, setPhase] = useState<'idle' | 'asking' | 'recording' | 'playing'>('idle');
+	const [clip, setClip] = useState('');
+	const recorder = useRef<MediaRecorder | null>(null);
+	const playback = useRef<HTMLAudioElement | null>(null);
+	const request = useRef(0);
+	const limit = useRef<number | undefined>(undefined);
+
+	useEffect(() =>
+	{
+		if (clip)
+		{
+			return () => URL.revokeObjectURL(clip);
+		}
+	}, [clip]);
+
+	function release(discard: boolean)
+	{
+		request.current++;
+		window.clearTimeout(limit.current);
+		playback.current?.pause();
+		playback.current = null;
+		const active = recorder.current;
+		recorder.current = null;
+		if (active)
+		{
+			if (discard)
+			{
+				active.onstop = null;
+			}
+			if (active.state !== 'inactive')
+			{
+				active.stop();
+			}
+			active.stream.getTracks().forEach(track => track.stop());
+		}
+	}
+
+	function stop()
+	{
+		release(false);
+		setPhase('idle');
+		setMessage('');
+	}
+
+	async function record()
+	{
+		if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+		{
+			setMessage(t('micFail'));
+			return;
+		}
+		const id = ++request.current;
+		setPhase('asking');
+		setMessage(t('micWait'));
+		let stream: MediaStream | undefined;
+		try
+		{
+			stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+			if (id !== request.current)
+			{
+				stream.getTracks().forEach(track => track.stop());
+				return;
+			}
+			const active = new MediaRecorder(stream);
+			const parts: Blob[] = [];
+			recorder.current = active;
+			active.ondataavailable = event =>
+			{
+				if (event.data.size)
+				{
+					parts.push(event.data);
+				}
+			};
+			active.onstop = () =>
+			{
+				if (recorder.current === active)
+				{
+					stop();
+				}
+				if (request.current !== id + 1)
+				{
+					return;
+				}
+				if (parts.length)
+				{
+					setClip(URL.createObjectURL(new Blob(parts, { type: active.mimeType || parts[0].type })));
+				}
+				else
+				{
+					setMessage(t('micFail'));
+				}
+			};
+			active.onerror = () =>
+			{
+				if (recorder.current === active)
+				{
+					release(true);
+					setPhase('idle');
+					setMessage(t('micFail'));
+				}
+			};
+			active.start();
+			setPhase('recording');
+			setMessage(t('micLive'));
+			limit.current = window.setTimeout(stop, 120000);
+		}
+		catch
+		{
+			stream?.getTracks().forEach(track => track.stop());
+			if (id === request.current)
+			{
+				release(true);
+				setPhase('idle');
+				setMessage(t('micFail'));
+			}
+		}
+	}
+
+	function replay()
+	{
+		const player = new Audio(clip);
+		playback.current = player;
+		setPhase('playing');
+		player.onended = () =>
+		{
+			if (playback.current === player)
+			{
+				stop();
+			}
+		};
+		function failed()
+		{
+			if (playback.current === player)
+			{
+				stop();
+				setMessage(t('micFailedAudio'));
+			}
+		}
+		player.onerror = failed;
+		player.play().catch(failed);
+	}
+
 	function silence()
 	{
 		if (current.current)
@@ -41,6 +184,7 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 		{
 			if (document.hidden)
 			{
+				stop();
 				silence();
 				setSpeaking(false);
 			}
@@ -48,6 +192,7 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 		document.addEventListener('visibilitychange', hide);
 		return () =>
 		{
+			release(true);
 			document.removeEventListener('visibilitychange', hide);
 			silence();
 		};
@@ -85,7 +230,7 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 				}
 			};
 			current.current = line;
-			setMessage(voice.name + ' · ' + voice.lang);
+			setMessage(t('voiceSource') + ' · ' + voice.name + ' · ' + voice.lang);
 			setSpeaking(true);
 			window.speechSynthesis.speak(line);
 		}
@@ -114,13 +259,25 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 	return (
 		<View style={{ backgroundColor: 'white', borderTopWidth: 1, borderColor: color.line }}>
 			<View style={{ maxWidth: 620, width: '100%', alignSelf: 'center', padding: 10, gap: 6, direction: ui === 3 ? 'rtl' : 'ltr' }}>
-				<View style={s.row}>
-					{speaking ? control(t('stopVoice'), () => { silence(); setSpeaking(false); })
-						: control(t('listen'), () => speak(prompt, locales[language]))}
-					{!speaking && example && control(t('modelVoice'), () => speak(example, 'fr-FR'))}
-					{!speaking && control(slow ? '0.8×' : '1×', () => setSlow(!slow))}
-				</View>
-				<Text accessibilityLiveRegion="polite" style={s.small}>{message || t('voiceSource') + ' · ' + locales[language]}</Text>
+				{phase === 'idle' && !speaking ? (
+					<View style={[s.row, { gap: 5 }]}>
+						{(
+							<Pressable accessibilityRole="button" accessibilityLabel={t('recordVoice')} onPress={record}
+								style={{ backgroundColor: color.navy, padding: 11, borderRadius: 24 }}>
+								<Svg width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth={2}>
+									<Rect x={9} y={2} width={6} height={12} rx={3} />
+									<Path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8" strokeLinecap="round" />
+								</Svg>
+							</Pressable>
+						)}
+						{control(t('listen'), () => speak(prompt, locales[language]))}
+						{example && control(t('modelVoice'), () => speak(example, 'fr-FR'))}
+						{control(slow ? '0.8×' : '1×', () => setSlow(!slow))}
+						{clip && control(t('micReplay'), replay)}
+						{clip && control(t('micDelete'), () => { setClip(''); setMessage(''); })}
+					</View>
+				) : control(t('stopVoice'), () => { silence(); setSpeaking(false); stop(); })}
+				<Text accessibilityLiveRegion="polite" style={s.small}>{message || (clip ? t('micTemp') : t('voiceSource') + ' · ' + locales[language])}</Text>
 			</View>
 		</View>
 	);
