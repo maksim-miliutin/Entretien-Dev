@@ -168,7 +168,7 @@ export default function App()
 				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(session)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
 					{session ? <Interview revealed={revealed} reveal={() => setRevealed(true)} position={position} mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => { setPosition(0); setRevealed(false); setSession(null); }} /> : setup}
 				</ScrollView>
-				{session && item && <Voice key={item.id} ui={ui} language={language} prompt={item.prompt[language]} example={session === 'practice' || revealed ? item.example : undefined} />}
+				{session && item && <Voice key={item.id} id={item.id} ui={ui} language={language} prompt={item.prompt[language]} example={session === 'practice' || revealed ? item.example : undefined} />}
 			</SafeAreaView>
 		</SafeAreaProvider>
 	);

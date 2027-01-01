@@ -6,6 +6,7 @@ import { color, s } from './ui';
 
 interface VoiceProps
 {
+	id: string;
 	ui: number;
 	language: number;
 	prompt: string;
@@ -14,7 +15,7 @@ interface VoiceProps
 
 const locales = ['fr-FR', 'en-GB', 'ru-RU', 'ar-SA'];
 
-export function Voice({ ui, language, prompt, example }: VoiceProps)
+export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 {
 	const t = (key: keyof typeof labels) => labels[key][ui];
 	const [slow, setSlow] = useState(false);
@@ -140,9 +141,10 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 		}
 	}
 
-	function replay()
+	function play(url: string, rate = 1)
 	{
-		const player = new Audio(clip);
+		const player = new Audio(url);
+		player.playbackRate = rate;
 		playback.current = player;
 		setPhase('playing');
 		player.onended = () =>
@@ -198,11 +200,17 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 		};
 	}, []);
 
-	function speak(text: string, locale: string)
+	function speak(text: string, locale: string, part: string)
 	{
 		silence();
 		setSpeaking(false);
 		setMessage('');
+		function fallback()
+		{
+			setMessage(t('audioFile') + ' · ' + locale + ' · eSpeak NG');
+			play('/audio/' + id + '-' + part + '.mp3', slow ? 0.8 : 1);
+		}
+
 		try
 		{
 			const voices = window.speechSynthesis.getVoices().filter(item => item.localService);
@@ -210,7 +218,7 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 				?? voices.find(item => item.lang.toLowerCase().split(/[-_]/)[0] === locale.slice(0, 2));
 			if (!voice)
 			{
-				setMessage(t('voiceMissing'));
+				fallback();
 				return;
 			}
 			const line = new SpeechSynthesisUtterance(text);
@@ -225,7 +233,7 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 					setSpeaking(false);
 					if (event.type === 'error')
 					{
-						setMessage(t('voiceMissing'));
+						fallback();
 					}
 				}
 			};
@@ -238,7 +246,7 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 		{
 			current.current = null;
 			setSpeaking(false);
-			setMessage(t('voiceMissing'));
+			fallback();
 		}
 	}
 
@@ -270,14 +278,14 @@ export function Voice({ ui, language, prompt, example }: VoiceProps)
 								</Svg>
 							</Pressable>
 						)}
-						{control(t('listen'), () => speak(prompt, locales[language]))}
-						{example && control(t('modelVoice'), () => speak(example, 'fr-FR'))}
+						{control(t('listen'), () => speak(prompt, locales[language], String(language)))}
+						{example && control(t('modelVoice'), () => speak(example, 'fr-FR', 'example'))}
 						{control(slow ? '0.8×' : '1×', () => setSlow(!slow))}
-						{clip && control(t('micReplay'), replay)}
+						{clip && control(t('micReplay'), () => play(clip))}
 						{clip && control(t('micDelete'), () => { setClip(''); setMessage(''); })}
 					</View>
 				) : control(t('stopVoice'), () => { silence(); setSpeaking(false); stop(); })}
-				<Text accessibilityLiveRegion="polite" style={s.small}>{message || (clip ? t('micTemp') : t('voiceSource') + ' · ' + locales[language])}</Text>
+				<Text accessibilityLiveRegion="polite" style={s.small}>{message || (clip ? t('micTemp') : t('listenReady') + ' · ' + locales[language])}</Text>
 			</View>
 		</View>
 	);
