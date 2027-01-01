@@ -16,12 +16,12 @@ interface InterviewProps
 	ui: number;
 	language: number;
 	exit: () => void;
-	onMove: () => void;
+	position: number;
+	onMove: (target: number) => void;
 }
 
-export function Interview({ mock, role, ui, language, exit, onMove }: InterviewProps)
+export function Interview({ position, mock, role, ui, language, exit, onMove }: InterviewProps)
 {
-	const [position, setPosition] = useState(0);
 	const [revealed, setRevealed] = useState(false);
 	const [star, setStar] = useState(false);
 	const [brokenLink, setBrokenLink] = useState(false);
@@ -45,8 +45,7 @@ export function Interview({ mock, role, ui, language, exit, onMove }: InterviewP
 		setExample(false);
 		setHint(false);
 		setTranslation(false);
-		setPosition(target);
-		onMove();
+		onMove(target);
 	}
 
 	if (status === 'loading')
