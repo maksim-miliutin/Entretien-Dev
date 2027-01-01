@@ -11,6 +11,8 @@ import { Button, color, s } from './ui';
 
 interface InterviewProps
 {
+	revealed: boolean;
+	reveal: () => void;
 	mock: boolean;
 	role: Role;
 	ui: number;
@@ -20,9 +22,8 @@ interface InterviewProps
 	onMove: (target: number) => void;
 }
 
-export function Interview({ position, mock, role, ui, language, exit, onMove }: InterviewProps)
+export function Interview({ revealed, reveal, position, mock, role, ui, language, exit, onMove }: InterviewProps)
 {
-	const [revealed, setRevealed] = useState(false);
 	const [star, setStar] = useState(false);
 	const [brokenLink, setBrokenLink] = useState(false);
 	const [example, setExample] = useState(false);
@@ -40,7 +41,6 @@ export function Interview({ position, mock, role, ui, language, exit, onMove }: 
 	function move(target: number)
 	{
 		setBrokenLink(false);
-		setRevealed(false);
 		setStar(false);
 		setExample(false);
 		setHint(false);
@@ -128,7 +128,7 @@ export function Interview({ position, mock, role, ui, language, exit, onMove }: 
 				</View>
 			</View>
 			{mock && !revealed ? (
-				<Button label={t('reveal')} action={() => setRevealed(true)} />
+				<Button label={t('reveal')} action={reveal} />
 			) : (
 				<View style={s.panel}>
 					{ui !== language && (
