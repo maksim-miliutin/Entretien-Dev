@@ -23,6 +23,7 @@ export default function App()
 	const [lesson, setLesson] = useState(0);
 	const [job, setJob] = useState(0);
 	const [brokenLink, setBrokenLink] = useState(false);
+	const [revealed, setRevealed] = useState(false);
 	const [position, setPosition] = useState(0);
 	const [session, setSession] = useState<'practice' | 'mock' | null>(null);
 	const [ready, error] = useFonts(
@@ -70,6 +71,7 @@ export default function App()
 
 	function scrollToQuestion(target: number)
 	{
+		setRevealed(false);
 		setPosition(target);
 		Keyboard.dismiss();
 		scroll.current?.scrollTo({ y: 0, animated: false });
@@ -164,9 +166,9 @@ export default function App()
 					</View>
 				</View>
 				<ScrollView ref={scroll} automaticallyAdjustKeyboardInsets key={String(session)} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, compact && { padding: 12 }, { direction: ui === 3 ? 'rtl' : 'ltr' }]}>
-					{session ? <Interview position={position} mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => { setPosition(0); setSession(null); }} /> : setup}
+					{session ? <Interview revealed={revealed} reveal={() => setRevealed(true)} position={position} mock={session === 'mock'} onMove={scrollToQuestion} role={role} ui={ui} language={language} exit={() => { setPosition(0); setRevealed(false); setSession(null); }} /> : setup}
 				</ScrollView>
-				{session && item && <Voice key={item.id} ui={ui} language={language} prompt={item.prompt[language]} />}
+				{session && item && <Voice key={item.id} ui={ui} language={language} prompt={item.prompt[language]} example={session === 'practice' || revealed ? item.example : undefined} />}
 			</SafeAreaView>
 		</SafeAreaProvider>
 	);

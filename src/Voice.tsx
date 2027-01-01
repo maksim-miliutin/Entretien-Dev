@@ -8,13 +8,15 @@ interface VoiceProps
 	ui: number;
 	language: number;
 	prompt: string;
+	example?: string;
 }
 
 const locales = ['fr-FR', 'en-GB', 'ru-RU', 'ar-SA'];
 
-export function Voice({ ui, language, prompt }: VoiceProps)
+export function Voice({ ui, language, prompt, example }: VoiceProps)
 {
 	const t = (key: keyof typeof labels) => labels[key][ui];
+	const [slow, setSlow] = useState(false);
 	const [message, setMessage] = useState('');
 	const [speaking, setSpeaking] = useState(false);
 	const current = useRef<SpeechSynthesisUtterance | null>(null);
@@ -69,6 +71,7 @@ export function Voice({ ui, language, prompt }: VoiceProps)
 			const line = new SpeechSynthesisUtterance(text);
 			line.lang = voice.lang;
 			line.voice = voice;
+			line.rate = slow ? 0.8 : 1;
 			line.onend = line.onerror = (event: SpeechSynthesisEvent) =>
 			{
 				if (current.current === line)
@@ -114,6 +117,8 @@ export function Voice({ ui, language, prompt }: VoiceProps)
 				<View style={s.row}>
 					{speaking ? control(t('stopVoice'), () => { silence(); setSpeaking(false); })
 						: control(t('listen'), () => speak(prompt, locales[language]))}
+					{!speaking && example && control(t('modelVoice'), () => speak(example, 'fr-FR'))}
+					{!speaking && control(slow ? '0.8×' : '1×', () => setSlow(!slow))}
 				</View>
 				<Text accessibilityLiveRegion="polite" style={s.small}>{message || t('voiceSource') + ' · ' + locales[language]}</Text>
 			</View>

@@ -14,6 +14,7 @@ export const labels = {
 	stopVoice: ["Arrêter", "Stop", "Стоп", "توقف"],
 	voiceMissing: ["Voix locale indisponible. Installez une voix pour cette langue ou réessayez.", "Local voice unavailable. Install a voice for this language or retry.", "Нет локального голоса. Установите голос для этого языка или повторите попытку.", "الصوت المحلي غير متاح. ثبّت صوتًا لهذه اللغة أو أعد المحاولة."],
 	voiceSource: ["Synthèse locale", "Device voice", "Синтез речи на устройстве", "صوت الجهاز"],
+	modelVoice: ["Exemple FR", "Example FR", "Пример FR", "مثال فرنسي"],
 	lesson: ['Séance', 'Lesson', 'Занятие', 'الدرس'],
 	basics: ['Les bases', 'Essentials', 'Основы', 'الأساسيات'],
 	mode: ['Type de séance', 'Practice mode', 'Тип тренировки', 'نوع التدريب'],
