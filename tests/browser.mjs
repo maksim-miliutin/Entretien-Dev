@@ -164,7 +164,8 @@ try
 	assert.equal(await page.evaluate(() => window.spoken), null);
 	await page.evaluate(() => { window.speechSynthesis.getVoices = () => []; });
 	await click('Question');
-	await page.getByText(/Voix locale indisponible/).waitFor();
+	await page.getByText(/eSpeak NG/).waitFor();
+	await click('Arrêter');
 	await page.evaluate(() =>
 	{
 		Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: {

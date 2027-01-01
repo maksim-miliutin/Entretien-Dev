@@ -27,7 +27,7 @@ Choisissez « Entretien sans aide » pour masquer les aides à chaque question. 
 
 ## Entraînement oral sur le Web
 
-La barre fixe lit la question dans la langue choisie et l’exemple en français. Touchez 1× pour ralentir la lecture. En mode sans aide, l’exemple reste masqué jusqu’à la comparaison. La synthèse utilise uniquement les voix déclarées locales par le navigateur. Le nom de la voix apparaît pendant la lecture. En l’absence de voix compatible, le texte reste disponible.
+La barre fixe lit la question dans la langue choisie et l’exemple en français. Touchez 1× pour ralentir la lecture. En mode sans aide, l’exemple reste masqué jusqu’à la comparaison. La lecture privilégie la voix locale du navigateur. Si elle manque, le site lit un MP3 de secours produit avec eSpeak NG et LAME pendant la publication. Seule la piste demandée est chargée. Les questions existent en quatre langues et les exemples en français. Aucune note ni réponse personnelle ne sert à la synthèse.
 
 Sur HTTPS ou localhost, touchez le micro pour demander l’accès. Arrêtez la prise au bout de deux minutes au maximum. Vous pouvez la réécouter, la remplacer ou l’effacer. L’application garde une seule prise en mémoire pour la question en cours. Elle ne la transmet à aucun serveur. Changer de question, revenir au menu ou recharger la page supprime la prise. Les notes écrites restent séparées.
 

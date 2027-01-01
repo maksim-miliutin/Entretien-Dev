@@ -12,6 +12,8 @@ export const labels = {
 	reading: ["Pour approfondir", "Further reading", "Материал по теме", "للمزيد من القراءة"],
 	listen: ["Question", "Question", "Вопрос", "السؤال"],
 	stopVoice: ["Arrêter", "Stop", "Стоп", "توقف"],
+	audioFile: ['Audio de secours', 'Backup audio', 'Запасная озвучка', 'صوت بديل'],
+	listenReady: ['Écouter', 'Listen', 'Слушать', 'استمع'],
 	voiceMissing: ["Voix locale indisponible. Installez une voix pour cette langue ou réessayez.", "Local voice unavailable. Install a voice for this language or retry.", "Нет локального голоса. Установите голос для этого языка или повторите попытку.", "الصوت المحلي غير متاح. ثبّت صوتًا لهذه اللغة أو أعد المحاولة."],
 	voiceSource: ["Synthèse locale", "Device voice", "Синтез речи на устройстве", "صوت الجهاز"],
 	modelVoice: ["Exemple FR", "Example FR", "Пример FR", "مثال فرنسي"],
