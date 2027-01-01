@@ -8,6 +8,8 @@ export const labels = {
 	task: ['T · Quel objectif vous a-t-on confié ?', 'T · What was your responsibility?', 'T · Какая задача стояла перед вами?', 'T · ما المهمة التي أُسندت إليك؟'],
 	action: ['A · Qu’avez-vous fait personnellement et pourquoi ?', 'A · What did you personally do and why?', 'A · Что именно вы сделали и почему?', 'A · ماذا فعلت بنفسك ولماذا؟'],
 	result: ['R · Quel changement avez-vous constaté ? Donnez un fait vérifiable.', 'R · What changed? Give a verifiable outcome.', 'R · Что изменилось? Приведите проверяемый факт.', 'R · ما الذي تغير؟ اذكر نتيجة يمكن التحقق منها.'],
+	credit: ["Question et exemple créés pour Entretien Dev.", "Question and example written for Entretien Dev.", "Вопрос и пример составлены для Entretien Dev.", "أُعدّ السؤال والمثال لتطبيق Entretien Dev."],
+	reading: ["Pour approfondir", "Further reading", "Материал по теме", "للمزيد من القراءة"],
 	lesson: ['Séance', 'Lesson', 'Занятие', 'الدرس'],
 	basics: ['Les bases', 'Essentials', 'Основы', 'الأساسيات'],
 	mode: ['Type de séance', 'Practice mode', 'Тип тренировки', 'نوع التدريب'],
