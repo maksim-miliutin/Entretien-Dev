@@ -8,7 +8,7 @@ Répondez une première fois sans aide. Ouvrez ensuite le conseil, puis l’exem
 
 Les scénarios sont des exercices originaux, sans affiliation avec les employeurs. Les fiches de poste servent de contexte professionnel. Aucune question réelle de recrutement n’est revendiquée. Les annonces peuvent expirer sans affecter la pratique hors ligne.
 
-Répondez à voix haute, consultez la traduction si nécessaire et cochez les réponses travaillées. Le chrono facultatif repart à deux minutes à chaque changement de question. La synthèse compte les réponses cochées. Aucun enregistrement audio ni évaluation automatique.
+Répondez à voix haute, consultez la traduction si nécessaire et cochez les réponses travaillées. Le chrono facultatif repart à deux minutes à chaque changement de question. La synthèse compte les réponses cochées. Sur le Web, vous pouvez enregistrer votre réponse sans évaluation automatique.
 
 Les notes sont locales, séparées par métier et langue d’entretien. Pour les retrouver, ouvrez le même parcours sur le même appareil et dans le même navigateur. Évitez les informations sensibles. En cas d’erreur de stockage, copiez vos notes avant de quitter.
 
@@ -24,6 +24,14 @@ Les nouvelles séances commencent par une notion clé. Consultez la fiche métie
 - [Gestion de communauté](https://www.onisep.fr/ressources/univers-metier/metiers/community-manager-animateur-animatrice-de-communaute-en-ligne)
 
 Choisissez « Entretien sans aide » pour masquer les aides à chaque question. Après votre réponse orale, touchez « Comparer ma réponse ». Les notes déjà enregistrées restent visibles. Pour une question sur votre expérience, utilisez la [méthode STAR](https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/recherche-d%27emploi-vendez-votre.html) proposée par France Travail. Décrivez la situation, votre tâche, votre action et le résultat observé.
+
+## Entraînement oral sur le Web
+
+La barre fixe lit la question dans la langue choisie et l’exemple en français. Touchez 1× pour ralentir la lecture. En mode sans aide, l’exemple reste masqué jusqu’à la comparaison. La synthèse utilise uniquement les voix déclarées locales par le navigateur. Le nom de la voix apparaît pendant la lecture. En l’absence de voix compatible, le texte reste disponible.
+
+Sur HTTPS ou localhost, touchez le micro pour demander l’accès. Arrêtez la prise au bout de deux minutes au maximum. Vous pouvez la réécouter, la remplacer ou l’effacer. L’application garde une seule prise en mémoire pour la question en cours. Elle ne la transmet à aucun serveur. Changer de question, revenir au menu ou recharger la page supprime la prise. Les notes écrites restent séparées.
+
+Les liens sous chaque question proposent des lectures complémentaires. Les questions et les exemples sont des créations pédagogiques. Les employeurs ne fournissent ni les questions ni les voix.
 
 ## Development
 
