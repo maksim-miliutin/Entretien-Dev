@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://entretien.kitfute.org/sitemap.xml
