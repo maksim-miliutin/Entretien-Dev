@@ -21,6 +21,7 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 	const [slow, setSlow] = useState(false);
 	const [message, setMessage] = useState('');
 	const [speaking, setSpeaking] = useState(false);
+	const startTimeout = useRef<number | undefined>(undefined);
 	const current = useRef<SpeechSynthesisUtterance | null>(null);
 
 	const [phase, setPhase] = useState<'idle' | 'asking' | 'recording' | 'playing'>('idle');
@@ -162,12 +163,21 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 				setMessage(t('micFailedAudio'));
 			}
 		}
+		limit.current = window.setTimeout(failed, 15000);
+		player.onplaying = () =>
+		{
+			if (playback.current === player)
+			{
+				window.clearTimeout(limit.current);
+			}
+		};
 		player.onerror = failed;
 		player.play().catch(failed);
 	}
 
 	function silence()
 	{
+		window.clearTimeout(startTimeout.current);
 		if (current.current)
 		{
 			current.current = null;
@@ -181,7 +191,12 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 		{
 			return;
 		}
-		window.speechSynthesis?.getVoices();
+		function loadVoices()
+		{
+			window.speechSynthesis?.getVoices();
+		}
+		loadVoices();
+		window.speechSynthesis?.addEventListener?.('voiceschanged', loadVoices);
 		function hide()
 		{
 			if (document.hidden)
@@ -196,6 +211,7 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 		{
 			release(true);
 			document.removeEventListener('visibilitychange', hide);
+			window.speechSynthesis?.removeEventListener?.('voiceschanged', loadVoices);
 			silence();
 		};
 	}, []);
@@ -225,10 +241,18 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 			line.lang = voice.lang;
 			line.voice = voice;
 			line.rate = slow ? 0.8 : 1;
+			line.onstart = () =>
+			{
+				if (current.current === line)
+				{
+					window.clearTimeout(startTimeout.current);
+				}
+			};
 			line.onend = line.onerror = (event: SpeechSynthesisEvent) =>
 			{
 				if (current.current === line)
 				{
+					window.clearTimeout(startTimeout.current);
 					current.current = null;
 					setSpeaking(false);
 					if (event.type === 'error')
@@ -240,10 +264,25 @@ export function Voice({ id, ui, language, prompt, example }: VoiceProps)
 			current.current = line;
 			setMessage(t('voiceSource') + ' · ' + voice.name + ' · ' + voice.lang);
 			setSpeaking(true);
+			// Some engines accept a request without ever starting the voice.
+			startTimeout.current = window.setTimeout(() =>
+			{
+				if (current.current === line)
+				{
+					silence();
+					setSpeaking(false);
+					fallback();
+				}
+			}, 3500);
+			if (window.speechSynthesis.paused)
+			{
+				window.speechSynthesis.resume();
+			}
 			window.speechSynthesis.speak(line);
 		}
 		catch
 		{
+			window.clearTimeout(startTimeout.current);
 			current.current = null;
 			setSpeaking(false);
 			fallback();
