@@ -1,3 +1,4 @@
+import { experience, reference } from './references';
 import { review } from './review';
 import { Icon } from './Icon';
 import { Timer } from './Timer';
@@ -33,11 +34,12 @@ export function Interview({ mock, role, ui, language, exit, onMove }: InterviewP
 
 	function openGuide()
 	{
-		Linking.openURL("https://www.francetravail.fr/candidat/vos-recherches/preparer-votre-candidature/entretien/recherche-d%27emploi-vendez-votre.html").catch(() => setBrokenLink(true));
+		Linking.openURL(experience).catch(() => setBrokenLink(true));
 	}
 
 	function move(target: number)
 	{
+		setBrokenLink(false);
 		setRevealed(false);
 		setStar(false);
 		setExample(false);
@@ -96,6 +98,7 @@ export function Interview({ mock, role, ui, language, exit, onMove }: InterviewP
 		);
 	}
 
+	const url = reference(role, question);
 	const answer = progress[question.id] ?? { notes: '', done: false };
 	const last = position === role.questions.length - 1;
 	return (
@@ -116,6 +119,14 @@ export function Interview({ mock, role, ui, language, exit, onMove }: InterviewP
 				<Text style={s.accent}>{position + 1} / {role.questions.length} · {question.topic[ui]}</Text>
 				<Text style={[s.title, { textAlign: language === 3 ? 'right' : 'left' }]}>{question.prompt[language]}</Text>
 				<Timer key={question.id} ui={ui} />
+				<View style={{ gap: 4 }}>
+					<Text style={s.small}>{role.source ? t('caseNote') : t('credit')}</Text>
+					<Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}
+						onPress={() => Linking.openURL(url).catch(() => setBrokenLink(true))}>
+						<Text style={[s.accent, { textDecorationLine: 'underline' }]}>{t('reading')} · {url.split('/')[2]} ↗</Text>
+					</Pressable>
+					{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
+				</View>
 			</View>
 			{mock && !revealed ? (
 				<Button label={t('reveal')} action={() => setRevealed(true)} />
@@ -168,7 +179,6 @@ export function Interview({ mock, role, ui, language, exit, onMove }: InterviewP
 							<Pressable accessibilityRole="link" onPress={openGuide} style={s.line}>
 								<Text style={s.accent}>France Travail ↗</Text>
 							</Pressable>
-							{brokenLink && <Text accessibilityRole="alert">{t('unavailable')}</Text>}
 						</View>
 					)}
 				</View>
