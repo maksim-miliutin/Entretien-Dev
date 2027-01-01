@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import { resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
 
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
+const browser = await chromium.launch({
+	executablePath: process.env.CHROME_PATH,
+	args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream']
+});
 const directory = resolve('dist');
 const origin = 'http://localhost:8113';
 const errors = [];
@@ -123,8 +126,66 @@ try
 	await click('Retour');
 	await click('Commencer');
 	await page.getByText('Exemple en français').waitFor();
+	await page.reload();
+	await page.evaluate(() =>
+	{
+		Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+			getVoices: () => [
+				{ lang: 'fr-FR', localService: true, name: 'Local FR' },
+				{ lang: 'en-GB', localService: true, name: 'Local EN' }
+			],
+			speak: line => { window.spoken = [line.text, line.voice.lang, line.rate]; },
+			cancel: () => { window.spoken = null; }
+		}});
+		Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable: true, value: class
+		{
+			constructor(text) { this.text = text; }
+		}});
+	});
+	await button('Langue de l’entretien, Français');
+	await option('English');
+	await click('Entretien sans aide');
+	const microphone = page.getByRole('button', { name: 'Enregistrer ma réponse', exact: true });
+	await microphone.waitFor();
+	assert.equal(await page.getByText('Exemple FR', { exact: true }).count(), 0);
+	await page.getByText(/Pour approfondir · www.francetravail.fr/).waitFor();
+	const start = await microphone.boundingBox();
+	await page.getByText('Suivante', { exact: true }).scrollIntoViewIfNeeded();
+	assert.equal((await microphone.boundingBox()).y, start.y);
+	await click('1×');
+	await click('Question');
+	assert.deepEqual(await page.evaluate(() => window.spoken), ['Tell me about a project you are proud of.', 'en-GB', 0.8]);
+	await click('Arrêter');
+	await click('Comparer ma réponse');
+	await click('Exemple FR');
+	assert.equal((await page.evaluate(() => window.spoken))[1], 'fr-FR');
+	await click('Suivante');
+	await microphone.waitFor();
+	assert.equal(await page.evaluate(() => window.spoken), null);
+	await page.evaluate(() => { window.speechSynthesis.getVoices = () => []; });
+	await click('Question');
+	await page.getByText(/Voix locale indisponible/).waitFor();
+	await page.evaluate(() =>
+	{
+		Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: {
+			getUserMedia: async () => { throw new Error('Permission denied'); }
+		}});
+	});
+	await microphone.click();
+	await page.getByText(/Micro indisponible/).waitFor();
+	await page.evaluate(() => { delete navigator.mediaDevices; });
+	await microphone.click();
+	await page.getByText(/Enregistrement local/).waitFor();
+	await page.waitForTimeout(900);
+	await click('Arrêter');
+	await click('Réécouter');
+	await page.getByText('Arrêter', { exact: true }).waitFor();
+	await click('Arrêter');
+	await click('Effacer');
+	assert.equal(await page.getByText('Réécouter', { exact: true }).count(), 0);
+	assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 	assert.deepEqual(errors, []);
-	console.log('PASS: navigation, timer, progress, language isolation and Arabic layout');
+	console.log('PASS: navigation, timer, progress, language isolation Arabic layout and voice controls');
 }
 catch (error)
 {
