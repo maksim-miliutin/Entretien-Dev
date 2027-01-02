@@ -144,7 +144,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 		}
 	}
 
-	function play(url: string, rate = 1)
+	function play(url: string, rate = 1, retry?: () => void)
 	{
 		const player = new Audio(url);
 		player.muted = false;
@@ -164,6 +164,11 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 			if (playback.current === player)
 			{
 				stop();
+				if (retry)
+				{
+					retry();
+					return;
+				}
 				setMessage(t('micFailedAudio'));
 			}
 		}
@@ -231,15 +236,15 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 
 	function speak(text: string, locale: string, part: string)
 	{
+		setMessage(t('audioFile') + ' · ' + locale + ' · eSpeak NG');
+		play('/audio/' + id + '-' + part + '.mp3', slow ? 0.8 : 1, () => readAloud(text, locale));
+	}
+
+	function readAloud(text: string, locale: string)
+	{
 		silence();
 		setSpeaking(false);
 		setMessage('');
-		function fallback()
-		{
-			setMessage(t('audioFile') + ' · ' + locale + ' · eSpeak NG');
-			play('/audio/' + id + '-' + part + '.mp3', slow ? 0.8 : 1);
-		}
-
 		try
 		{
 			const voices = window.speechSynthesis.getVoices().filter(item => item.localService);
@@ -247,7 +252,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 				?? voices.find(item => item.lang.toLowerCase().split(/[-_]/)[0] === locale.slice(0, 2));
 			if (!voice)
 			{
-				fallback();
+				setMessage(t('micFailedAudio'));
 				return;
 			}
 			const line = new SpeechSynthesisUtterance(text);
@@ -270,7 +275,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 					setSpeaking(false);
 					if (event.type === 'error')
 					{
-						fallback();
+						setMessage(t('micFailedAudio'));
 					}
 				}
 			};
@@ -284,7 +289,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 				{
 					silence();
 					setSpeaking(false);
-					fallback();
+					setMessage(t('micFailedAudio'));
 				}
 			}, 3500);
 			if (window.speechSynthesis.paused)
@@ -298,7 +303,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 			window.clearTimeout(startTimeout.current);
 			current.current = null;
 			setSpeaking(false);
-			fallback();
+			setMessage(t('micFailedAudio'));
 		}
 	}
 
