@@ -147,6 +147,8 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 	function play(url: string, rate = 1)
 	{
 		const player = new Audio(url);
+		player.muted = false;
+		player.volume = 1;
 		player.playbackRate = rate;
 		playback.current = player;
 		setPhase('playing');
@@ -165,7 +167,16 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 				setMessage(t('micFailedAudio'));
 			}
 		}
-		limit.current = window.setTimeout(failed, 15000);
+		function watch()
+		{
+			if (playback.current === player)
+			{
+				window.clearTimeout(limit.current);
+				limit.current = window.setTimeout(failed, 15000);
+			}
+		}
+		watch();
+		player.onwaiting = watch;
 		player.onplaying = () =>
 		{
 			if (playback.current === player)
