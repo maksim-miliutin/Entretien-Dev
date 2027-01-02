@@ -165,7 +165,18 @@ try
 	await click('Suivante');
 	await microphone.waitFor();
 	assert.equal(await page.evaluate(() => window.spoken), null);
+	await page.evaluate(() => { window.speechSynthesis.speak = () => {}; });
+	await click('Question');
+	await page.getByText(/Audio indisponible/).waitFor();
 	await page.unroute('**/audio/*.mp3');
+	await page.evaluate(() =>
+	{
+		window.savedPlay = HTMLMediaElement.prototype.play;
+		HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('', 'NotAllowedError'));
+	});
+	await click('Question');
+	await page.getByText(/Autorisez le son/).waitFor();
+	await page.evaluate(() => { HTMLMediaElement.prototype.play = window.savedPlay; });
 	await page.evaluate(() =>
 	{
 		Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: {
