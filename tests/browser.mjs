@@ -153,38 +153,21 @@ try
 	await page.getByText('Suivante', { exact: true }).scrollIntoViewIfNeeded();
 	assert.equal((await microphone.boundingBox()).y, start.y);
 	await click('1×');
+	await page.route('**/audio/*.mp3', route => route.fulfill({ status: 404 }));
 	await button('Écouter la question');
+	await page.waitForFunction(() => window.spoken?.[1] === 'en-GB');
 	assert.deepEqual(await page.evaluate(() => window.spoken), ['Tell me about a project you are proud of.', 'en-GB', 0.8]);
 	await click('Arrêter');
 	await click('Comparer ma réponse');
 	await click('Exemple FR');
+	await page.waitForFunction(() => window.spoken?.[1] === 'fr-FR');
 	assert.equal((await page.evaluate(() => window.spoken))[1], 'fr-FR');
 	await click('Suivante');
 	await microphone.waitFor();
 	assert.equal(await page.evaluate(() => window.spoken), null);
-	// A browser may report voices but fail without a start or error event.
+	await page.unroute('**/audio/*.mp3');
 	await page.evaluate(() =>
 	{
-		window.speechSynthesis.speak = () => {};
-		window.savedAudio = window.Audio;
-		window.Audio = class
-		{
-			constructor(url) { window.requestedAudio = url; }
-			play() { return Promise.resolve(); }
-			pause() {}
-		};
-	});
-	await click('Question');
-	await page.getByText(/eSpeak NG/).waitFor();
-	assert.match(await page.evaluate(() => window.requestedAudio), /-1[.]mp3$/);
-	await click('Arrêter');
-	await page.evaluate(() => { window.speechSynthesis.getVoices = () => []; });
-	await click('Question');
-	await page.getByText(/eSpeak NG/).waitFor();
-	await click('Arrêter');
-	await page.evaluate(() =>
-	{
-		window.Audio = window.savedAudio;
 		Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: {
 			getUserMedia: async () => { throw new Error('Permission denied'); }
 		}});

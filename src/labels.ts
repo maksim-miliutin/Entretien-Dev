@@ -13,7 +13,7 @@ export const labels = {
 	hearQuestion: ['Écouter la question', 'Listen to the question', 'Слушать вопрос', 'استمع إلى السؤال'],
 	listen: ["Question", "Question", "Вопрос", "السؤال"],
 	stopVoice: ["Arrêter", "Stop", "Стоп", "توقف"],
-	audioFile: ['Audio de secours', 'Backup audio', 'Запасная озвучка', 'صوت بديل'],
+	audioFile: ['Lecture MP3', 'MP3 playback', 'Озвучка MP3', 'تشغيل MP3'],
 	listenReady: ['Écouter', 'Listen', 'Слушать', 'استمع'],
 	voiceSource: ["Synthèse locale", "Device voice", "Синтез речи на устройстве", "صوت الجهاز"],
 	modelVoice: ["Exemple FR", "Example FR", "Пример FR", "مثال فرنسي"],
