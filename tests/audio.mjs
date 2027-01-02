@@ -26,16 +26,30 @@ try
 		return route.fulfill({ path });
 	});
 
-	// Reproduce a browser without installed voices but keep the real audio decoder.
+	// A system voice can claim success while producing no sound.
 	await page.addInitScript(() =>
 	{
-		Object.defineProperty(window, 'speechSynthesis', { value: undefined });
+		Object.defineProperty(window, 'speechSynthesis', { value: {
+			getVoices: () => [{ lang: 'fr-FR', localService: true }],
+			speak: line => line.onstart?.()
+		} });
 		window.Audio = class extends Audio
 		{
 			constructor(url)
 			{
 				super(url);
+				this.muted = true;
+				this.volume = 0;
 				window.player = this;
+				const context = new AudioContext();
+				const analyser = context.createAnalyser();
+				context.createMediaElementSource(this).connect(analyser).connect(context.destination);
+				window.signal = () =>
+				{
+					const samples = new Float32Array(analyser.fftSize);
+					analyser.getFloatTimeDomainData(samples);
+					return samples.some(sample => Math.abs(sample) > 0.005);
+				};
 			}
 		};
 	});
@@ -44,7 +58,8 @@ try
 	async function playing(file)
 	{
 		await page.waitForFunction(name => window.player?.src.endsWith('/' + name)
-			&& !window.player.paused && window.player.currentTime > 0.1, file);
+			&& !window.player.paused && window.player.currentTime > 0.1
+			&& !window.player.muted && window.player.volume > 0 && window.signal(), file);
 	}
 
 	await page.goto(origin);
