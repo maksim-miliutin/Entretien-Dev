@@ -27,7 +27,7 @@ Choisissez « Entretien sans aide » pour masquer les aides à chaque question. 
 
 ## Entraînement oral sur le Web
 
-La barre fixe lit la question dans la langue choisie et l’exemple en français. Touchez 1× pour ralentir la lecture. En mode sans aide, l’exemple reste masqué jusqu’à la comparaison. La lecture privilégie la voix locale du navigateur. Si elle manque, le site lit un MP3 de secours produit avec eSpeak NG et LAME pendant la publication. Seule la piste demandée est chargée. Les questions existent en quatre langues et les exemples en français. Aucune note ni réponse personnelle ne sert à la synthèse.
+La barre fixe lit la question dans la langue choisie et l’exemple en français. Touchez 1× pour ralentir la lecture. En mode sans aide, l’exemple reste masqué jusqu’à la comparaison. Chaque appui lance directement le MP3 produit avec eSpeak NG et LAME pendant la publication. Si le fichier est inaccessible, le navigateur essaie une voix locale dans la langue demandée. Si le navigateur bloque le son, autorisez-le pour ce site et relancez la lecture. Seule la piste demandée est chargée. Les questions existent en quatre langues et les exemples en français. Aucune note ni réponse personnelle ne sert à la synthèse.
 
 Sur HTTPS ou localhost, touchez le micro pour demander l’accès. Arrêtez la prise au bout de deux minutes au maximum. Vous pouvez la réécouter, la remplacer ou l’effacer. L’application garde une seule prise en mémoire pour la question en cours. Elle ne la transmet à aucun serveur. Changer de question, revenir au menu ou recharger la page supprime la prise. Les notes écrites restent séparées.
 
@@ -60,11 +60,11 @@ After npm ci, run these commands from the repository root.
 
 The test serves the exported files inside Playwright. Set CHROME_PATH to use an existing Chromium executable. The flow covers language and role selection, hints, timer controls, notes, review and a narrow Arabic layout. Native screen readers and keyboards still require device testing.
 
-## Audio de secours
+## Lecture audio
 
 Sous Linux, installez eSpeak NG et LAME. Après l’export web et l’installation de Chromium, lancez les commandes suivantes depuis la racine du projet.
 
     node scripts/render-audio.mjs
     node tests/audio.mjs
 
-Le test vérifie les noms de toutes les pistes, puis lit la question de vente et son exemple dans Chromium sans voix locale. Il vérifie la progression de la lecture, la vitesse et l’arrêt au changement de question. Les MP3 restent dans le dossier de publication. GitHub Actions les recrée à chaque publication.
+Le test vérifie les noms de toutes les pistes, puis lit la question de vente et son exemple dans Chromium avec une voix locale simulée. Il vérifie la présence d’un signal avant la sortie vers les haut-parleurs, la vitesse et l’arrêt au changement de question. Les MP3 restent dans le dossier de publication. GitHub Actions les recrée à chaque publication.
