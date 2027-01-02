@@ -159,11 +159,16 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 				stop();
 			}
 		};
-		function failed()
+		function failed(error?: unknown)
 		{
 			if (playback.current === player)
 			{
 				stop();
+				if (error instanceof DOMException && error.name === 'NotAllowedError')
+				{
+					setMessage(t('audioBlocked'));
+					return;
+				}
 				if (retry)
 				{
 					retry();
@@ -244,7 +249,6 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 	{
 		silence();
 		setSpeaking(false);
-		setMessage('');
 		try
 		{
 			const voices = window.speechSynthesis.getVoices().filter(item => item.localService);
@@ -252,7 +256,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 				?? voices.find(item => item.lang.toLowerCase().split(/[-_]/)[0] === locale.slice(0, 2));
 			if (!voice)
 			{
-				setMessage(t('micFailedAudio'));
+				setMessage(t('noVoice'));
 				return;
 			}
 			const line = new SpeechSynthesisUtterance(text);
@@ -275,7 +279,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 					setSpeaking(false);
 					if (event.type === 'error')
 					{
-						setMessage(t('micFailedAudio'));
+						setMessage(t('noVoice'));
 					}
 				}
 			};
@@ -289,7 +293,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 				{
 					silence();
 					setSpeaking(false);
-					setMessage(t('micFailedAudio'));
+					setMessage(t('noVoice'));
 				}
 			}, 3500);
 			if (window.speechSynthesis.paused)
@@ -303,7 +307,7 @@ export function Voice({ ref, onBusy, id, ui, language, prompt, example }: VoiceP
 			window.clearTimeout(startTimeout.current);
 			current.current = null;
 			setSpeaking(false);
-			setMessage(t('micFailedAudio'));
+			setMessage(t('noVoice'));
 		}
 	}
 

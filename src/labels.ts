@@ -24,6 +24,8 @@ export const labels = {
 	micTemp: ["Audio effacé en quittant la question.", "Audio clears when leaving the question.", "Запись исчезнет при выходе из вопроса.", "يُحذف التسجيل عند مغادرة السؤال."],
 	micReplay: ["Réécouter", "Replay", "Мой ответ", "استمع مجددًا"],
 	micDelete: ["Effacer", "Delete", "Удалить", "حذف"],
+	audioBlocked: ['Autorisez le son du site et relancez la lecture.', 'Allow site audio and try again.', 'Разрешите звук на сайте и нажмите ещё раз.', 'اسمح بصوت الموقع وأعد المحاولة.'],
+	noVoice: ['Audio indisponible. Vérifiez la connexion ou installez une voix locale.', 'Audio unavailable. Check your connection or install a device voice.', 'Проверьте подключение или установите голос для этого языка.', 'تحقق من الاتصال أو ثبّت صوتًا لهذه اللغة.'],
 	micFailedAudio: ["Lecture impossible.", "Playback failed.", "Не удалось воспроизвести запись.", "تعذر التشغيل."],
 	lesson: ['Séance', 'Lesson', 'Занятие', 'الدرس'],
 	basics: ['Les bases', 'Essentials', 'Основы', 'الأساسيات'],
